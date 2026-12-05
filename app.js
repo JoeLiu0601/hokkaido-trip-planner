@@ -117,7 +117,7 @@ const spots = [
     season: ["winter"],
     time: "1h",
     best: "北海道蕎麥、自家石磨製粉、手打蕎麥麵",
-    desc: "使用北海道蕎麥、自家石磨製粉的手打蕎麥麵店，安排在日之出公園後的上富良野午餐。預算約 ¥1,000–2,000；11:00–16:00（最後點餐 15:30），售完提早結束，週一、二休（國定假日例外）。不接受訂位、只收現金，滿座先在店內登記；若選這間可縮短公園停留，靠近 11:00 到店。停車約 8 格，滿位依店家指示停見晴台公園停車場，勿停路邊；12/24 臨休行前再確認。",
+    desc: "使用北海道蕎麥、自家石磨製粉的手打蕎麥麵店，安排在日之出公園後的上富良野午餐。預算約 ¥1,000–2,000；11:00–16:00（最後點餐 15:30），售完提早結束，週一、二休（國定假日例外）。不接受訂位、只收現金，滿座先在店內登記；若選這間可縮短公園停留，靠近 11:00 到店。停車約 8 格，滿位依店家指示停見晴台公園停車場，勿停路邊；店家 12 月行事曆未列 12/24 為休息日，出門前仍看看當天有無臨時休業。",
     highlight: "D2 午餐備選"
   },
   {
@@ -460,7 +460,7 @@ const spots = [
     season: ["winter"],
     time: "1h",
     best: "漢堡排、牛排、蛋包飯、昭和洋食",
-    desc: "位在洞爺湖溫泉街的老字號洋食餐廳，保留帶有昭和氣氛的店內空間。適合想吃漢堡排、牛排或蛋包飯時作為午餐或晚餐選項，目前先保留在景點庫，不綁定特定日期。",
+    desc: "洞爺湖溫泉街的老字號洋食店，有漢堡排、牛排和蛋包飯。D7 若住宿未含晚餐，可約 17:30 到店候位。12/29 依店家公告營業，年末期間暫停訂位。",
     highlight: "洞爺湖老字號"
   },
   {
@@ -570,7 +570,7 @@ const spots = [
     season: ["winter"],
     time: "2h",
     best: "夜景、海港、12/31 提早上山",
-    desc: "Day 9 建議在傍晚提早上山看夜景，再回市區吃飯與休息。12/31 年末營業通常會縮短；2026/12/31 正式時間尚未公告，前一年度曾提前至 17:30 上行末班、19:00 下行末班，出發前務必再查官方公告。",
+    desc: "Day 9 建議在傍晚提早上山看夜景，再回市區吃飯與休息。2026/12/31 纜車 10:00 開始，末班上山 17:30、下山 19:00。行程以 17:00 開始排隊下山為目標，營運仍依當日天候。",
     highlight: "跨年前夜景"
   },
   {
@@ -963,7 +963,7 @@ const spots = [
     season: ["winter"],
     time: "1h",
     best: "十勝岳連峰、雪丘、開闊視野",
-    desc: "位在上富良野的展望公園，夏季以薰衣草聞名，冬天則適合看雪覆蓋的丘陵與十勝岳方向山景，放在富良野往美瑛之間很順。",
+    desc: "上富良野的日之出公園，接在美瑛神社後、まん作午餐前。山頂薰衣草園依觀光指南冬季封閉。到公園周邊只在現場允許停車與步行的地方短停，遇封閉就直接前往午餐。",
     highlight: "富良野展望"
   },
   {
@@ -1483,7 +1483,7 @@ const dayNineSchedule = [
   ["13:15–14:15", "海灣採買／咖啡休息", "安排室內暖身與彈性緩衝；14:15 準時離開，留住下午上山時間。"],
   ["14:15–15:30", "前往山麓站、購票候車與上山", "14:45 抵達山麓站為目標，積雪時可改搭計程車；上山候車先留 45 分鐘。"],
   ["15:30–17:00", "函館山日景 → 夜景", "16:30–17:00 作為冬季夜景觀賞目標，並非精確日落預報；室內外交替取暖。"],
-  ["17:00–18:15", "排隊下山 → 函館站前", "搭纜車回山麓站，步行下坡到十字街電停，搭 2 或 5 系統往湯の川，在函館駅前下車、步行回飯店。先留約 45 分鐘下山、再留 30 分鐘回站前；積雪或候車較久就順延，也可改計程車。"],
+  ["17:00–18:15", "排隊下山 → 函館站前", "搭纜車回山麓站，步行下坡到十字街電停，搭 2 或 5 系統往湯の川，在函館駅前下車、步行回飯店。12/31 官方末班下山 19:00。先留約 45 分鐘下山、再留 30 分鐘回站前；坡道結冰或市電候車較久時，可從山麓站搭計程車。"],
   ["18:15–19:15", "站前晚餐", "先確認餐廳 12/31 營業與最後點餐時間，避免跨年晚間臨時找不到店。"],
   ["19:15–22:45", "回飯店休息", "補暖、充電、整理防滑鞋與保暖衣物，保留晚上的體力。"],
   ["22:45–23:40", "確認後出發前往護國神社", "白天先向神社確認午夜開放，請飯店協助安排四人去回程車輛。22:45 核對天候與接車資訊，約 23:15 出發。"],
@@ -1595,10 +1595,10 @@ const spotLogistics = {
     checkedAt: "2026/11/02"
   },
   "kamifurano-mansaku": {
-    hours: "11:00–16:00（L.O. 15:30），售完提早結束；週一、二休（國定假日例外），12/24 臨休行前確認",
+    hours: "11:00–16:00（最後點餐 15:30），售完提早結束；店家 12 月行事曆未列 12/24 為休息日，當天臨休看最新公告",
     access: "上富良野町西町2丁目1；電話 0167-45-6523；不接受訂位、只收現金；停車約 8 格，滿位依店家指示停見晴台公園停車場",
-    infoUrl: "https://r.goope.jp/mansaku0520/",
-    checkedAt: "2026/11/02"
+    infoUrl: "https://r.goope.jp/mansaku0520/calendar",
+    checkedAt: "2026/12/6"
   },
   "biei-blue": {
   "tickets": "入場免費；普通車停車費 1,000 日圓",
@@ -1752,8 +1752,10 @@ const spotLogistics = {
     access: "美瑛站步行約 30 分鐘；自駕停車較順，請勿進入鄰近私有地"
   },
   "hinode-park": {
-    hours: "公園可全天停留；冬季視積雪與道路狀況調整",
-    access: "JR 上富良野站開車約 5 分鐘，冬季建議自駕並確認路況"
+    hours: "山頂薰衣草園冬季封閉。公園周邊以當天公告與現場開放範圍為準",
+    access: "看現場指示使用開放的停車區，勿跟導航上封閉的展望車道。無處安全停車時直接前往まん作",
+    infoUrl: "https://www.kamifurano.jp/wp-content/uploads/2025/04/kamifurano-pamphlet.pdf#page=9",
+    checkedAt: "2026/12/6"
   },
   "ningle-terrace": {
     tickets: "入場免費，不需買票",
@@ -1992,10 +1994,10 @@ const spotLogistics = {
     access: "自駕最方便，冬季注意風雪與能見度"
   },
   "restaurant-boyotei": {
-    hours: "11:00-15:30（L.O. 14:30）、17:00-20:30（L.O. 19:30）；常見週三休息，晚間可能視來客提早結束",
-    access: "地址：北海道虻田郡洞爺湖町洞爺湖温泉36-12。D7若未含飯店晚餐，可在入住休息後17:30左右外食，與飯店晚餐擇一；從湖畔主要飯店區步行或短程自駕可達。電話0142-75-2311，12/29營業先確認",
+    hours: "店家公告 12/29 營業，時段為 11:00–15:30（最後點餐 14:30）、17:00–20:30（最後點餐 19:30），晚間可能提早至約 19:00 打烊",
+    access: "地址：北海道虻田郡洞爺湖町洞爺湖温泉36-12。D7 若未含飯店晚餐，約 17:30 步行到店候位；12/19 起至 1 月底暫停訂位。電話 0142-75-2311",
     infoUrl: "https://boyotei.sakura.ne.jp/announce.html",
-    checkedAt: "2026/11/11"
+    checkedAt: "2026/12/6"
   },
   "yotei-mountain": {
     hours: "觀景點全天可停留",
@@ -2085,7 +2087,9 @@ const spotLogistics = {
     tickets: "成人纜車往返 ¥1,800",
     ticketNotes: "可現場購票或官網預購；官方網路票有效期為購買起 90 天。先確認天候、是否停駛與 12/31 特別末班，再購票上山。",
     ticketUrl: "https://334.co.jp/ropeway/advance-ticket/",
-    hours: "官方一般冬季營運 10:00–21:00、上行末班 20:30；2026/12/31 特別營業尚未確認，請以當年公告與天候運行為準",
+    hours: "2026/12/31 纜車 10:00 開始營運，末班上山 17:30、下山 19:00。當日風雪可能停駛",
+    infoUrl: "https://334.co.jp/news/2026/1123-22350/",
+    checkedAt: "2026/12/6",
     access: "Day 9 規劃目標 14:45 到纜車山麓站，預留購票與排隊時間；風雪停駛時改排市區，不預設能開車上山"
   },
   "marui-imai-hakodate": {
@@ -3538,7 +3542,7 @@ function dayNineTimingDraftHtml(headingId = "day-timing-title") {
       <ol>${dayNineSchedule.map(([time, title, note]) => `<li><strong class="day-schedule-time">${escapeHtml(time)}</strong><span><b>${escapeHtml(title)}</b><small>${escapeHtml(note)}</small></span></li>`).join("")}</ol>
     </details>
     <p>護國神社 2026/12/31 午夜開放及深夜往返車輛尚未確認。12/31 白天聯絡神社，再請飯店協助確認去回程接車。出發前仍有一項不確定，或天候不佳，就在飯店跨年。</p>
-    <p class="day-schedule-sources">行前再看：<a href="https://334.co.jp/ropeway/price/" target="_blank" rel="noopener noreferrer">函館山纜車</a> · <a href="https://hakodate-kanemori.com/" target="_blank" rel="noopener noreferrer">金森倉庫</a> · <a href="tel:+81138230950">護國神社 0138-23-0950</a> · <a href="https://www.city.hakodate.hokkaido.jp/docs/2023052900065/" target="_blank" rel="noopener noreferrer">函館市計程車資訊</a> · <a href="https://www.city.hakodate.hokkaido.jp/docs/2014012100939/" target="_blank" rel="noopener noreferrer">函館市電</a></p>`;
+    <p class="day-schedule-sources">行前再看：<a href="https://334.co.jp/news/2026/1123-22350/" target="_blank" rel="noopener noreferrer">函館山跨年末班公告</a> · <a href="https://hakodate-kanemori.com/" target="_blank" rel="noopener noreferrer">金森倉庫</a> · <a href="tel:+81138230950">護國神社 0138-23-0950</a> · <a href="https://www.city.hakodate.hokkaido.jp/docs/2023052900065/" target="_blank" rel="noopener noreferrer">函館市計程車資訊</a> · <a href="https://www.city.hakodate.hokkaido.jp/docs/2014012100939/" target="_blank" rel="noopener noreferrer">函館市電</a></p>`;
 }
 
 function dayTenTimingDraftHtml(headingId = "day-timing-title") {
