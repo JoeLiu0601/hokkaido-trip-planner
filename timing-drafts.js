@@ -65,15 +65,15 @@ const dailyTimingDrafts = {
     sources: [["登別溫泉市場","https://noboribetsu-spa.jp/tw/spot/spot0169/"],["北海道道路資訊","https://info-road.hdb.hkd.mlit.go.jp/"],["藻岩山營業／冬季道路封閉","https://mt-moiwa.jp/guide/"],["NEXCO 車程估算說明","https://www.driveplaza.com/dp/SearchQuick?startPlaceKana=札幌南&arrivePlaceKana=登別東"]]
   },
   5: {
-    intro: "D5 A 線：中島公園、鰻魚飯後到大丸札幌與同棟 8F 寶可夢中心，14:20 左右離開購物區，搭地鐵去白色戀人公園。B 線同伴自駕滑雪，15:00 離開滑雪場，約 16:00 在園區入口會合；逛完四人一起搭車回 APA，晚餐後步行逛狸小路。",
+    intro: "D5 A 線：逛中島公園後 11:30 吃鰻魚飯（已訂位），再到大丸札幌與同棟 8F 寶可夢中心，14:20 左右離開購物區，搭地鐵去白色戀人公園。B 線同伴自駕滑雪，15:00 離開滑雪場，約 16:00 在園區入口會合；逛完四人一起搭車回 APA，晚餐後步行逛狸小路。",
     route: "A：APA → 薄野站搭南北線 → 中島公園／鰻魚飯 → 大丸札幌／寶可夢中心 → 大通轉東西線 → 白色戀人；B：滑雪場 15:00 出發 → 約 16:00 會合 → 一起搭車回 APA → 晚餐 → 狸小路",
     stopGroups: [["nakajima-park"],["unagi-nakajima"],["daimaru-sapporo"],["pokemon-center-sapporo"],["shiroi-koibito-park"],["tanukikoji-shopping-street"]],
     requiredIds: ["nakajima-park","unagi-nakajima","daimaru-sapporo","pokemon-center-sapporo","shiroi-koibito-park","tanukikoji-shopping-street"],
     rows: [
       ["10:00–10:20","A 線南北線：薄野 N08 → 中島公園 N09","從 APA 步行到薄野站 4 號入口，搭往真駒内 1 站約 2 分鐘。中島公園 1 號出口到公園北側；整段含步行與候車先留 20 分鐘。"],
       ["10:20–11:10","中島公園雪景散步","挑公園北側與已清雪步道走約 50 分；日本庭園冬季關閉，太冷就早點到室內。",["nakajima-park"],"約 50 分"],
-      ["11:10–11:30","步行到うなぎ仲じま","往公園北側的 Hotel Mystays Premier Sapporo Park 2F，午餐前留約 20 分找路與候位。"],
-      ["11:30–12:45","鰻魚飯午餐","先抓 75 分含點餐等候；座位與年末營業請行前確認。",["unagi-nakajima"],"約 75 分"],
+      ["11:10–11:30","步行到うなぎ仲じま","往公園北側的 Hotel Mystays Premier Sapporo Park 2F，留約 20 分步行、找路與到櫃檯報到。"],
+      ["11:30–12:45","うなぎ仲じま午餐（已訂位）","12/27 11:30 已訂位，預估 12:45 用餐結束；到店可出示訂位確認信。",["unagi-nakajima"],"約 75 分"],
       ["12:45–13:15","南北線：中島公園 N09 → さっぽろ N06","從餐廳步行到中島公園站，搭往麻生，3 站約 5 分鐘到さっぽろ，再沿 JR札幌站／大丸標示走到百貨；整段含候車與步行先留 30 分鐘。"],
       ["13:15–13:35","大丸札幌短逛","先看地下食品街或最想逛的樓層，接著上同棟 8F；這不是安排完整逛完每一層。",["daimaru-sapporo"],"約 20 分"],
       ["13:35–14:20","寶可夢中心札幌・大丸 8F","必逛約 45 分，熱門商品或入場候位另計；排隊久就縮短大丸採買，14:20 左右離開，保留 16:00 會合。",["pokemon-center-sapporo"],"約 45 分"],
