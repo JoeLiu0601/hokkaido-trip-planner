@@ -61,11 +61,6 @@
       { id: "luggage-tags", title: "行李牌、收納袋與購物袋", note: "行李加上聯絡資訊，準備髒衣／濕物收納及折疊購物袋；鎖具依行李需要。" },
       { id: "carry-on", title: "隨身必需品與備用衣物", note: "護照、錢、手機、必要藥品及貴重物隨身放；可備一套換洗。若帶零食或泡麵，先核對肉製品等檢疫限制。", url: "https://www.maff.go.jp/aqs/languages/bring_meat_cn_han.html", link: "日本動物檢疫官方說明" },
       { id: "day-bag", title: "輕便日用包、水瓶與雨具・按需", note: "每天只帶需要的物品；水瓶、折傘／雨具依習慣準備，過安檢前留意瓶內液體。" }
-    ] },
-    { id: "ski", title: "滑雪同伴・按需準備", items: [
-      { id: "ski-booking", title: "滑雪課程、雪票與租借預訂", note: "確認日期、人數、集合時間、租借與歸還方式；需要預約的先保存確認信。", url: "https://sapporo-moiwa.jp/en/rental/", link: "藻岩山滑雪場租借資訊" },
-      { id: "ski-gear", title: "雪衣褲、手套、護目鏡與安全帽", note: "逐項問清楚租借包含什麼、哪些需自備，確認尺寸與是否有庫存。" },
-      { id: "ski-cover", title: "滑雪活動的保險適用範圍", note: "滑雪者依實際活動向保險公司確認承保與除外內容，存好協助電話；不滑雪者可勾不適用。" }
     ] }
   ];
   const ids = new Set(groups.flatMap(group => group.items.map(item => item.id)));

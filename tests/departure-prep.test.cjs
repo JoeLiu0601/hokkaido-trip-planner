@@ -33,7 +33,7 @@ test('preparation restores only known boolean checks and starts collapsed on a n
   const c=setup(JSON.stringify({passport:true,license:'true',unknown:true}));
   assert.match(c.html(),/data-prep-id="passport" checked/);
   assert.doesNotMatch(c.html(),/data-prep-id="license" checked/);
-  assert.match(c.html(),/1 \/ 46 已備妥/);
+  assert.match(c.html(),/1 \/ 43 已備妥/);
   assert.doesNotMatch(c.html(),/<details[^>]*\sopen/);
   c.toggle(true);
   assert.match(c.html(),/<details[^>]*\sopen/);
@@ -56,17 +56,17 @@ test('preparation merges recent checks from another tab and keeps separate itine
   assert.match(c.html(),/data-prep-id="phone" checked/);
   assert.doesNotMatch(c.html(),/data-prep-id="license" checked/);
   c.setRaw({}); c.storage(null);
-  assert.equal(c.count.textContent,'0 / 46 已備妥');
+  assert.equal(c.count.textContent,'0 / 43 已備妥');
 });
 
 test('failed writes retain multiple checks in this visit and can be saved after recovery',()=>{
   const c=setup(); c.fail(true);
   c.change('passport',true); c.change('license',true);
-  assert.match(c.html(),/2 \/ 46 已備妥/);
+  assert.match(c.html(),/2 \/ 43 已備妥/);
   assert.match(c.status.textContent,/無法儲存/);
   assert.deepEqual(c.saved(),{});
   c.change('passport',false);
-  assert.match(c.html(),/1 \/ 46 已備妥/);
+  assert.match(c.html(),/1 \/ 43 已備妥/);
   c.fail(false); c.change('translation',true);
   assert.deepEqual(c.saved(),{license:true,translation:true});
   assert.doesNotMatch(c.status.textContent,/無法儲存/);
@@ -74,14 +74,15 @@ test('failed writes retain multiple checks in this visit and can be saved after 
 
 test('expanded checklist preserves all previous checks without completing newly separated items',()=>{
   const legacy=['passport','license','translation','rental','bookings','entry','payment','phone','winter','insurance'];
-  const c=setup(JSON.stringify(Object.fromEntries(legacy.map(id=>[id,true]))));
+  const c=setup(JSON.stringify(Object.fromEntries([...legacy, 'ski-gear'].map(id=>[id,true]))));
   const html=c.html();
   for(const id of legacy) assert.match(html,new RegExp(`data-prep-id="${id}" checked`));
-  assert.match(html,/10 \/ 46 已備妥/);
+  assert.match(html,/10 \/ 43 已備妥/);
   assert.doesNotMatch(html,/data-prep-id="(?:chargers|powerbank|gloves|medicines)" checked/);
   const itemIds=[...html.matchAll(/data-prep-id="([^"]+)"/g)].map(match=>match[1]);
-  assert.equal(itemIds.length,46);
-  assert.equal(new Set(itemIds).size,46);
+  assert.doesNotMatch(html, /data-prep-group="ski"|data-prep-id="ski-/);
+  assert.equal(itemIds.length,43);
+  assert.equal(new Set(itemIds).size,43);
 });
 
 test('categories open independently for this visit and update their own progress',()=>{
