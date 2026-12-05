@@ -71,8 +71,9 @@ const dailyTimingDrafts = {
     requiredIds: ["nakajima-park","unagi-nakajima","daimaru-sapporo","pokemon-center-sapporo","shiroi-koibito-park","tanukikoji-shopping-street"],
     rows: [
       ["10:00–10:20","A 線南北線：薄野 N08 → 中島公園 N09","從 APA 步行到薄野站 4 號入口，搭往真駒内 1 站約 2 分鐘。中島公園 1 號出口到公園北側；整段含步行與候車先留 20 分鐘。"],
-      ["10:20–11:10","中島公園雪景散步","挑公園北側與已清雪步道走約 50 分；日本庭園冬季關閉，太冷就早點到室內。",["nakajima-park"],"約 50 分"],
-      ["11:10–11:30","步行到うなぎ仲じま","往公園北側的 Hotel Mystays Premier Sapporo Park 2F，留約 20 分步行、找路與到櫃檯報到。"],
+      ["10:20–11:00","中島公園雪景散步","在北側與已清雪步道散步，11:00 從公園出發去餐廳。日本庭園冬季關閉。",["nakajima-park"],"約 40 分"],
+      ["11:00–11:20","步行到うなぎ仲じま","往公園北側的 Hotel Mystays Premier Sapporo Park 2F，含雪地步行與找路先留 20 分鐘。"],
+      ["11:20–11:30","到店報到與緩衝","到 2F 櫃檯出示訂位確認信；11:30 用餐。"],
       ["11:30–12:45","うなぎ仲じま午餐（已訂位）","12/27 11:30 已訂位，預估 12:45 用餐結束；到店可出示訂位確認信。",["unagi-nakajima"],"約 75 分"],
       ["12:45–13:15","南北線：中島公園 N09 → さっぽろ N06","從餐廳步行到中島公園站，搭往麻生，3 站約 5 分鐘到さっぽろ，再沿 JR札幌站／大丸標示走到百貨；整段含候車與步行先留 30 分鐘。"],
       ["13:15–13:35","大丸札幌短逛","先看地下食品街或最想逛的樓層，接著上同棟 8F；這不是安排完整逛完每一層。",["daimaru-sapporo"],"約 20 分"],
@@ -107,7 +108,7 @@ const dailyTimingDrafts = {
       ["18:30–19:45","札幌拉麵悠晚餐","從 Pole Town／APA 步行到薄野拉麵橫丁；約 75 分含候位，排隊太久或售完就改附近拉麵店。",["ramen-haruka"],"含候位約 75 分"],
       ["19:45–20:15","步行回 APA","今晚整理採買品與行李，方便明天退房出發洞爺湖。"]
     ],
-    notes: ["午餐時間先規劃 14:00；若你習慣準時吃，可縮短 Ario，提早到 Toriton 取號，其他購物往後移。","去回程都搭東豐線，不需轉巴士或 JR。步行估時為雪地規劃緩衝，不是官方步行保證；進地下街後以站內指標為準。","2026/11/6 查核札幌市交通局現行平日班表；12/28 週一的年末臨時調整、景點營業與餐廳候位仍未確認。錯過班次就搭同方向下一班。"],
+    notes: ["午餐時間先規劃 14:00；若你習慣準時吃，可縮短 Ario，提早到 Toriton 取號，其他購物往後移。","去回程都搭東豐線，不需轉巴士或 JR。步行估時為雪地規劃緩衝，不是官方步行保證；進地下街後以站內指標為準。","12/28（週一）依現行平日班表，年末假日班表從 12/29 開始。景點營業與餐廳候位依當日情況；錯過班次就搭同方向下一班。"],
     sources: [["豊水すすきの官方時刻表","https://www.city.sapporo.jp/st/time/documents/09sui.pdf"],["東区役所前官方時刻表","https://www.city.sapporo.jp/st/time/documents/05hiku.pdf"],["東豐線官方站間時間","https://www.city.sapporo.jp/st/subway/jikan_kyori/jikan_kyori.html"],["博物館官方交通","https://www.sapporobeer.jp/brewery/s_museum/access/"],["札幌地下鐵站內圖","https://www.city.sapporo.jp/st/subway/ekikonaizu/ekikonaizu.html"],["Ario 札幌","https://sapporo.ario.jp/"],["拉麵悠店家資訊","https://www.ramenharuka.com/maps"]]
   },
   7: {

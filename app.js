@@ -392,7 +392,7 @@ const spots = [
     season: ["winter"],
     time: "1.5h",
     best: "D5 11:30 已訂位・鰻重、ひつまぶし",
-    desc: "12/27 11:30 已訂位。中島公園散步後，步行到 Hotel Mystays Premier Sapporo Park 2F 的うなぎ仲じま；到店時可出示訂位確認信。",
+    desc: "12/27 11:30 已訂位。目標 11:20 到 Hotel Mystays Premier Sapporo Park 2F 的うなぎ仲じま，可出示訂位確認信。",
     highlight: "D5 午餐・11:30 已訂位"
   },
   {
@@ -1397,7 +1397,7 @@ const daySummaries = {
   "2": "旭川退房後先到美瑛神社，再經日之出公園與上富良野午餐，約 15:00 到精靈露臺，留到天黑看木屋燈景。午餐在まん作現場候位。晚餐可選くまげら、唯我獨尊，或到 Lawson 買輕食後直接經芦別回札幌 APA。餐廳方案原估約 18:30 出發、22:00 入住；選輕食可提早離開，抵達仍依當晚路況。大通與薄野留作彈性備選。",
   "3": "07:45 從 APA 出發，目標 08:45 抵達北海道神宮，首段含冬季行車、停車與步行先留一小時。神宮約 50 分鐘，先參拜，09:00 授與所開門後買梅酒「神宮の梅」＋御守；接著手稻只停靠買御守；小樽午餐若雞／武田／ニュー三幸擇一後，再到小樽稻荷短暫參拜。玻璃店、童話十字路後到群青・翠、上天狗山看夜景，再逛運河。晚餐從 ISO／和楽擇一，回札幌後到 Sandria 買 D4 早餐。伏見稻荷依D4／D6當日清單與天候安排。",
   "4": "06:30 從 APA 出發，逛登別地獄谷，在溫泉街閻魔堂附近自選午餐，再回札幌。依當日行程在 SOTORENT 手稻站前店取滑雪用具，取件約 1 小時，預約時段與到店截止先確認。藻岩山夜景看完下山再吃晚餐，店家當天決定。",
-  "5": "白天分組：A 線從薄野站搭南北線一站到中島公園，散步後 11:30 到うなぎ仲じま吃鰻魚飯（已訂位），再搭車到大丸與同棟 8F 寶可夢中心，再經大通轉車到白色戀人公園。B 線同伴自駕滑雪，約 15:00 從藻岩山滑雪場出發。約 16:00 在白色戀人公園入口會合、一起看燈飾，逛完搭同伴的車回 APA，晚餐後步行逛狸小路。雪天會合可延至 16:30。",
+  "5": "白天分組：A 線從薄野站搭南北線一站到中島公園，11:00 離開公園、11:20 到うなぎ仲じま，11:30 吃鰻魚飯（已訂位）。餐後搭車到大丸與同棟 8F 寶可夢中心，再經大通轉車到白色戀人公園。B 線同伴自駕滑雪，約 15:00 從藻岩山滑雪場出發。約 16:00 在白色戀人公園入口會合、一起看燈飾，逛完搭同伴的車回 APA，晚餐後步行逛狸小路。雪天會合可延至 16:30。",
   "6": "A線搭車逛啤酒博物館、Ario與Toriton，下午回市中心逛地下街；晚餐後約20:30到伏見稻荷夜間參拜，計程車往返，約21:45回APA。B線同伴自駕滑雪，會合另約；若改成藻岩山夜景，需重排晚餐與交通。",
   "7": "約07:00從札幌APA退房出發，冬季含休息先抓約3小時、約10:00到真狩村；多出的時間留給休息與羊蹄山短拍，午餐仍等11:30後供餐。午餐後經SAIRO展望台到洞爺湖，15:15左右入住Toya Kohan Tei；不安排火口，下午留給泡湯與休息。車程為冬季估計。",
   "8": "07:00 從洞爺湖出發，約10:45到函館飯店寄行李、加油還車，再吃函館站前小丑漢堡，搭市電去五稜郭。公園有餘裕才短逛；15:30到塔購票、16:00–17:30看日景轉夜景，之後到對面的回轉壽司旬花吃晚餐，約20:05回飯店入住。湖畔亭早餐07:00開始，這版自備；車程與候餐皆為估計。",
@@ -1467,7 +1467,7 @@ const dayNineTimingDraft = {
   },
   "hakodate-mt": {
     time: "15:30–17:00", duration: "約 1.5 小時",
-    note: "14:15 離開海灣，目標 14:45 到山麓站，預留約 45 分鐘購票、排隊與上山。15:30–17:00 看日景轉夜景，冷時到室內取暖；17:00 開始排隊下山，連回站前交通留至 18:15。實際依風雪、當日排隊及 2026/12/31 特別營業調整。"
+    note: "14:15 離開海灣，目標 14:45 到山麓站，預留約 45 分鐘購票、排隊與上山。15:30–17:00 看日景轉夜景，冷時到室內取暖；17:00 開始排隊下山，連回站前交通留至 18:15。12/31 末班上山 17:30、下山 19:00，遇風雪仍以當日營運為準。"
   },
   "hakodate-gokoku-shrine": {
     time: "23:40–翌日00:30", duration: "約 50 分（待確認）",
@@ -2277,6 +2277,7 @@ const drivingPlaceOverrides = {
   "makkari-village": "道の駅 真狩フラワーセンター 北海道虻田郡真狩村字光8番地3",
   "nippon-rentacar-new-chitose": "北海道千歳市美々758-136 ニッポンレンタカー新千歳空港営業所",
   "moiwa-yama": "もいわ山ロープウェイ山麓駅 札幌 北海道",
+  "goryokaku-tower": "五稜郭タワー 正面入口 函館",
   "hakodate-mt": "函館山ロープウェイ山麓駅 函館市元町19-7",
   "hakodate-station-airport-bus": "函館駅前バスターミナル 11番のりば",
   "lagent-hakodate-ekimae": "ラ・ジェント・ステイ函館駅前 函館市若松町12-8"
@@ -3182,11 +3183,93 @@ function getDaySixTransport(day, index, spotId) {
   return null;
 }
 
-function getStopTransport(day, index, spotId, skipNakajimaPark = false) {
-  if (day !== 5) return getDaySixTransport(day, index, spotId);
+function getHakodateTransport(day, spotId, previous) {
+  const station = "函館駅前停留場 函館市電";
+  const goryokaku = "五稜郭公園前停留場 函館市電";
+  const jujigai = "十字街停留場 函館市電";
+  const hotel = drivingPlaceOverrides["lagent-hakodate-ekimae"];
+  const outbound = "搭 2 系統往「谷地頭」或 5 系統往「函館どつく前」";
+  const inbound = "搭 2 或 5 系統往「湯の川」";
+  const walk = (text, label, destination) => ({ text, label, destination, mode: "walking" });
+  const tram = (text, origin, destination) => ({ text, label: "查看這段市電路線", origin, destination, mode: "transit" });
+  if (day === 8 && ["goryokaku", "goryokaku-tower"].includes(spotId) &&
+      ["lucky-pierrot-hakodate-station", "lagent-hakodate-ekimae"].includes(previous)) {
+    const destination = drivingPlaceOverrides[spotId] || "五稜郭公園 正面広場 函館";
+    return {
+      summary: "市電往湯の川｜函館駅前 → 五稜郭公園前",
+      boarding: { label: "走到函館站前市電站", destination: station },
+      steps: [
+        walk("從站前區步行到路面上的「函館駅前」市電站。", "步行到函館駅前電停", station),
+        tram(inbound + "，在「五稜郭公園前」下車。", station, goryokaku),
+        walk("下車後步行約 15–20 分鐘（已留雪地餘裕）。直接登塔就走到售票入口；有空再逛公園。", "下車後步行導航", destination)
+      ]
+    };
+  }
+  if (day === 8 && spotId === "lagent-hakodate-ekimae" && previous === "hakodate-shunka-sushi") {
+    return {
+      summary: "晚餐後搭市電｜五稜郭公園前 → 函館駅前",
+      boarding: { label: "走到五稜郭公園前電停", destination: goryokaku },
+      steps: [
+        walk("吃完旬花，走回「五稜郭公園前」電停，雪地先留 15–20 分鐘。", "步行到五稜郭公園前電停", goryokaku),
+        tram(outbound + "，在「函館駅前」下車。", goryokaku, station),
+        walk("下車後步行回 La’gent Stay 辦理入住。", "步行回 La’gent Stay", hotel)
+      ]
+    };
+  }
+  if (day === 9 && spotId === "hachimanzaka" && !previous) {
+    const suehirocho = "末広町停留場 函館市電";
+    return {
+      summary: "搭 5 系統往函館どつく前｜函館駅前 → 末広町",
+      boarding: { label: "走到函館站前市電站", destination: station },
+      steps: [
+        walk("從飯店走到路面上的「函館駅前」市電站。", "步行到函館駅前電停", station),
+        tram("搭 5 系統往「函館どつく前」，在「末広町」下車。末広町只有 5 系統會到。", station, suehirocho),
+        walk("下車後沿八幡坂上坡到拍照點。積雪先留 15 分鐘。", "下車後步行去八幡坂", "八幡坂 函館")
+      ]
+    };
+  }
+  if (day === 9 && spotId === "hakodate-mt" && previous === "kanemori-warehouse") {
+    return {
+      summary: "纜車下山後搭市電｜十字街 → 函館駅前",
+      steps: [
+        walk("先從金森倉庫步行到山麓站。12/31 纜車末班上山 17:30、下山 19:00；依行程 17:00 開始排隊下山。", "步行到函館山纜車山麓站", drivingPlaceOverrides[spotId]),
+        walk("回到山麓站後，沿坡走到「十字街」市電站。路面滑或排隊太久時可從山麓站搭計程車回飯店。", "下山後步行到十字街電停", jujigai),
+        tram(inbound + "，在「函館駅前」下車。", jujigai, station),
+        walk("步行回飯店附近吃飯、休息。午夜到護國神社的來回計程車，白天先請飯店協助確認。", "步行回 La’gent Stay", hotel)
+      ]
+    };
+  }
+  if (day === 10 && spotId === "motomachi" && (!previous || previous === "morning-market")) {
+    return {
+      summary: "原元町路線｜函館駅前 → 十字街",
+      boarding: { label: "走到函館站前市電站", destination: station },
+      steps: [
+        walk("10:15 前完成退房並寄放行李，再走到路面上的「函館駅前」市電站。", "步行到函館駅前電停", station),
+        tram(outbound + "，在「十字街」下車。", station, jujigai),
+        walk("下車後步行上坡逛元町，11:45 往回走。", "下車後步行逛元町", "函館 元町 カトリック元町教会")
+      ]
+    };
+  }
+  if (day === 10 && spotId === "hakodate-station-airport-bus" && previous === "motomachi") {
+    return {
+      summary: "11:45 元町折返｜市電回站前 → 取行李 → 11 號站牌",
+      steps: [
+        walk("11:45 沿坡從元町走回「十字街」市電站。", "步行到十字街電停", jujigai),
+        tram(inbound + "，在「函館駅前」下車。", jujigai, station),
+        walk("先回 La’gent Stay 取齊行李。", "回飯店取行李", hotel),
+        walk(`13:10 前帶齊行李到函館站前巴士總站 11 號。首選 ${dayTenBusTime} 搭函館帝產巴士；客滿或延誤就改計程車去機場。`, "走到機場巴士 11 號站牌", drivingPlaceOverrides[spotId])
+      ]
+    };
+  }
+  return null;
+}
+
+function getStopTransport(day, index, spotId, skipNakajimaPark = false, previousOverride) {
   const stops = state.plan[day] || [];
   if (index < 0 || stops[index] !== spotId) return null;
-  const previous = stops[index - 1];
+  const previous = previousOverride ?? stops[index - 1];
+  if (day >= 8) return getHakodateTransport(day, spotId, previous);
+  if (day !== 5) return getDaySixTransport(day, index, spotId);
   const susukino = "すすきの駅 4番出入口 札幌市営地下鉄南北線";
   const nakajima = "中島公園駅 札幌市営地下鉄南北線";
   const sapporo = "さっぽろ駅 札幌市営地下鉄南北線";
@@ -3207,7 +3290,7 @@ function getStopTransport(day, index, spotId, skipNakajimaPark = false) {
         train(`搭南北線往「真駒内（Makomanai）」，坐 1 站約 2 分鐘，在「中島公園 N09」下車${directLunch ? "。" : "，從 1 號出口到公園北側。"}`, "查看薄野到中島公園", susukino, nakajima),
         directLunch
           ? walk("從中島公園站步行約 2 分鐘到 Hotel Mystays Premier Sapporo Park 2F。若已在車站附近，可直接用這個步行導航。", "步行到うなぎ仲じま", drivingPlaceOverrides["unagi-nakajima"])
-          : { text: "公園北側逛到約 11:10，再走去 2F 的うなぎ仲じま吃 11:30 午餐。風雪大可晚一點從 APA 出發，走同一段地鐵直接去餐廳。" }
+          : { text: "公園北側逛到 11:00，步行到飯店 2F 的うなぎ仲じま，目標 11:20 到店，11:30 已訂位。風雪大可從 APA 搭同一段地鐵直接去餐廳。" }
       ]
     };
   }
@@ -3246,12 +3329,13 @@ function daySixStepUrl(step) {
   return `https://www.google.com/maps/dir/?api=1&${step.origin ? `origin=${encodeURIComponent(step.origin)}&` : ""}destination=${encodeURIComponent(step.destination)}&travelmode=${step.mode}${step.mode === "walking" ? "&dir_action=navigate" : ""}`;
 }
 
-function stopTransportHtml(day, index, spotId, skipNakajimaPark = false) {
-  const guide = getStopTransport(day, index, spotId, skipNakajimaPark);
+function stopTransportHtml(day, index, spotId, skipNakajimaPark = false, previousOverride) {
+  const guide = getStopTransport(day, index, spotId, skipNakajimaPark, previousOverride);
   if (!guide) return "";
-  return `<details class="day-six-transport"><summary>${escapeHtml(guide.summary)}<span>查看${guide.timetable ? "搭車步驟與班次" : guide.boarding ? "搭車步驟" : "步行方式"}</span></summary>
+  const usesTransit = guide.steps.some(step => step.mode === "transit");
+  return `<details class="day-six-transport"><summary>${escapeHtml(guide.summary)}<span>查看${guide.timetable ? "搭車步驟與班次" : guide.boarding || usesTransit ? "搭車步驟" : "步行方式"}</span></summary>
     <ol>${guide.steps.map(step => `<li><p>${escapeHtml(step.text)}</p>${step.destination ? `<a class="small-button map-link" href="${escapeHtml(daySixStepUrl(step))}" target="_blank" rel="noopener noreferrer">${escapeHtml(step.label)}</a>` : ""}</li>`).join("")}</ol>
-    ${guide.timetable ? `<div class="day-six-timetable"><strong>${escapeHtml(guide.timetableTitle)}</strong><p>現行平日參考班次・白天多為約 7–8 分一班</p><dl>${guide.timetable.map(([hour, minutes]) => `<div><dt>${escapeHtml(hour)}</dt><dd>${escapeHtml(minutes)}</dd></div>`).join("")}</dl><p>2026/11/6 查核官方現行班表；D6 12/28（週一）年末臨時調整尚未確認，並非即時到站資訊。時間對不上就搭同方向下一班，不必追車。</p><a class="small-button map-link" href="${guide.timetableUrl}" target="_blank" rel="noopener noreferrer">官方完整時刻表</a><a class="small-button map-link" href="${guide.sourceUrl}" target="_blank" rel="noopener noreferrer">官方交通說明</a></div>` : ""}
+    ${guide.timetable ? `<div class="day-six-timetable"><strong>${escapeHtml(guide.timetableTitle)}</strong><p>現行平日參考班次・白天多為約 7–8 分一班</p><dl>${guide.timetable.map(([hour, minutes]) => `<div><dt>${escapeHtml(hour)}</dt><dd>${escapeHtml(minutes)}</dd></div>`).join("")}</dl><p>12/28（週一）依平日班表，年末假日班表從 12/29 開始。錯過就搭同方向下一班。</p><a class="small-button map-link" href="${guide.timetableUrl}" target="_blank" rel="noopener noreferrer">官方完整時刻表</a><a class="small-button map-link" href="${guide.sourceUrl}" target="_blank" rel="noopener noreferrer">官方交通說明</a></div>` : ""}
   </details>`;
 }
 
@@ -3270,7 +3354,15 @@ function dayTenMorningBackupHtml(day, spotId) {
   </details>`;
 }
 
-function getStopNavigation(day, index, spot, skipNakajimaPark = false) {
+function getStopNavigation(day, index, spot, skipNakajimaPark = false, previousOverride) {
+  if (day === 1 && spot.id === "nippon-rentacar-new-chitose") {
+    return {
+      url: "https://www.nipponrentacar.co.jp/shop/area/hokkaido/chitoseair.html",
+      label: "看機場 1F 接駁櫃台位置",
+      mode: "",
+      note: "到國內線 1F「到着口3」附近的 NIPPON 櫃台報到，再搭接駁車到營業所取車。"
+    };
+  }
   if (day === 5 && index >= 0 && state.plan[5]?.[index] === spot.id && spot.id === "cocono-susukino") {
     return {url: daySixStepUrl({destination:drivingPlaceOverrides[spot.id],mode:"walking"}), label:"步行到COCONO", mode:"walking", beforeUrl: state.plan[5][index-1] === "shiroi-koibito-park" ? getDayFiveReturnUrl() : "", beforeLabel:"先搭同伴車回 APA", note:"白色戀人結束先搭同伴車回APA、吃晚餐，再步行到COCONO；購物樓層一般21:00結束，可與狸小路擇一或各縮短。"};
   }
@@ -3282,7 +3374,7 @@ function getStopNavigation(day, index, spot, skipNakajimaPark = false) {
   if (day === 5 && spot.id === "pokemon-center-sapporo" && state.plan[5]?.[index - 1] === "daimaru-sapporo") {
     return { url: getMapUrl(spot), label: "查看同棟 8F 位置", mode: "", note: "已在大丸內，搭電梯／手扶梯上 8F，不需出大樓。" };
   }
-  const boarding = getStopTransport(day, index, spot.id, skipNakajimaPark)?.boarding;
+  const boarding = getStopTransport(day, index, spot.id, skipNakajimaPark, previousOverride)?.boarding;
   const mode = boarding ? "transit" : getStopNavigationMode(day, index, spot.id);
   const destination = mode === "driving" ? getDrivingPlaceQuery(spot)
     : drivingPlaceOverrides[spot.id] || `${spot.name} ${spot.area} 北海道`;

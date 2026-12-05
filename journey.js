@@ -262,7 +262,7 @@
   function summaryText(spot) {
     const summaries = {
       "new-chitose-airport": "BR166 11:00 抵達，先入境、領行李，再留約 1 小時逛機場；13:15 左右前往租車櫃台。",
-      "nippon-rentacar-new-chitose": "先在機場櫃台報到，再搭接駁車到營業所取車。",
+      "nippon-rentacar-new-chitose": "到國內線 1F「到着口3」附近的 NIPPON 櫃台報到，搭接駁車到營業所取車。",
       "premier-cabin-asahikawa": "機場逛街、取車後約 14:15 出發往旭川，途中補餐、休息；約 17:45 入住放行李；青池另作可略過支線，通常趕不上 17:00。",
       "aeon-mall-asahikawa-ekimae": "步行到站前 AEON，先補雪靴、防滑鞋與保暖配件。",
       "asahikawa-heiwa-dori": "在站前商店街散步、找晚餐，吃完回飯店休息。",
@@ -286,8 +286,7 @@
       const stage = {
         "d8-luggage-drop": { targetId: dayEightHotelId, mode: "driving", label: "開車到飯店寄行李" },
         "d8-car-return": { destination: "ニッポンレンタカー 函館駅前営業所 函館市若松町22番5号", mode: "driving", label: "NIPPON 門市導航" },
-        "lucky-pierrot-hakodate-station": { targetId: id, mode: "walking", label: "步行導航" },
-        [dayEightHotelId]: { targetId: dayEightHotelId, mode: "transit", label: "搭車回飯店" }
+        "lucky-pierrot-hakodate-station": { targetId: id, mode: "walking", label: "步行導航" }
       }[id];
       if (stage) {
         const destination = stage.destination || getDrivingPlaceQuery(spotById(stage.targetId));
@@ -300,10 +299,31 @@
       const destination = "JR函館駅 正面入口 函館市若松町12-13";
       return { url: daySixStepUrl({ destination, mode: "walking" }), label: "步行導航", mode: "walking" };
     }
-    const index = (state.plan[state.selectedDay] || []).indexOf(id);
-    const skipNakajimaPark = state.selectedDay === 5 && statusFor("nakajima-park") === "skipped";
-    const nav = getStopNavigation(state.selectedDay, index, spotById(id), skipNakajimaPark);
-    return { ...nav, url: nav.boardingUrl || nav.url, label: nav.boardingLabel || (nav.label === "地圖" ? "開啟地圖" : nav.label) };
+    const { day, index, skipNakajimaPark, previous } = journeyTransportContext(id);
+    const nav = getStopNavigation(day, index, spotById(id), skipNakajimaPark, previous);
+    return { ...nav, url: nav.boardingUrl || nav.url, label: nav.boardingLabel || (nav.label === "地圖" ? "開啟地圖" : nav.label),
+      showPlannedRoute: day === 8 && id === dayEightHotelId && previous ? false : nav.showPlannedRoute };
+  }
+
+  function journeyTransportContext(id) {
+    const day = state.selectedDay;
+    const stops = state.plan[day] || [];
+    const index = stops.indexOf(id);
+    const skipNakajimaPark = day === 5 && statusFor("nakajima-park") === "skipped";
+    let previous;
+    if (day === 8 && isDayTimingDraftApplicable(8)) {
+      if (id === "goryokaku-tower" && stops[index - 1] === "goryokaku" && statusFor("goryokaku") !== "done") {
+        previous = "lucky-pierrot-hakodate-station";
+      }
+      if (id === dayEightHotelId) previous = "hakodate-shunka-sushi";
+    }
+    return { day, index, skipNakajimaPark, previous };
+  }
+
+  function journeyTransportHtml(id) {
+    if (id === "hakodate-station-airport-bus" && stationRouteActive()) return "";
+    const { day, index, skipNakajimaPark, previous } = journeyTransportContext(id);
+    return stopTransportHtml(day, index, id, skipNakajimaPark, previous);
   }
 
   function companionGroupTransform(x, y) {
@@ -441,7 +461,7 @@
     const nav = navigationFor(id);
     const logistics = stationRouteActive() && id === "lagent-hakodate-ekimae" ? null : getSpotLogistics(id);
     const planIndex = (state.plan[state.selectedDay] || []).indexOf(id);
-    const transportGuide = stopTransportHtml(state.selectedDay, planIndex, id, state.selectedDay === 5 && statusFor("nakajima-park") === "skipped");
+    const transportGuide = journeyTransportHtml(id);
     return `<div class="winter-focus-top"><span class="winter-focus-eyebrow">${preview ? "正在預覽這一站" : "接下來去哪裡"}</span><span>${escapeHtml(timingText(spot))}</span></div>
       <h3 id="journey-next-title" tabindex="-1">${escapeHtml(spot.name)}</h3><p class="winter-focus-summary">${escapeHtml(summaryText(spot))}</p>
 
@@ -602,7 +622,7 @@
     const nav = navigationFor(id);
     const logistics = stationRouteActive() && id === "lagent-hakodate-ekimae" ? null : getSpotLogistics(id);
     const timing = travelTiming(id);
-    const transportGuide = stopTransportHtml(state.selectedDay, (state.plan[state.selectedDay] || []).indexOf(id), id, state.selectedDay === 5 && statusFor("nakajima-park") === "skipped");
+    const transportGuide = journeyTransportHtml(id);
     return `
       <li class="journey-stop is-${status}${id === nextId ? " is-next" : ""}">
         <span class="journey-stop-dot" aria-hidden="true">${status === "done" ? "✓" : status === "skipped" ? "↷" : index + 1}</span>

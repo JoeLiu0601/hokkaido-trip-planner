@@ -22,6 +22,9 @@ function setup() {
 test('current D5/6/7/9 plans receive times without changing shared stops or base templates', () => {
   const {state, api} = setup(), before = JSON.stringify(state.plan);
   for (const day of [5,6,7,9]) assert.equal(api.isDayTimingDraftApplicable(day), true, `D${day}`);
+  assert.equal(api.getTimingDraftForStop(5,'nakajima-park').time, '10:20–11:00');
+  assert.deepEqual(Array.from(api.getDailyTimingDraft(5).rows.slice(2, 5), row => row[0]),
+    ['11:00–11:20', '11:20–11:30', '11:30–12:45']);
   assert.equal(api.getTimingDraftForStop(5,'stellar-place').time, '14:20–14:45');
   assert.equal(api.getTimingDraftForStop(5,'shiroi-koibito-park').time, '16:00–18:00');
   assert.equal(api.getTimingDraftForStop(6,'sapporo-fushimi-inari').time, '20:30–21:00');

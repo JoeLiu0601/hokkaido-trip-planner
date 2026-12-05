@@ -1,4 +1,4 @@
-const VERSION = "20261206-d5-unagi-booked";
+const VERSION = "20261206-d5-lunch-buffer";
 const CACHE_NAME = `hokkaido-shell-${VERSION}`;
 const SHELL = [
   "./", "./index.html", "./styles.css?v=20261103-day-flights", "./journey.css?v=20261104-sapporo-shopping",

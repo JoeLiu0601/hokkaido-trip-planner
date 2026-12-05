@@ -17,7 +17,7 @@ const runtime = vm.runInNewContext(
   + section('const hakodateTransitLegs =', 'function normalizeSyncCode(')
   + section('function getDayFiveReturnUrl()', 'function dayDepartureHtml(')
   + '\nfunction spotById(id) { return spots.find(spot => spot.id === id); }'
-  + '\n({ state, spotById, getStopNavigation, getDrivingRouteUrlForStop, getGroupRouteForDay, getDayFiveReturnUrl, getDayFiveMeetingUrl, getDriveInfoForStop, getDaySixTransport, daySixStepUrl });',
+  + '\n({ state, spotById, getStopNavigation, getDrivingRouteUrlForStop, getGroupRouteForDay, getDayFiveReturnUrl, getDayFiveMeetingUrl, getDriveInfoForStop, getDaySixTransport, getStopTransport, daySixStepUrl });',
   { state: { plan: {} } }
 );
 
@@ -83,6 +83,11 @@ for (const [name, day, stops, mode] of cases) {
     const url = new URL(nav.url);
     assert.equal(nav.mode, mode);
     assert.equal(url.searchParams.has('origin'), false, 'primary action must not lock the user to a planned origin');
+    if (stops[index] === 'nippon-rentacar-new-chitose') {
+      assert.match(nav.note, /國內線 1F.*到着口3/);
+      assert.equal(url.href, 'https://www.nipponrentacar.co.jp/shop/area/hokkaido/chitoseair.html');
+      return;
+    }
     if (!mode) {
       assert.equal(nav.label, '搜尋地點');
       assert.match(url.pathname, /\/search\//);
@@ -262,6 +267,43 @@ test('travel view prioritizes the boarding walk without changing other days navi
   runtime.state.selectedDay = 3;
   runtime.state.plan[3] = ['hokkaido-shrine'];
   assert.equal(new URL(navFor('hokkaido-shrine').url).searchParams.get('travelmode'), 'driving');
+});
+
+test('D8 travel navigation uses the station if the optional park was skipped, and takes the tram back after dinner', () => {
+  const journey = fs.readFileSync(path.join(__dirname, '..', 'journey.js'), 'utf8');
+  const body = journey.slice(journey.indexOf('  function navigationFor('), journey.indexOf('  function companionGroupTransform('));
+  let parkStatus = 'pending';
+  const navFor = vm.runInNewContext(body + '\n navigationFor;', {
+    ...runtime,
+    dayEightHotelId: 'lagent-hakodate-ekimae',
+    isDayTimingDraftApplicable: day => day === 8,
+    statusFor: () => parkStatus
+  });
+  runtime.state.selectedDay = 8;
+  runtime.state.plan[8] = ['lagent-hakodate-ekimae', 'lucky-pierrot-hakodate-station', 'goryokaku', 'goryokaku-tower', 'hakodate-shunka-sushi'];
+  const destinationFor = id => new URL(navFor(id).url).searchParams.get('destination');
+  assert.match(destinationFor('goryokaku-tower'), /函館駅前停留場/);
+  parkStatus = 'skipped';
+  assert.match(destinationFor('goryokaku-tower'), /函館駅前停留場/);
+  parkStatus = 'done';
+  assert.match(destinationFor('goryokaku-tower'), /五稜郭タワー/);
+  assert.match(destinationFor('lagent-hakodate-ekimae'), /五稜郭公園前停留場/);
+  assert.equal(navFor('lagent-hakodate-ekimae').showPlannedRoute, false);
+});
+
+test('D9 and D10 tram guides retain the line directions and the airport bus link', () => {
+  runtime.state.plan[9] = ['hachimanzaka', 'kanemori-warehouse', 'hakodate-mt'];
+  const hachimanzaka = runtime.getStopTransport(9, 0, 'hachimanzaka');
+  assert.match(hachimanzaka.steps[1].text, /搭 5 系統.*函館どつく前.*末広町/);
+  const ropeway = runtime.getStopTransport(9, 2, 'hakodate-mt');
+  assert.match(ropeway.steps[0].text, /17:30.*19:00/);
+  assert.match(ropeway.steps[2].text, /湯の川/);
+  runtime.state.plan[10] = ['morning-market', 'motomachi', 'hakodate-station-airport-bus'];
+  const stationReturn = runtime.getStopTransport(10, 2, 'hakodate-station-airport-bus');
+  assert.match(stationReturn.steps[2].text, /取齊行李/);
+  assert.match(stationReturn.steps[3].destination, /11番のりば/);
+  const bus = runtime.getStopNavigation(10, 2, runtime.spotById('hakodate-station-airport-bus'));
+  assert.match(new URL(bus.url).searchParams.get('destination'), /11番のりば/);
 });
 
 test('D6 COCONO drive information renders for both nearby walking and reordered transit', () => {
