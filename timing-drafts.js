@@ -97,7 +97,7 @@ const dailyTimingDrafts = {
       ["09:15–10:00","早餐、準備出門","午餐安排較晚，早餐先吃飽。今天搭東豐線與步行。"],
       ["10:00–11:00","東豐線直達：APA → 啤酒博物館","APA 步行 15–20 分鐘到豊水すすきの H09 的 2 號入口，進站另留 5 分鐘；目標搭現行平日 10:29 往栄町，4 站約 8 分鐘到東区役所前 H05，4 號出口再走 15–20 分鐘到博物館。下一班 10:37、10:44 可銜接。12/28 依現行平日班表，年末假日班表從 12/29 開始。"],
       ["11:00–12:00","札幌啤酒博物館自行參觀","D6 是週一，不排週一停辦的導覽；若有自行參觀後的付費試飲需求，另留時間。當年度年末營業仍需再查。",["sapporo-beer-museum"],"約 1 小時"],
-      ["12:00–13:30","Ario 購物、休息","與博物館相鄰，步行串接；肚子餓可少量點心，留胃口給稍後壽司。",["ario-sapporo"],"約 1.5 小時"],
+      ["12:00–13:30","Ario 札幌・Workman","從博物館步行到 Ario，先上 2F 逛 Workman。逛完有時間再採買或休息。",["ario-sapporo"],"約 1.5 小時"],
       ["13:30–14:00","步行／計程車至 Toriton","雪地步行先留約 30 分鐘；太冷或路面不好就搭計程車。到店先取號，無座位預約，實際候位另計。"],
       ["14:00–15:30","Toriton 迴轉壽司午餐","離峰規劃仍留 90 分含候位；若要等超過 1 小時，可改鄰近餐廳，或刪減後面的購物時間。",["toriton-kita8"],"含候位約 1.5 小時"],
       ["15:30–16:30","東豐線：東区役所前 H05 → 大通 H08","Toriton 雪地步行 15–20 分鐘到東区役所前站 4 號入口，進站另留 5 分鐘；先抓現行平日 15:57 往福住，錯過接 16:05。3 站約 6 分鐘到大通 H08，再循南北線／すすきの／Pole Town 指標走 10–15 分鐘到地下街；這段全程規劃 1 小時。"],
@@ -108,7 +108,7 @@ const dailyTimingDrafts = {
       ["19:45–20:15","步行回 APA","今晚整理採買品與行李，方便明天退房出發洞爺湖。"]
     ],
     notes: ["午餐時間先規劃 14:00；若你習慣準時吃，可縮短 Ario，提早到 Toriton 取號，其他購物往後移。","去回程都搭東豐線，不需轉巴士或 JR。步行估時為雪地規劃緩衝，不是官方步行保證；進地下街後以站內指標為準。","12/28（週一）依現行平日班表，年末假日班表從 12/29 開始。景點營業與餐廳候位依當日情況；錯過班次就搭同方向下一班。"],
-    sources: [["豊水すすきの官方時刻表","https://www.city.sapporo.jp/st/time/documents/09sui.pdf"],["東区役所前官方時刻表","https://www.city.sapporo.jp/st/time/documents/05hiku.pdf"],["東豐線官方站間時間","https://www.city.sapporo.jp/st/subway/jikan_kyori/jikan_kyori.html"],["博物館官方交通","https://www.sapporobeer.jp/brewery/s_museum/access/"],["札幌地下鐵站內圖","https://www.city.sapporo.jp/st/subway/ekikonaizu/ekikonaizu.html"],["Ario 札幌","https://sapporo.ario.jp/"],["拉麵悠店家資訊","https://www.ramenharuka.com/maps"]]
+    sources: [["豊水すすきの官方時刻表","https://www.city.sapporo.jp/st/time/documents/09sui.pdf"],["東区役所前官方時刻表","https://www.city.sapporo.jp/st/time/documents/05hiku.pdf"],["東豐線官方站間時間","https://www.city.sapporo.jp/st/subway/jikan_kyori/jikan_kyori.html"],["博物館官方交通","https://www.sapporobeer.jp/brewery/s_museum/access/"],["札幌地下鐵站內圖","https://www.city.sapporo.jp/st/subway/ekikonaizu/ekikonaizu.html"],["Ario 札幌","https://sapporo.ario.jp/"],["Ario 2F Workman","https://sapporo.ario.jp/shop/1100000164/"],["拉麵悠店家資訊","https://www.ramenharuka.com/maps"]]
   },
   7: {
     intro: "約07:00從APA退房出發，冬季含休息先抓約3小時，約10:00到真狩村。提早抵達的時間留給羊蹄山短拍與休息，午餐仍排11:30；經SAIRO展望台到洞爺湖，15:15左右入住湖畔亭，不排火口。",
@@ -310,10 +310,10 @@ function getDaySixBaseTimingDraft(stops) {
       ...shoppingRows.filter(row => stops.includes(row[3][0])),
       ["11:35–12:15", "東豐線：札幌站 → 啤酒博物館", "沿東豐線指標走到さっぽろ H07，搭往栄町，2 站到東区役所前 H05。從 4 號出口步行約 15–20 分鐘。"],
       ["12:15–13:00", ...base.rows[2].slice(1,4), "約 45 分鐘"],
-      ["13:00–13:30", "Ario 短逛／休息", "啤酒博物館隔壁，先留 30 分鐘。若早上逛得較久，可直接走去 Toriton。", ["ario-sapporo"], "約 30 分鐘"],
+      ["13:00–13:30", "Ario 札幌・Workman", "從啤酒博物館步行到隔壁 Ario，這 30 分鐘優先去 2F 的 Workman，再前往 Toriton。", ["ario-sapporo"], "約 30 分鐘"],
       ...base.rows.slice(4)
     ],
-    notes: ["優先逛寶可夢中心。上午若延誤，縮短 Stellar Place 或 Ario，保留 Toriton 午餐時間。", ...base.notes.slice(2)]
+    notes: ["優先逛寶可夢中心和 Ario 2F 的 Workman。上午若延誤，先縮短 Stellar Place 或 Ario 其他店，保留 Toriton 午餐時間。", ...base.notes.slice(2)]
   };
 }
 
