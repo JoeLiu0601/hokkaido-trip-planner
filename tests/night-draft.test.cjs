@@ -58,13 +58,13 @@ test('D4 retains the night ropeway and D5 visits Shiroi Koibito Park and returns
   assert.equal(runtime.dayDepartures[4].time, '06:30');
   assert.deepEqual(Array.from(plan[4]), ['noboribetsu-valley', 'noboribetsu-onsen-street', 'moiwa-yama']);
   assert.ok(!plan[5].includes('moiwa-yama'));
-  assert.deepEqual(Array.from(plan[5]), ['nakajima-park','unagi-nakajima','hokkaido-university','shiroi-koibito-park','tanukikoji-shopping-street']);
+  assert.deepEqual(Array.from(plan[5]), ['nakajima-park','unagi-nakajima','hokkaido-university','shiroi-koibito-park','tokuju-k-place','tanukikoji-shopping-street']);
   const d5 = runtime.buildDayFiveTimingDraft(plan[5]).rows;
   assert.equal(d5.find(row => row[3]?.includes('hokkaido-university'))[0], '13:25–14:40');
   const row = d5.find(row => row[3]?.includes('shiroi-koibito-park'));
   assert.equal(row[0], '16:00–18:00');
-  assert.match(d5.at(-3)[1], /宮の沢 → 大通 → 薄野/);
-  assert.equal(d5.at(-1)[0], '20:00–21:00');
+  assert.match(d5.at(-4)[1], /宮の沢 → 大通 → 札幌站/);
+  assert.equal(d5.at(-1)[0], '21:00–22:00');
   assert.deepEqual(Array.from(plan[6]).slice(0,3), ['daimaru-sapporo','pokemon-center-sapporo','stellar-place']);
   const d6 = runtime.buildDaySixTimingDraft(plan[6]).rows;
   assert.equal(d6.find(row => row[3]?.includes('pokemon-center-sapporo'))[0], '10:40–11:20');

@@ -61,12 +61,17 @@ test('D10 station route shows luggage, food, bus and flight without the Motomach
   }
 });
 
-test('D5 retains the reservation and lists the subway ride back to APA', () => {
-  const {api}=setup();
+test('D5 retains lunch and changes the return route only with the K-place dinner stop', () => {
+  const {state,api}=setup();
   const html=api.completeScheduleHtml(5);
   assert.match(html,/11:30–12:45/);
-  assert.match(html,/宮の沢 → 大通 → 薄野/);
+  assert.match(html,/宮の沢 → 大通 → 札幌站/);
+  assert.match(html,/19:30–21:00.*德壽 K-place 燒肉（暫定）.*尚未訂位/s);
   assert.doesNotMatch(html,/滑雪|會合|同伴的車/);
+  state.plan[5]=state.plan[5].filter(id=>id!=='tokuju-k-place');
+  const withoutDinner=api.completeScheduleHtml(5);
+  assert.match(withoutDinner,/宮の沢 → 大通 → 薄野/);
+  assert.doesNotMatch(withoutDinner,/德壽 K-place/);
 });
 
 test('weather swap replaces stale D4 and D6 tables, then restores originals when reversed', () => {

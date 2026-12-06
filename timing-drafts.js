@@ -221,15 +221,34 @@ function buildDayThreeTimingDraft(stops) {
 }
 
 function buildDayFiveTimingDraft(stops) {
-  const base = dailyTimingDrafts[5];
+  const city = dailyTimingDrafts[5];
+  const dinnerId = "tokuju-k-place";
+  const hasDinner = stops.includes(dinnerId);
+  const eveningRoute = hasDinner ? "札幌站 → 德壽 K-place → 狸小路（有空再逛）" : "薄野／APA → 晚餐 → 狸小路";
+  const eveningNote = hasDinner ? "約 18:00 離開白色戀人，搭地鐵到札幌站，19:30 暫定德壽 K-place 晚餐；有空再逛狸小路。" : "約 18:00 搭地鐵回薄野，晚餐後步行逛狸小路。";
+  const base = hasDinner ? {
+    ...city,
+    intro: city.intro.slice(0, city.intro.indexOf("約 18:00")) + eveningNote,
+    route: city.route.replace("薄野／APA → 晚餐 → 狸小路", eveningRoute),
+    stopGroups: [...city.stopGroups.slice(0, -1), [dinnerId], city.stopGroups.at(-1)],
+    requiredIds: [...city.requiredIds.slice(0, -1), dinnerId, city.requiredIds.at(-1)],
+    rows: [
+      ...city.rows.slice(0, -3),
+      ["18:00–19:15", "地鐵：宮の沢 → 大通 → 札幌站", "到宮の沢站 5 號入口，搭東西線往新さっぽろ到大通，轉南北線往麻生，1 站到さっぽろ N06。循 14 號出口到餐廳所在大樓，步行、轉乘和找路先留 75 分鐘。"],
+      ["19:15–19:30", "到店與晚餐前緩衝", "進カメイ札幌駅前ビル，上 10F。"],
+      ["19:30–21:00", "德壽 K-place 燒肉（暫定）", "四人尚未訂位，時間與菜色待討論。", [dinnerId], "約 90 分鐘"],
+      ["21:00–22:00", "晚餐後逛狸小路（有空再去）", "可步行經札幌站前地下步行空間、大通與 Pole Town，或先搭南北線至薄野。部分店家已打烊，有特別想買的先查時間。", ["tanukikoji-shopping-street"], "含步行約 1 小時"]
+    ],
+    sources: [...city.sources, ["德壽 K-place 官方訂位", "https://yoyaku.toreta.in/k-place/"], ["德壽 K-place 繁中菜單", "https://tabelog.com/tw/hokkaido/A0101/A010101/1009963/dtlmenu/"]]
+  } : city;
   if (stops.includes("hokkaido-university")) {
     const shoppingIds = new Set(sapporoStationShoppingIds);
     const stopIds = [...base.requiredIds.filter(id => !shoppingIds.has(id))];
     stopIds.splice(2, 0, "hokkaido-university");
     return {
       ...base,
-      intro: "中島公園後 11:30 吃已訂位的鰻魚飯，接著逛北大。14:40 離開校園，直接搭地鐵去白色戀人，16:00–18:00 看燈。晚餐後步行逛狸小路。",
-      route: "APA → 中島公園／鰻魚飯 → 北12条／北海道大學 → 大通轉東西線 → 白色戀人 → APA／晚餐 → 狸小路",
+      intro: "中島公園後 11:30 吃已訂位的鰻魚飯，接著逛北大。14:40 離開校園，直接搭地鐵去白色戀人，16:00–18:00 看燈。" + eveningNote,
+      route: "APA → 中島公園／鰻魚飯 → 北12条／北海道大學 → 大通轉東西線 → 白色戀人 → " + eveningRoute,
       stopGroups: stopIds.map(id => [id]),
       requiredIds: stopIds,
       rows: [

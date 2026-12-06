@@ -175,6 +175,18 @@ test('D5 uses Kita-12-jo to visit Hokudai and go directly to the park', () => {
   assert.match(park.steps[1].text,/真駒内.*2 站.*大通/);
 });
 
+test('D5 reaches K-place on the return trip and walks to Tanukikoji after dinner', () => {
+  runtime.state.plan[5] = ['hokkaido-university','shiroi-koibito-park','tokuju-k-place','tanukikoji-shopping-street'];
+  const park = runtime.getStopTransport(5,1,'shiroi-koibito-park');
+  assert.match(park.steps.at(-2).text,/麻生.*さっぽろ N06/);
+  const dinner = runtime.getStopTransport(5,2,'tokuju-k-place');
+  assert.match(dinner.boarding.destination,/宮の沢駅 5番出入口/);
+  assert.match(dinner.steps[3].text,/14 號出口.*10F.*尚未訂位/);
+  assert.match(dinner.steps[3].destination,/徳寿 K-place/);
+  const shopping = runtime.getStopNavigation(5,3,runtime.spotById('tanukikoji-shopping-street'));
+  assert.match(shopping.note,/札幌站.*大通.*Pole Town/);
+});
+
 test('D6 station shopping keeps the first and onward subway routes distinct', () => {
   runtime.state.plan[6] = ['daimaru-sapporo','pokemon-center-sapporo','stellar-place','sapporo-beer-museum'];
   assert.match(runtime.getStopTransport(6,0,'daimaru-sapporo').boarding.destination,/すすきの駅 4番/);
