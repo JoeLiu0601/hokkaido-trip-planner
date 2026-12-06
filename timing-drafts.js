@@ -222,6 +222,26 @@ function buildDayThreeTimingDraft(stops) {
 
 function buildDayFiveTimingDraft(stops) {
   const base = dailyTimingDrafts[5];
+  if (stops.includes("hokkaido-university")) {
+    const shoppingIds = new Set(sapporoStationShoppingIds);
+    const stopIds = [...base.requiredIds.filter(id => !shoppingIds.has(id))];
+    stopIds.splice(2, 0, "hokkaido-university");
+    return {
+      ...base,
+      intro: "中島公園後 11:30 吃已訂位的鰻魚飯，接著逛北大。14:40 離開校園，直接搭地鐵去白色戀人，16:00–18:00 看燈。晚餐後步行逛狸小路。",
+      route: "APA → 中島公園／鰻魚飯 → 北12条／北海道大學 → 大通轉東西線 → 白色戀人 → APA／晚餐 → 狸小路",
+      stopGroups: stopIds.map(id => [id]),
+      requiredIds: stopIds,
+      rows: [
+        ...base.rows.slice(0, 5),
+        ["12:45–13:25", "南北線：中島公園 → 北12条", "搭南北線往麻生，4 站到北12条 N05。從北13条門走到博物館，雪天步行留 10–15 分鐘。"],
+        ["13:25–14:40", "北海道大學・總合博物館", "挑想看的展區，並在校園周邊拍雪景。免費入館，14:40 左右離開。", ["hokkaido-university"], "校園與博物館約 75 分鐘"],
+        ["14:40–16:00", "地鐵：北12条 → 大通 → 宮の沢", "北12条搭南北線往真駒内，2 站到大通，轉東西線往宮の沢至終點。從 5 號出口走到白色戀人，含雪地步行與轉車留 80 分鐘。"],
+        ...base.rows.slice(base.rows.findIndex(row => row[3]?.includes("shiroi-koibito-park")))
+      ],
+      sources: [...base.sources, ["北大總合博物館", "https://www.museum.hokudai.ac.jp/outline/open/"]]
+    };
+  }
   if (!stops.includes("stellar-place")) return base;
   const rows = base.rows.map(row => [...row]);
   const departure = rows.findIndex(row => row[1].startsWith("地鐵：さっぽろ"));
@@ -253,8 +273,34 @@ function buildDaySevenTimingDraft(stops) {
   };
 }
 
-function buildDaySixTimingDraft(stops) {
+function getDaySixBaseTimingDraft(stops) {
   const base = dailyTimingDrafts[6];
+  if (!sapporoStationShoppingIds.some(id => stops.includes(id))) return base;
+  const shoppingRows = [
+    ["10:20–10:40", "大丸札幌短逛", "從 JR 札幌站入口進大丸，挑想看的櫃位或地下食品街。", ["daimaru-sapporo"], "約 20 分鐘"],
+    ["10:40–11:20", "寶可夢中心札幌・大丸 8F", "搭電梯或手扶梯去同棟 8F。想多逛或候位久，可以縮短 Stellar Place。", ["pokemon-center-sapporo"], "約 40 分鐘"],
+    ["11:20–11:35", "Stellar Place 短逛", "在同一個札幌站購物區，挑想逛的一小段。", ["stellar-place"], "約 15 分鐘"]
+  ];
+  return {
+    ...base,
+    intro: "10:00 從 APA 出發，先搭南北線去札幌站採買。11:35 左右從札幌站搭東豐線去啤酒博物館，短逛 Ario 後照原案到 Toriton。",
+    route: base.route.replace("豊水すすきの H09", "薄野 N08 → 札幌站購物 → さっぽろ H07"),
+    stopGroups: [...sapporoStationShoppingIds.map(id => [id]), ...base.stopGroups],
+    rows: [
+      base.rows[0],
+      ["10:00–10:20", "南北線：薄野 → 札幌站", "從 APA 步行到薄野 4 號入口，搭南北線往麻生 2 站到さっぽろ N06，沿 JR 札幌站／大丸指標走。"],
+      ...shoppingRows.filter(row => stops.includes(row[3][0])),
+      ["11:35–12:15", "東豐線：札幌站 → 啤酒博物館", "沿東豐線指標走到さっぽろ H07，搭往栄町，2 站到東区役所前 H05。從 4 號出口步行約 15–20 分鐘。"],
+      ["12:15–13:00", ...base.rows[2].slice(1,4), "約 45 分鐘"],
+      ["13:00–13:30", "Ario 短逛／休息", "啤酒博物館隔壁，先留 30 分鐘。若早上逛得較久，可直接走去 Toriton。", ["ario-sapporo"], "約 30 分鐘"],
+      ...base.rows.slice(4)
+    ],
+    notes: ["優先逛寶可夢中心。上午若延誤，縮短 Stellar Place 或 Ario，保留 Toriton 午餐時間。", ...base.notes.slice(2)]
+  };
+}
+
+function buildDaySixTimingDraft(stops) {
+  const base = getDaySixBaseTimingDraft(stops);
   if (stops.includes("moiwa-yama") && !stops.includes("sapporo-fushimi-inari")) return buildDaySixMountainTimingDraft(stops);
   if (!stops.includes("sapporo-fushimi-inari")) return base;
   const rows = base.rows.slice(0, -1).map(row => [...row]);
@@ -275,12 +321,12 @@ function buildDaySixTimingDraft(stops) {
 }
 
 function buildDaySixMountainTimingDraft(stops) {
-  const base = dailyTimingDrafts[6];
-  const rows = base.rows.slice(0, 7).map(row => [...row]);
+  const base = getDaySixBaseTimingDraft(stops);
+  const rows = base.rows.slice(0, base.rows.findIndex(row => row[3]?.includes("kinotoya-bake-pole-town"))).map(row => [...row]);
   if (stops.includes("rokkatei-ario-sapporo")) {
-    rows[3] = [...rows[3]];
-    rows[3][2] += " 六花亭在同棟1F，放在這段一起採買，不另加車程。";
-    rows[3][3] = ["ario-sapporo", "rokkatei-ario-sapporo"];
+    const ario = rows.find(row => row[3]?.includes("ario-sapporo"));
+    ario[2] += " 六花亭在同棟1F，放在這段一起採買。";
+    ario[3] = ["ario-sapporo", "rokkatei-ario-sapporo"];
   }
   rows.push(
     ["16:30–16:45", "KINOTOYA短逛／外帶", "夜景換到今天，地下街只短逛；午餐候位延誤就先略過購物，不壓縮上山與回程。", ["kinotoya-bake-pole-town"], "約15分鐘"],

@@ -100,25 +100,22 @@ test('D3 dinner choices replace each other after the canal while retaining lunch
   assert.equal(c.edits(), 3);
 });
 
-test('D5 shopping alternatives stay before the park meeting and preserve other days', () => {
+test('D5 evening shopping stays after the park and preserves the D6 shopping', () => {
   const c = setup();
   c.state.selectedDay = 5;
-  const others = JSON.stringify(Object.fromEntries(Object.entries(c.state.plan).filter(([day]) => day !== '5')));
+  const before = JSON.stringify(c.state.plan[6]);
+  assert.equal(c.runtime.isDailyTimingDraftApplicable(5), true);
   c.choose('stellar-place', 5);
   c.choose('tokyu-sapporo', 5);
-  c.choose('stellar-place', 5);
-  const stops = Array.from(c.state.plan[5]);
-  assert.deepEqual(stops.slice(-4), ['stellar-place', 'tokyu-sapporo', 'shiroi-koibito-park', 'tanukikoji-shopping-street']);
-  assert.equal(c.edits(), 2);
-  assert.equal(c.runtime.isDailyTimingDraftApplicable(5), false, 'extra shopping must not retain the original times');
+  assert.equal(c.edits(), 0);
   c.choose('cocono-susukino', 5);
   c.choose('cocono-susukino', 5);
-  assert.deepEqual(Array.from(c.state.plan[5]).slice(-3), ['shiroi-koibito-park', 'cocono-susukino', 'tanukikoji-shopping-street']);
-  assert.equal(c.edits(), 3, 'evening mall is inserted once, after the park meeting');
+  assert.deepEqual(Array.from(c.state.plan[5]).slice(-4), ['hokkaido-university','shiroi-koibito-park','cocono-susukino','tanukikoji-shopping-street']);
+  assert.equal(c.edits(), 1);
   c.state.selectedDay = 6;
   c.choose('cocono-susukino', 6);
-  assert.equal(c.edits(), 3, 'the other day must not duplicate the selected mall');
-  assert.equal(JSON.stringify(Object.fromEntries(Object.entries(c.state.plan).filter(([day]) => day !== '5'))), others);
+  assert.equal(c.edits(), 1);
+  assert.equal(JSON.stringify(c.state.plan[6]), before);
 });
 
 test('D6 optional purchases stay near their anchors, avoid duplicates and preserve other days', () => {

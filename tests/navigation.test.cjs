@@ -165,6 +165,24 @@ test('D5 park guide covers the outbound and return subway transfers', () => {
   assert.match(guide.steps[5].text, /新さっぽろ.*大通.*真駒内.*薄野.*4 號出口/);
 });
 
+test('D5 uses Kita-12-jo to visit Hokudai and go directly to the park', () => {
+  runtime.state.plan[5] = ['unagi-nakajima','hokkaido-university','shiroi-koibito-park'];
+  const campus = runtime.getStopTransport(5,1,'hokkaido-university');
+  assert.match(campus.steps[1].text,/麻生.*4 站.*北12条/);
+  const park = runtime.getStopTransport(5,2,'shiroi-koibito-park');
+  assert.match(park.boarding.destination,/北12条駅/);
+  assert.match(park.steps[1].text,/真駒内.*2 站.*大通/);
+});
+
+test('D6 station shopping keeps the first and onward subway routes distinct', () => {
+  runtime.state.plan[6] = ['daimaru-sapporo','pokemon-center-sapporo','stellar-place','sapporo-beer-museum'];
+  assert.match(runtime.getStopTransport(6,0,'daimaru-sapporo').boarding.destination,/すすきの駅 4番/);
+  assert.match(runtime.getStopNavigation(6,1,runtime.spotById('pokemon-center-sapporo')).label,/8F/);
+  const toMuseum = runtime.getStopTransport(6,3,'sapporo-beer-museum');
+  assert.match(toMuseum.steps[1].text,/栄町.*2 站.*東区役所前/);
+  assert.match(toMuseum.boarding.destination,/さっぽろ駅 東豊線/);
+});
+
 test('D6 return route follows Toriton only when it is the previous stop', () => {
   runtime.state.plan[6] = ['toriton-kita8', 'kinotoya-bake-pole-town'];
   const text = runtime.getDriveInfoForStop(6, 1, 'kinotoya-bake-pole-town');
