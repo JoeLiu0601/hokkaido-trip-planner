@@ -6,7 +6,7 @@ const path = require('node:path');
 const root = path.join(__dirname, '..');
 const source = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
 const timing = fs.readFileSync(path.join(root, 'timing-drafts.js'), 'utf8');
-const runtime = vm.runInNewContext(timing + '\n' + source.slice(0, source.indexOf('const state =')) + '\n({buildPlan,migrateNightReviewPlan,migrateGoryokakuPriorityPlan,migrateOnsenLunchPlan,migrateDayFiveParkMeetingPlan,dayOneTimingDraft,dailyTimingDrafts,dayDepartures,spots,drivingPlaceOverrides,skiRouteDays})', { window: {} });
+const runtime = vm.runInNewContext(timing + '\n' + source.slice(0, source.indexOf('const state =')) + '\n({buildPlan,migrateNightReviewPlan,migrateGoryokakuPriorityPlan,migrateOnsenLunchPlan,migrateDayFiveParkMeetingPlan,dayOneTimingDraft,dailyTimingDrafts,dayDepartures,spots,drivingPlaceOverrides})', { window: {} });
 
 test('D3 keeps LeTAO between the glass shop and the crossing, before the mountain', () => {
   const ids = runtime.buildPlan()[3];
@@ -53,16 +53,15 @@ test('D3 default keeps Gunjo Sui between the crossroads and Tenguyama', () => {
   assert.match(runtime.drivingPlaceOverrides['otaru-tenguyama'], /山麓駅/);
 });
 
-test('D4 retains the night ropeway and D5 reunites at Shiroi Koibito Park', () => {
+test('D4 retains the night ropeway and D5 visits Shiroi Koibito Park and returns by subway', () => {
   const plan = runtime.buildPlan();
   assert.equal(runtime.dayDepartures[4].time, '06:30');
   assert.deepEqual(Array.from(plan[4]), ['noboribetsu-valley', 'noboribetsu-onsen-street', 'moiwa-yama']);
   assert.ok(!plan[5].includes('moiwa-yama'));
   assert.deepEqual(Array.from(plan[5]), ['nakajima-park','unagi-nakajima','daimaru-sapporo','pokemon-center-sapporo','shiroi-koibito-park','tanukikoji-shopping-street']);
-  assert.match(runtime.skiRouteDays[5].route, /15:00.*16:00.*白色戀人/);
   const row = runtime.dailyTimingDrafts[5].rows.find(row => row[3]?.includes('shiroi-koibito-park'));
   assert.equal(row[0], '16:00–18:00');
-  assert.match(runtime.dailyTimingDrafts[5].rows.at(-3)[1], /同伴的車回 APA/);
+  assert.match(runtime.dailyTimingDrafts[5].rows.at(-3)[1], /宮の沢 → 大通 → 薄野/);
   assert.equal(runtime.dailyTimingDrafts[5].rows.at(-1)[0], '20:00–21:00');
 });
 

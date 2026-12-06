@@ -65,37 +65,36 @@ const dailyTimingDrafts = {
     sources: [["登別溫泉市場","https://noboribetsu-spa.jp/tw/spot/spot0169/"],["北海道道路資訊","https://info-road.hdb.hkd.mlit.go.jp/"],["藻岩山營業／冬季道路封閉","https://mt-moiwa.jp/guide/"],["NEXCO 車程估算說明","https://www.driveplaza.com/dp/SearchQuick?startPlaceKana=札幌南&arrivePlaceKana=登別東"]]
   },
   5: {
-    intro: "D5 A 線：逛中島公園後 11:30 吃鰻魚飯（已訂位），再到大丸札幌與同棟 8F 寶可夢中心，14:20 左右離開購物區，搭地鐵去白色戀人公園。B 線同伴自駕滑雪，15:00 離開滑雪場，約 16:00 在園區入口會合；逛完四人一起搭車回 APA，晚餐後步行逛狸小路。",
-    route: "A：APA → 薄野站搭南北線 → 中島公園／鰻魚飯 → 大丸札幌／寶可夢中心 → 大通轉東西線 → 白色戀人；B：滑雪場 15:00 出發 → 約 16:00 會合 → 一起搭車回 APA → 晚餐 → 狸小路",
+    intro: "11:30 吃已訂位的鰻魚飯，再逛大丸與 8F 寶可夢中心。14:20 左右離開札幌站購物區，搭地鐵去白色戀人公園看燈。約 18:00 原路搭地鐵回市區，晚餐後步行逛狸小路。",
+    route: "APA → 中島公園／鰻魚飯 → 大丸札幌／寶可夢中心 → 大通轉東西線 → 白色戀人 → 大通轉南北線 → 薄野／APA → 晚餐 → 狸小路",
     stopGroups: [["nakajima-park"],["unagi-nakajima"],["daimaru-sapporo"],["pokemon-center-sapporo"],["shiroi-koibito-park"],["tanukikoji-shopping-street"]],
     requiredIds: ["nakajima-park","unagi-nakajima","daimaru-sapporo","pokemon-center-sapporo","shiroi-koibito-park","tanukikoji-shopping-street"],
     rows: [
-      ["10:00–10:20","A 線南北線：薄野 N08 → 中島公園 N09","從 APA 步行到薄野站 4 號入口，搭往真駒内 1 站約 2 分鐘。中島公園 1 號出口到公園北側；整段含步行與候車先留 20 分鐘。"],
+      ["10:00–10:20","南北線：薄野 N08 → 中島公園 N09","從 APA 步行到薄野站 4 號入口，搭往真駒内 1 站約 2 分鐘。中島公園 1 號出口到公園北側；整段含步行與候車先留 20 分鐘。"],
       ["10:20–11:00","中島公園雪景散步","在北側與已清雪步道散步，11:00 從公園出發去餐廳。日本庭園冬季關閉。",["nakajima-park"],"約 40 分"],
       ["11:00–11:20","步行到うなぎ仲じま","往公園北側的 Hotel Mystays Premier Sapporo Park 2F，含雪地步行與找路先留 20 分鐘。"],
       ["11:20–11:30","到店報到與緩衝","到 2F 櫃檯出示訂位確認信；11:30 用餐。"],
       ["11:30–12:45","うなぎ仲じま午餐（已訂位）","12/27 11:30 已訂位，預估 12:45 用餐結束；到店可出示訂位確認信。",["unagi-nakajima"],"約 75 分"],
       ["12:45–13:15","南北線：中島公園 N09 → さっぽろ N06","從餐廳步行到中島公園站，搭往麻生，3 站約 5 分鐘到さっぽろ，再沿 JR札幌站／大丸標示走到百貨；整段含候車與步行先留 30 分鐘。"],
       ["13:15–13:35","大丸札幌短逛","先看地下食品街或最想逛的樓層，接著上同棟 8F；這不是安排完整逛完每一層。",["daimaru-sapporo"],"約 20 分"],
-      ["13:35–14:20","寶可夢中心札幌・大丸 8F","必逛約 45 分，熱門商品或入場候位另計；排隊久就縮短大丸採買，14:20 左右離開，保留 16:00 會合。",["pokemon-center-sapporo"],"約 45 分"],
+      ["13:35–14:20","寶可夢中心札幌・大丸 8F","必逛約 45 分，熱門商品或入場候位另計；排隊久就縮短大丸採買，14:20 左右離開，保留到白色戀人看燈的時間。",["pokemon-center-sapporo"],"約 45 分"],
       ["14:20–15:30","地鐵：さっぽろ → 大通 → 宮の沢","回地下鐵南北線さっぽろ，搭往真駒内 1 站到大通，轉東西線往宮の沢至終點。宮の沢 5 號出口往白色戀人，官方平常步行約 7 分、雪天留 10–15 分；含百貨離場、轉乘與步行先留 70 分鐘。"],
-      ["15:30–15:45","抵達園區、休息緩衝","天冷先找有開放的室內空間暖身；購物袋自行攜帶，與同伴聯絡會合位置。"],
-      ["15:45–16:00","園區入口等候、室內暖身","A 線先到 Welcome Gate 入口附近，與同伴即時聯絡。B 線另於 15:00 從滑雪場開車出發；此段為會合目標，不保證雪天車程。"],
-      ["16:00–18:00","白色戀人公園會合、看燈飾","同伴先停好車再到 Welcome Gate 入口；會合可延至 16:30。一起逛免費庭院、商店與拍照，當季點燈 16:00–19:00；不預設完整付費工廠參觀。",["shiroi-koibito-park"],"約 2 小時，含會合緩衝"],
-      ["18:00–19:00","四人搭同伴的車回 APA","不另排回程地鐵，先回飯店停車；含離場、雪天市區行車與停車先留約 1 小時。"],
+      ["15:30–16:00","抵達園區、休息緩衝","可先逛商店、找室內暖身。想進付費區請在 16:30 前購票入場。"],
+      ["16:00–18:00","白色戀人公園看燈飾","逛免費庭院、商店與拍照，當季點燈 16:00–19:00。",["shiroi-koibito-park"],"約 2 小時"],
+      ["18:00–19:00","地鐵：宮の沢 → 大通 → 薄野","步行到宮の沢站 5 號入口，搭東西線往新さっぽろ，在大通轉南北線往真駒内。薄野 4 號出口出站，步行回 APA。含雪地步行與轉乘先留 1 小時。"],
       ["19:00–20:00","飯店附近晚餐","餐廳與實際時間待討論，吃完再步行去狸小路。"],
       ["20:00–21:00","晚餐後逛狸小路商店街","回 APA、吃完晚餐後再步行到 3–5 丁目，先抓約 1 小時；依仍有營業的店採買、散步，太晚就縮短。",["tanukikoji-shopping-street"],"約 1 小時，含步行"]
     ],
-    notes: ["同伴約 15:00 從滑雪場開車離場，裝備於 D6 歸還。15:00–16:00 只作會合目標，冬季行車、停車與走到入口先預留 60–90 分鐘規劃緩衝，非即時導航估計；延誤可改 16:30 碰面。","燈飾庭院免費；付費區、咖啡及商店各有截止時間，要參觀工廠需提早到並另查最後入場，不把 19:00 當作所有設施關門時間。"],
-    sources: [["札幌地鐵站間時間","https://www.city.sapporo.jp/st/subway/jikan_kyori/jikan_kyori.html"],["中島公園出口","https://www.sapporo-park.or.jp/nakajima/?page_id=5"],["うなぎ仲じま","https://unaginakajima.owst.jp/"],["白色戀人當季燈飾","https://www.shiroikoibitopark.jp/illumination/"],["公園交通與停車","https://www.shiroikoibitopark.jp/park-guide/access.html"],["滑雪場入口","https://sapporo-moiwa.jp/access/"]]
+    notes: ["燈飾庭院免費。付費區、咖啡及商店各有截止時間，要參觀工廠請在 16:30 前入場。"],
+    sources: [["札幌地鐵站間時間","https://www.city.sapporo.jp/st/subway/jikan_kyori/jikan_kyori.html"],["中島公園出口","https://www.sapporo-park.or.jp/nakajima/?page_id=5"],["うなぎ仲じま","https://unaginakajima.owst.jp/"],["白色戀人當季燈飾","https://www.shiroikoibitopark.jp/illumination/"],["公園交通與停車","https://www.shiroikoibitopark.jp/park-guide/access.html"]]
   },
   6: {
-    intro: "A 線無車：10:00 從 APA 步行到豊水すすきの，搭東豐線直達東区役所前，再步行到啤酒博物館；Ario 與 Toriton 以步行串接，下午東豐線回大通。B 線同伴自行開車滑雪。搭車卡已列方向、出口及現行平日參考班次。",
+    intro: "10:00 從 APA 步行到豊水すすきの，搭東豐線直達東区役所前，再步行到啤酒博物館；Ario 與 Toriton 以步行串接，下午東豐線回大通。搭車卡已列方向、出口及現行平日參考班次。",
     route: "APA → 豊水すすきの H09 → 東豐線往栄町 → 東区役所前 H05 → 啤酒博物館 → Ario → Toriton → 東区役所前 H05 → 東豐線往福住 → 大通 H08 → Pole Town／3COINS → 拉麵悠 → 步行回 APA",
     stopGroups: [["sapporo-beer-museum"],["ario-sapporo"],["toriton-kita8"],["kinotoya-bake-pole-town"],["3coins-pole-town"],["ramen-haruka"]],
     requiredIds: ["sapporo-beer-museum","ario-sapporo","toriton-kita8","kinotoya-bake-pole-town","3coins-pole-town","ramen-haruka"],
     rows: [
-      ["09:15–10:00","早餐、準備出門","午餐安排較晚，早餐先吃飽；車由同伴開去滑雪，今天搭東豐線與步行。"],
+      ["09:15–10:00","早餐、準備出門","午餐安排較晚，早餐先吃飽。今天搭東豐線與步行。"],
       ["10:00–11:00","東豐線直達：APA → 啤酒博物館","APA 步行 15–20 分鐘到豊水すすきの H09 的 2 號入口，進站另留 5 分鐘；目標搭現行平日 10:29 往栄町，4 站約 8 分鐘到東区役所前 H05，4 號出口再走 15–20 分鐘到博物館。下一班 10:37、10:44 可銜接。12/28 依現行平日班表，年末假日班表從 12/29 開始。"],
       ["11:00–12:00","札幌啤酒博物館自行參觀","D6 是週一，不排週一停辦的導覽；若有自行參觀後的付費試飲需求，另留時間。當年度年末營業仍需再查。",["sapporo-beer-museum"],"約 1 小時"],
       ["12:00–13:30","Ario 購物、休息","與博物館相鄰，步行串接；肚子餓可少量點心，留胃口給稍後壽司。",["ario-sapporo"],"約 1.5 小時"],
@@ -226,21 +225,18 @@ function buildDayFiveTimingDraft(stops) {
   if (!stops.includes("stellar-place")) return base;
   const rows = base.rows.map(row => [...row]);
   const departure = rows.findIndex(row => row[1].startsWith("地鐵：さっぽろ"));
-  rows.splice(departure, 0, ["14:20–14:45", "Stellar Place 短逛", "與大丸同屬札幌站購物區，步行串接先留25分鐘，只挑想看的店；想久逛就縮短其他採買，白色戀人16:00會合優先。", ["stellar-place"], "含步行約25分鐘"]);
+  rows.splice(departure, 0, ["14:20–14:45", "Stellar Place 短逛", "與大丸同屬札幌站購物區，步行串接先留25分鐘，只挑想看的店；想久逛就縮短其他採買，預留車程到白色戀人。", ["stellar-place"], "含步行約25分鐘"]);
   const transit = rows.find(row => row[1].startsWith("地鐵：さっぽろ"));
   transit[0] = "14:45–15:55";
   transit[2] = "14:45前離開札幌站購物區，南北線さっぽろ往真駒内至大通，轉東西線往宮の沢至終點，再由5號出口步行到白色戀人；含轉乘與雪地步行留70分鐘。";
-  const rest = rows.findIndex(row => row[1] === "抵達園區、休息緩衝");
-  rows.splice(rest, 1);
-  const meeting = rows.find(row => row[1] === "園區入口等候、室內暖身");
-  meeting[0] = "15:55–16:00";
-  rows.find(row => row[3]?.includes("pokemon-center-sapporo"))[2] = "寶可夢優先留45分鐘，14:20離開本店後再短逛Stellar Place；14:45前離開整個購物區，保留16:00白色戀人會合。排隊久就縮短其他採買。";
+  rows.find(row => row[1] === "抵達園區、休息緩衝")[0] = "15:55–16:00";
+  rows.find(row => row[3]?.includes("pokemon-center-sapporo"))[2] = "寶可夢優先留45分鐘，14:20離開本店後再短逛Stellar Place；14:45前離開整個購物區，約16:00到白色戀人看燈。排隊久就縮短其他採買。";
   return {...base,
     intro: base.intro.replace("14:20", "14:45").replace("同棟 8F 寶可夢中心", "同棟8F寶可夢中心與Stellar Place短逛"),
     route: base.route.replace("大丸札幌／寶可夢中心", "大丸札幌／寶可夢中心／Stellar Place"),
     stopGroups: base.stopGroups.flatMap(ids => ids.includes("pokemon-center-sapporo") ? [ids, ["stellar-place"]] : [ids]),
     rows,
-    notes: ["札幌站三個購物點合計只留約90分鐘，寶可夢優先；Stellar Place不是完整逛街行程，14:45要離開，否則16:00會合會變趕。", ...base.notes],
+    notes: ["札幌站三個購物點合計只留約90分鐘，寶可夢優先；Stellar Place不是完整逛街行程，14:45左右離開札幌站即可。", ...base.notes],
     sources: [...base.sources, ["Stellar Place官方營業與交通", "https://www.stellarplace.net/"]]
   };
 }
@@ -292,14 +288,14 @@ function buildDaySixMountainTimingDraft(stops) {
     ["17:00–18:00", "提前吃拉麵悠晚餐", "晚餐提前，含步行、候位與用餐先留1小時；排隊太久改附近有位的店，18:00離開薄野。尚未訂位。", ["ramen-haruka"], "含候位約1小時"],
     ["18:00–19:00", "市電＋免費接駁：薄野 → 藻岩山山麓站", "步行到市電すすきのSC23，搭外回り往静修学園前／中央図書館前方向，到ロープウェイ入口SC10；步行約1分鐘至免費接駁處，轉乘到山麓站。全段含步行、候車先留60分鐘；12/28週一接駁一般17:17起約每15分鐘，正式冬季班次仍須確認。"],
     ["19:00–21:30", "藻岩山夜景、纜車往返", "含購票、候車、兩段纜車與觀景留2.5小時，目標21:30前回到山麓。候車長時縮短觀景、提早下山；冬季迷你纜車至21:50，不把上行末班當作到場目標。停駛就取消上山。", ["moiwa-yama"], "含候車約2.5小時"],
-    ["21:30–22:30", "接駁＋市電回APA", "山麓轉免費接駁回ロープウェイ入口，搭內回り往電車事業所前／静修学園前方向，到すすきのSC23再步行回APA，含候車先留60分鐘。出門前核對冬季接駁末班與市電，接不上就改計程車回APA；不預設滑雪組接送。"]
+    ["21:30–22:30", "接駁＋市電回APA", "山麓轉免費接駁回ロープウェイ入口，搭內回り往電車事業所前／静修学園前方向，到すすきのSC23再步行回APA，含候車先留60分鐘。出門前核對冬季接駁末班與市電，接不上就改計程車回APA。"]
   );
   return {...base, weatherAdjusted: true,
     intro: "天候互換後：D6改看藻岩山夜景。白天市區路線保留，地下街縮短、17:00先吃晚餐，18:00搭市電與免費接駁，19:00上山、約22:30回APA。這是冬季規劃估時，非即時班次或已預約交通。",
     route: base.route.replace("步行回 APA", "市電すすきのSC23 → ロープウェイ入口SC10 → 免費接駁 → 藻岩山夜景 → 接駁／市電或計程車回APA"),
     stopGroups: base.stopGroups.map(ids => ids.includes("ario-sapporo") ? ["ario-sapporo", "rokkatei-ario-sapporo"] : ids).concat([["moiwa-yama"]]),
     requiredIds: [...base.requiredIds, "moiwa-yama"], rows,
-    notes: ["優先保留夜景與回程緩衝；Toriton候位延誤先縮短Ario／地下街，不把晚餐推到上山之後。", "市電／接駁全段各留60分鐘，纜車往返留150分鐘，是規劃預留，不是Google即時車程或保證班次。", "滑雪組仍需先到手稲歸還裝備，會合另約；市區組自行搭車，不預設同伴接送。", "約22:30回APA後整理行李，D7翌日07:00出發；疲累可縮短觀景並提早回飯店。"],
+    notes: ["優先保留夜景與回程緩衝；Toriton候位延誤先縮短Ario／地下街，不把晚餐推到上山之後。", "市電／接駁全段各留60分鐘，纜車往返留150分鐘，是規劃預留，不是Google即時車程或保證班次。", "約22:30回APA後整理行李，D7翌日07:00出發；疲累可縮短觀景並提早回飯店。"],
     sources: [...base.sources, ["藻岩山市電／免費接駁", "https://mt-moiwa.jp/access/shuttlebus-tram/"], ["藻岩山冬季營業", "https://mt-moiwa.jp/guide/"], ["市電路線與利用方法", "https://www.stsp.or.jp/streetcar/guide/"]]
   };
 }
@@ -313,10 +309,6 @@ const dayFourDriveLegs = {
   bridgeMoiwa: { label: "祝津公園 → 藻岩山山麓站", from: "祝津公園展望台 室蘭", to: "もいわ山ロープウェイ山麓駅", minutes: 108, km: 132, buffer: 30 },
   capeMoiwa: { label: "地球岬 → 藻岩山山麓站", from: "地球岬駐車場", to: "もいわ山ロープウェイ山麓駅", minutes: 113, km: 129, buffer: 30 },
   directMoiwa: { label: "登別 → 藻岩山山麓站（略過室蘭）", from: "登別地獄谷駐車場", to: "もいわ山ロープウェイ山麓駅", minutes: 90, km: 108, buffer: 30 },
-  directRental: { label: "登別溫泉街 → SOTORENT 手稻站前店", from: "温泉市場 登別温泉町50", to: "札幌市手稲区手稲本町2条4丁目8-24", minutes: 92, km: 124, buffer: 30, checkedAt: "11/11" },
-  bridgeRental: { label: "祝津公園 → SOTORENT 手稻站前店", from: "祝津公園展望台 室蘭", to: "札幌市手稲区手稲本町2条4丁目8-24", minutes: 111, km: 148, buffer: 30, checkedAt: "11/11" },
-  capeRental: { label: "地球岬 → SOTORENT 手稻站前店", from: "地球岬駐車場", to: "札幌市手稲区手稲本町2条4丁目8-24", minutes: 113, km: 146, buffer: 30, checkedAt: "11/11" },
-  rentalMoiwa: { label: "SOTORENT 手稻站前店 → 藻岩山山麓站", from: "札幌市手稲区手稲本町2条4丁目8-24", to: "もいわ山ロープウェイ山麓駅", minutes: 23, km: 14.3, buffer: 20, checkedAt: "11/11" },
   hotel: { label: "藻岩山山麓站 → APA", from: "もいわ山ロープウェイ山麓駅", to: "APAホテル札幌すすきの駅西", minutes: 9, km: 3.8, buffer: 15 }
 };
 
@@ -331,7 +323,6 @@ function dayFourDriveMinutes(leg, factor) {
 function calculateDayFourScenario(stops, factor = 1.5) {
   const bridge = stops.includes("muroran-hakucho-bridge-view");
   const cape = stops.includes("happiness-bell");
-  const rental = stops.includes("sotorent-teine-pickup");
   const rows = [["06:00–06:30", "早餐、清車積雪與準備", "前晚準備簡單早餐，06:30 從 APA 出發。"]];
   const legIds = [];
   let clock = 6 * 60 + 30;
@@ -359,18 +350,7 @@ function calculateDayFourScenario(stops, factor = 1.5) {
     drive(bridge ? "bridgeCape" : "toCape");
     add(30, "幸福之鐘／地球岬 · 有空再去", "有空再去，導航地球岬停車場，預留雪地步行；路滑或時間不足就直接往藻岩山。", ["happiness-bell"], "約 30 分");
   }
-  let rentalArrival = null;
-  let rentalFinish = null;
-  if (rental) {
-    drive(cape ? "capeRental" : bridge ? "bridgeRental" : "directRental");
-    rentalArrival = clock;
-    if (clock < 15 * 60) add(15 * 60 - clock, "取件前緩衝", "一般前日取件自15:00起；依已確認的預約時間辦理，提前更多天需先詢問門市。");
-    add(60, "SOTORENT 手稻站前店取滑雪用具", "使用2026新址8-24キテネビルA棟1F，預留約1小時試穿、調整與裝車；取件日期與租期須先確認。貸出須19:40前到店，冬季20:00關門，晚到先聯絡門市。", ["sotorent-teine-pickup"], "約1小時");
-    rentalFinish = clock;
-    drive("rentalMoiwa");
-  } else {
-    drive(cape ? "capeMoiwa" : bridge ? "bridgeMoiwa" : "directMoiwa");
-  }
+  drive(cape ? "capeMoiwa" : bridge ? "bridgeMoiwa" : "directMoiwa");
   const moiwaArrival = clock;
   if (clock < 16 * 60) add(16 * 60 - clock, "山麓周邊休息與暖身", "較早抵達就保留休息，16:00 再開始上山；若另回 APA 或繞行，須額外加入移動時間。");
   add(150, "藻岩山夜景、纜車上下山（必去）", "含購票、排隊、轉乘、觀景與下山預留 2.5 小時。冬季纜車至 22:00、上山末班 21:30，迷你纜車至 21:50；停駛仍以官方營運為準。", ["moiwa-yama"], "含候車約 2.5 小時");
@@ -378,14 +358,14 @@ function calculateDayFourScenario(stops, factor = 1.5) {
   drive("hotel");
   const hotelArrival = clock;
   add(60, "下山後晚餐（店家待選）", "暫抓回 APA 停車後，就近在薄野用餐。實際時間依下山與交通調整，出發前看店家最後點餐時間。");
-  return { rows, legIds, drivingMinutes, moiwaArrival, moiwaFinish, hotelArrival, exceedsOperatingWindow: moiwaFinish > 21 * 60 + 50, bridge, cape, rental, rentalArrival, rentalFinish, rentalExceedsWindow: rental && (rentalArrival > 19 * 60 + 40 || rentalFinish > 20 * 60) };
+  return { rows, legIds, drivingMinutes, moiwaArrival, moiwaFinish, hotelArrival, exceedsOperatingWindow: moiwaFinish > 21 * 60 + 50, bridge, cape };
 }
 
 function buildDayFourTimingDraft(stops) {
   if (stops.includes("sapporo-fushimi-inari") && !stops.includes("moiwa-yama")) return buildDayFourShrineTimingDraft(stops);
   const normal = calculateDayFourScenario(stops, 1.5);
   const conservative = calculateDayFourScenario(stops, 2);
-  const direct = calculateDayFourScenario(normal.rental ? ["sotorent-teine-pickup"] : [], 2);
+  const direct = calculateDayFourScenario([], 2);
   const hasDetours = normal.bridge || normal.cape;
   const stopsLabel = normal.bridge && normal.cape ? "白鳥與幸福之鐘有空再去，建議最多挑一處" : normal.bridge ? "白鳥大橋有空再去" : normal.cape ? "幸福之鐘有空再去" : "登別午餐後直接回札幌";
   const rows = normal.rows.map(row => [...row]);
@@ -397,15 +377,12 @@ function buildDayFourTimingDraft(stops) {
     rows.splice(streetIndex, lunchIndex - streetIndex + 1, [`${start}–${end}`, "登別溫泉街散步・午餐自選", "在閻魔堂附近散步、看店家後決定午餐，不指定溫泉市場或其他餐廳；含等供餐與用餐緩衝。", ["noboribetsu-onsen-street"], "含散步與午餐約 1.5–2 小時"]);
   }
   return { ...dailyTimingDrafts[4],
-    intro: `藻岩山夜景必去；${stopsLabel}。${normal.rental ? "回札幌先到SOTORENT手稻站前新店取裝備，再去藻岩山；取件日期與時段需先預約確認。" : ""}${normal.bridge || normal.cape ? "完整規劃包含目前清單中的室蘭備選，略過可提早抵達。" : ""}本表以 Google 11/03${normal.rental ? "及11/11取件路段" : ""}參考車程 ×1.5＋各段停車／休息緩衝規劃；×2 情境約 ${dayFourTime(conservative.moiwaArrival)} 抵藻岩山山麓站，詳細依據可展開查看。`,
-    route: `APA → 登別地獄谷／溫泉街午餐${normal.bridge ? " → 白鳥大橋（有空再去）" : ""}${normal.cape ? " → 幸福之鐘（有空再去）" : ""}${normal.rental ? " → SOTORENT手稻站前店取件" : ""} → 藻岩山（必去）→ APA 停車 → 晚餐（店家待選）`,
-    stopGroups: [...dailyTimingDrafts[4].stopGroups.filter(group => !group.includes("sotorent-teine-pickup")).slice(0, -1), ["sotorent-teine-pickup"], ["moiwa-yama"]],
-    requiredIds: normal.rental ? [...dailyTimingDrafts[4].requiredIds.filter(id => id !== "sotorent-teine-pickup"), "sotorent-teine-pickup"] : dailyTimingDrafts[4].requiredIds,
+    intro: `藻岩山夜景必去；${stopsLabel}。${normal.bridge || normal.cape ? "完整規劃包含目前清單中的室蘭備選，略過可提早抵達。" : ""}本表以 Google 11/03參考車程 ×1.5＋各段停車／休息緩衝規劃；×2 情境約 ${dayFourTime(conservative.moiwaArrival)} 抵藻岩山山麓站，詳細依據可展開查看。`,
+    route: `APA → 登別地獄谷／溫泉街午餐${normal.bridge ? " → 白鳥大橋（有空再去）" : ""}${normal.cape ? " → 幸福之鐘（有空再去）" : ""} → 藻岩山（必去）→ APA 停車 → 晚餐（店家待選）`,
     rows,
     driveReview: { normal, conservative },
     notes: [
-      ...(normal.rental && normal.exceedsOperatingWindow ? ["×1.5情境的完整清單也會超過藻岩山營業時間，請略過室蘭備選或縮短前段，取件與夜景優先；不能直接照此完整時刻走。"] : []),
-      ...(normal.rental ? [`取件為本日必辦停靠，先留1小時。${conservative.rentalExceedsWindow ? "×2情境會錯過19:40貸出到店或20:00關門時間，不能照此完整路線走；請優先略過室蘭兩處並聯絡門市。" : "×2情境仍須依預約時段、到店截止及20:00關門時間調整。"}前日15:00取件的規則須與實際使用日核對，提前更多天或多日連租的費用先問清楚。`] : []),
+      ...(normal.exceedsOperatingWindow ? ["完整路線的 ×1.5 情境也可能超過纜車營運，請縮短室蘭停留。"] : []),
       `×2 是保守試算，不是雪季固定倍率或保證上限。若每段都按 ×2＋緩衝，目前路線約 ${dayFourTime(conservative.moiwaArrival)} 抵山麓，按相同觀景安排約 ${dayFourTime(conservative.moiwaFinish)} 完成下山。${conservative.exceedsOperatingWindow ? "這會超過迷你纜車 21:50 營業時間，不能直接照走；請優先刪減室蘭備選，保留藻岩山。" : "仍需依當天路況、排隊與運行調整。"}`,
       ...(hasDetours ? [`若略過室蘭備選，以 ×2＋緩衝估算，約 ${dayFourTime(direct.moiwaArrival)} 抵山麓、${dayFourTime(direct.hotelArrival)} 回 APA。`] : []),
       "午餐留在登別溫泉街，候位過久就調整附近用餐選擇。封路、暴風雪或纜車停駛不能靠倍率推算，出發前查道路與運行資訊。"
@@ -420,32 +397,32 @@ function buildDayFourShrineTimingDraft(stops) {
     const lastLeg = dayFourDriveLegs[road.legIds.at(-2)];
     const transferIndex = original.rows.findIndex(row => row[1] === `開車：${lastLeg.label}`);
     const roadTransfer = road.rows.find(row => row[1] === `開車：${lastLeg.label}`);
-    const rows = factor === 1.5 ? original.rows.slice(0, transferIndex).map(row => [row[0], row[1], row[2].replaceAll("藻岩山", "取件與夜間參拜"), ...row.slice(3)]) : [];
+    const rows = factor === 1.5 ? original.rows.slice(0, transferIndex).map(row => [row[0], row[1], row[2].replaceAll("藻岩山", "夜間參拜"), ...row.slice(3)]) : [];
     const parse = value => { const [h,m] = value.split(":").map(Number); return h*60+m; };
     let clock = parse(roadTransfer[0].split("–")[0]);
     const add = (minutes, title, note, ids, stay) => {
       rows.push([`${dayFourTime(clock)}–${dayFourTime(clock+minutes)}`, title, note, ids, stay]); clock += minutes;
     };
     // 新增路段採規劃預留，不冒充查詢過的Google基準。
-    const transfer = road.rental ? (factor === 1.5 ? 60 : 90) : parse(roadTransfer[0].split("–")[1])-clock+20;
-    add(transfer, `開車：${road.rental ? "SOTORENT取件店" : "登別／室蘭"} → 伏見稻荷`, "這段為冬季規劃預留，非新查Google車程；手稻出發先留60分鐘、保守90分鐘，含市區交通、停車與步行。地址札幌市中央区伏見2丁目2-17，依當日停車與通行安排。");
+    const transfer = parse(roadTransfer[0].split("–")[1]) - clock + 20;
+    add(transfer, "開車：登別／室蘭 → 伏見稻荷", "以同方向的山麓站參考時間另加 20 分鐘，預留市區交通、停車與步行。地址札幌市中央区伏見2丁目2-17，依當日停車與通行安排。");
     if (clock < 17*60) add(17*60-clock, "暖身與等待天黑", "依偏好保留天黑後參拜；較早抵達先在附近可休息處暖身，不在車道等候。");
     const shrineArrival = clock;
     add(30, "伏見稻荷夜間參拜", "短暫參拜與拍照約30分鐘；官方列參拜24小時，授與所另有時間。冬季照明、除雪與當日限制行前確認。", ["sapporo-fushimi-inari"], "約30分鐘");
     add(factor === 1.5 ? 45 : 60, "開車回APA、停車", "含雪天市區交通與停車的規劃預留；今天有車，不套用D6計程車安排。");
     const hotelArrival = clock;
     add(75, "APA附近晚餐與休息", "先回飯店停車再就近用餐，餐廳當天決定；若時間已晚，改有開的店或便利商店，回飯店休息。");
-    return {rows, shrineArrival, hotelArrival, rentalExceedsWindow:road.rentalExceedsWindow};
+    return {rows, shrineArrival, hotelArrival};
   };
   const normal = scenario(1.5), conservative = scenario(2);
   const {driveReview, ...base} = original;
   return {...base, weatherAdjusted:true,
-    intro: `天候互換後：D4改為天黑後參拜伏見稻荷，SOTORENT取件若已列入則維持原位。預估${dayFourTime(normal.shrineArrival)}參拜、${dayFourTime(normal.hotelArrival)}回APA停車，再就近吃晚餐。`,
+    intro: `天候互換後：D4 從登別回札幌後，天黑再參拜伏見稻荷。預估${dayFourTime(normal.shrineArrival)}參拜、${dayFourTime(normal.hotelArrival)}回APA停車，再就近吃晚餐。`,
     route: original.route.replace("藻岩山（必去）", "伏見稻荷（天黑後）"),
     requiredIds: base.requiredIds.map(id => id === "moiwa-yama" ? "sapporo-fushimi-inari" : id),
     stopGroups: base.stopGroups.map(ids => ids.map(id => id === "moiwa-yama" ? "sapporo-fushimi-inari" : id)),
     rows: normal.rows,
-    notes: ["登別至取件前沿用既有Google參考車程×1.5及各段緩衝；神社轉移與回程另用冬季規劃預留，並未查得這些新路段的Google即時時間。", `保守情境：既有長途路段×2，手稻至神社90分鐘、神社至APA60分鐘，約${dayFourTime(conservative.shrineArrival)}參拜、${dayFourTime(conservative.hotelArrival)}回APA。這不是雪季保證上限。`, ...(conservative.rentalExceedsWindow ? ["目前完整繞行的保守情境會錯過取件窗口；先略過室蘭彈性點並聯絡門市，不照完整清單硬走。"] : [])],
+    notes: ["長途路段用既有參考車程 ×1.5 加緩衝估算，最後開往神社與回 APA 的時段另留冬季餘裕。", `保守情境：既有長途路段 ×2 並含市區緩衝，神社至 APA 留 60 分鐘，約${dayFourTime(conservative.shrineArrival)}參拜、${dayFourTime(conservative.hotelArrival)}回APA。這不是雪季保證上限。`],
     sources: base.sources.filter(([label]) => !label.includes("藻岩山")).concat([["伏見稻荷官方參拜說明", "https://fushimiinari.or.jp/hokkaido-kamitama-junpai-2026/"]])
   };
 }

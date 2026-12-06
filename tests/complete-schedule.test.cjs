@@ -10,7 +10,7 @@ function setup() {
     + app.slice(0, app.indexOf('const state ='))
     + section('function isDayOneTimingDraftApplicable(', 'function getAccommodationMapUrl(')
     + section('const dayOptionalSpots =', 'function getDayTwoLunchInsertionIndex(')
-    + '\n({buildPlan,completeScheduleHtml,getDailyTimingDraft,getTimingDraftForStop,getGroupRouteForDay})', {
+    + '\n({buildPlan,completeScheduleHtml,getDailyTimingDraft,getTimingDraftForStop})', {
     state, window:{HOKKAIDO_TRAVEL_TOOLS:require('../travel-tools.js')},
     escapeHtml:value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),
     spotById:id=>({id,name:id})
@@ -61,18 +61,16 @@ test('D10 station route shows luggage, food, bus and flight without the Motomach
   }
 });
 
-test('B ski route follows the selected route and reflects a D6 weather swap', () => {
-  const {state,api}=setup();
-  assert.match(api.completeScheduleHtml(6,{group:'B'}),/B線.*滑雪日/);
-  assert.doesNotMatch(api.completeScheduleHtml(6,{group:'B'}),/Toriton 迴轉壽司午餐/);
-  state.plan[6].push('moiwa-yama');
-  assert.match(api.completeScheduleHtml(6,{group:'B'}),/藻岩山目前換到D6/);
-  assert.doesNotMatch(api.completeScheduleHtml(6,{group:'B'}),/夜景已排 D4/);
+test('D5 retains the reservation and lists the subway ride back to APA', () => {
+  const {api}=setup();
+  const html=api.completeScheduleHtml(5);
+  assert.match(html,/11:30–12:45/);
+  assert.match(html,/宮の沢 → 大通 → 薄野/);
+  assert.doesNotMatch(html,/滑雪|會合|同伴的車/);
 });
 
 test('weather swap replaces stale D4 and D6 tables, then restores originals when reversed', () => {
   const {state,api}=setup();
-  state.plan[4].splice(state.plan[4].indexOf('moiwa-yama'),0,'sotorent-teine-pickup');
   state.plan[6].push('sapporo-fushimi-inari');
   const original4=api.completeScheduleHtml(4), original6=api.completeScheduleHtml(6);
   state.plan[4]=state.plan[4].map(id=>id==='moiwa-yama'?'sapporo-fushimi-inari':id);
@@ -94,7 +92,7 @@ test('weather swap replaces stale D4 and D6 tables, then restores originals when
       end=finish;
     }
   }
-  assert.match(api.completeScheduleHtml(4),/SOTORENT 手稻站前店取滑雪用具/);
+  assert.match(api.completeScheduleHtml(4),/登別／室蘭 → 伏見稻荷/);
   assert.doesNotMatch(api.completeScheduleHtml(4),/<b>moiwa-yama<\/b>/);
   assert.match(api.completeScheduleHtml(6),/市電.*免費接駁/);
   assert.doesNotMatch(api.completeScheduleHtml(6),/伏見稻荷神社夜間參拜/);
@@ -105,8 +103,6 @@ test('weather swap replaces stale D4 and D6 tables, then restores originals when
   state.plan[6].reverse();
   assert.equal(api.getTimingDraftForStop(6,'moiwa-yama'),null,'reordering must hide the newly estimated clock times too');
   state.plan[6].reverse();
-  assert.doesNotMatch(api.completeScheduleHtml(5,{group:'B'}),/夜景已排 D4/);
-  assert.match(api.completeScheduleHtml(6,{group:'B'}),/8-27/);
   assert.equal(JSON.stringify(state.plan),snapshot,'reading routes must not edit shared data');
   state.plan[4]=state.plan[4].map(id=>id==='sapporo-fushimi-inari'?'moiwa-yama':id);
   state.plan[6]=state.plan[6].map(id=>id==='moiwa-yama'?'sapporo-fushimi-inari':id);

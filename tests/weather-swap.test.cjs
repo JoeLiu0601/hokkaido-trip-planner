@@ -6,7 +6,7 @@ const path = require('node:path');
 const source = fs.readFileSync(path.join(__dirname, '..', 'app.js'), 'utf8');
 const code = source.slice(source.indexOf('function dayWeatherSwapMode('), source.indexOf('function renderDayOptions()'));
 function setup() {
-  const state = { selectedDay: 4, plan: { 3: ['hokkaido-shrine'], 4: ['noboribetsu-onsen-ichiba', 'sotorent-teine-pickup', 'moiwa-yama'], 6: ['ramen-haruka', 'sapporo-fushimi-inari'] } };
+  const state = { selectedDay: 4, plan: { 3: ['hokkaido-shrine'], 4: ['noboribetsu-valley', 'noboribetsu-onsen-street', 'moiwa-yama'], 6: ['ramen-haruka', 'sapporo-fushimi-inari'] } };
   let changes = 0;
   const api = vm.runInNewContext(code + '\n({dayWeatherSwapMode,dayWeatherSwapHtml,applyDayWeatherSwap})', { state, markDirty(){changes++;}, render(){}, recordChange(){} });
   return {state, api, changes:()=>changes};
@@ -14,7 +14,7 @@ function setup() {
 test('weather swap preserves pickup and all unrelated ordering and reverses exactly', () => {
   const c=setup(), before=JSON.stringify(c.state.plan);
   assert.equal(c.api.applyDayWeatherSwap('normal'),true);
-  assert.deepEqual(Array.from(c.state.plan[4]),['noboribetsu-onsen-ichiba','sotorent-teine-pickup','sapporo-fushimi-inari']);
+  assert.deepEqual(Array.from(c.state.plan[4]),['noboribetsu-valley','noboribetsu-onsen-street','sapporo-fushimi-inari']);
   assert.deepEqual(Array.from(c.state.plan[6]),['ramen-haruka','moiwa-yama']);
   assert.equal(c.api.applyDayWeatherSwap('normal'),false,'ignore a stale button');
   c.state.selectedDay=6;

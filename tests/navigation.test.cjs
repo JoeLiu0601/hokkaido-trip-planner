@@ -17,7 +17,7 @@ const runtime = vm.runInNewContext(
   + section('const hakodateTransitLegs =', 'function normalizeSyncCode(')
   + section('function getDayFiveReturnUrl()', 'function dayDepartureHtml(')
   + '\nfunction spotById(id) { return spots.find(spot => spot.id === id); }'
-  + '\n({ state, spotById, getStopNavigation, getDrivingRouteUrlForStop, getGroupRouteForDay, getDayFiveReturnUrl, getDayFiveMeetingUrl, getDriveInfoForStop, getDaySixTransport, getStopTransport, daySixStepUrl });',
+  + '\n({ state, spotById, getStopNavigation, getDrivingRouteUrlForStop, getDayFiveReturnUrl, getDriveInfoForStop, getDaySixTransport, getStopTransport, daySixStepUrl });',
   { state: { plan: {} } }
 );
 
@@ -138,14 +138,15 @@ test('planned route keeps hotel origin only in secondary preview', () => {
   assert.equal(runtime.getDrivingRouteUrlForStop(5, 1, 'moiwa-yama'), '');
 });
 
-test('D5 evening street separates the shared ride home from the after-dinner walk', () => {
+test('D5 evening street links to the return platform and after-dinner walk', () => {
   runtime.state.plan[5] = ['shiroi-koibito-park','tanukikoji-shopping-street'];
   const nav = runtime.getStopNavigation(5,1,runtime.spotById('tanukikoji-shopping-street'));
   assert.equal(new URL(nav.url).searchParams.get('travelmode'),'walking');
   assert.match(nav.label,/晚餐後/);
+  assert.match(runtime.getStopTransport(5, 1, 'tanukikoji-shopping-street').steps[1].text, /新さっぽろ.*大通.*真駒内/);
   const home = new URL(nav.beforeUrl);
-  assert.equal(home.searchParams.get('travelmode'),'driving');
-  assert.match(home.searchParams.get('destination'),/APA/);
+  assert.equal(home.searchParams.get('travelmode'),'walking');
+  assert.match(home.searchParams.get('destination'),/宮の沢駅 5番出入口/);
   assert.equal(home.searchParams.has('origin'),false);
 });
 
@@ -156,36 +157,12 @@ test('unplaced library or meal options do not claim a transport mode', () => {
   assert.equal(nav.mode, '');
 });
 
-test('group B shows D5 and D6 without changing the shared sightseeing plan', () => {
-  const original = JSON.stringify(runtime.state.plan);
-  for (let day = 1; day <= 10; day++) {
-    assert.equal(runtime.getGroupRouteForDay(day, 'A'), null);
-    const route = runtime.getGroupRouteForDay(day, 'B');
-    if (day === 5 || day === 6) assert.ok(route?.stages.length);
-    else assert.equal(route, null);
-  }
-  assert.match(runtime.getGroupRouteForDay(5, 'B').route, /15:00.*16:00.*白色戀人/);
-  assert.match(runtime.getGroupRouteForDay(6, 'B').route, /待確認/);
-  assert.equal(JSON.stringify(runtime.state.plan), original);
-});
-
-test('D5 ski group navigates to the park parking rather than the night ropeway', () => {
-  const url = new URL(runtime.getDayFiveMeetingUrl());
-  assert.match(url.searchParams.get('destination'), /白い恋人.*駐車場/);
-  assert.equal(url.searchParams.get('travelmode'), 'driving');
-  assert.equal(url.searchParams.get('dir_action'), 'navigate');
-  assert.equal(url.searchParams.has('origin'), false);
+test('D5 park guide covers the outbound and return subway transfers', () => {
   runtime.state.plan[5] = ['unagi-nakajima', 'shiroi-koibito-park'];
-  assert.match(runtime.getDriveInfoForStop(5, 1, 'shiroi-koibito-park'), /南北線.*大通.*東西線.*宮の沢/);
-  assert.match(runtime.getDriveInfoForStop(5, 1, 'shiroi-koibito-park'), /逛完搭同伴的車回 APA/);
-});
-
-test('D5 shared ride returns to APA using the current location', () => {
-  const url = new URL(runtime.getDayFiveReturnUrl());
-  assert.match(url.searchParams.get('destination'), /APA.*Susukino/);
-  assert.equal(url.searchParams.get('travelmode'), 'driving');
-  assert.equal(url.searchParams.get('dir_action'), 'navigate');
-  assert.equal(url.searchParams.has('origin'), false);
+  const guide = runtime.getStopTransport(5, 1, 'shiroi-koibito-park');
+  assert.match(guide.steps[2].text, /大通.*東西線.*宮の沢/);
+  assert.match(guide.steps[4].destination, /宮の沢駅 5番出入口/);
+  assert.match(guide.steps[5].text, /新さっぽろ.*大通.*真駒内.*薄野.*4 號出口/);
 });
 
 test('D6 return route follows Toriton only when it is the previous stop', () => {
@@ -313,9 +290,9 @@ test('D6 COCONO drive information renders for both nearby walking and reordered 
   assert.match(runtime.getDriveInfoForStop(6, 1, 'cocono-susukino'), /依目前位置搭地鐵/);
 });
 
-test('a manually restored D5 night visit does not promise the former shared ride', () => {
+test('a manually added D5 night visit shows public transport', () => {
   runtime.state.plan[5] = ['unagi-nakajima', 'moiwa-yama'];
-  assert.match(runtime.getDriveInfoForStop(5, 1, 'moiwa-yama'), /資生館小学校前.*ロープウェイ入口.*接駁.*依當日清單安排.*回程與集合需另排/);
+  assert.match(runtime.getDriveInfoForStop(5, 1, 'moiwa-yama'), /資生館小学校前.*ロープウェイ入口.*接駁.*依當日清單安排.*回程依市電與接駁末班安排/);
 });
 
 test('D6 late shrine uses an exact taxi destination without promising a late bus', () => {

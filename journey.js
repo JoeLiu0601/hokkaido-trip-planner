@@ -58,8 +58,6 @@
   const validModes = ["overview", "edit", "travel"];
   const requestedView = new URLSearchParams(window.location.search).get("view");
   const savedView = readLocalStorage(viewKey);
-  const groupRouteKey = "hokkaido-planner-group-route";
-  let selectedGroup = readLocalStorage(groupRouteKey) === "B" ? "B" : "A";
   let mode = validModes.includes(requestedView) ? requestedView : validModes.includes(savedView) ? savedView : "overview";
   let feedback = "";
   let undoProgress = null;
@@ -573,7 +571,7 @@
       "sapporo-beer-museum": "啤酒博物館", "muroran-hakucho-bridge-view": "白鳥大橋",
       "lucky-pierrot-goryokaku": "小丑漢堡", "shiroi-koibito-park": "白色戀人公園",
       "kamifurano-mansaku": "まん作蕎麥麵", "otaru-new-sanko": "ニュー三幸", "otaru-gunjo-sui": "群青・翠",
-      "sotorent-teine-pickup": "SOTORENT取件", "sapporo-fushimi-inari": "札幌伏見稻荷",
+      "sapporo-fushimi-inari": "札幌伏見稻荷",
       "pokemon-center-sapporo": "寶可夢中心", "cocono-susukino": "COCONO", "stellar-place": "Stellar Place",
       "tanukikoji-shopping-street": "狸小路", "lucky-pierrot-hakodate-station": "站前小丑漢堡",
       "hakodate-shunka-sushi": "旬花迴轉壽司", "hokkaido-shikisai-hakodate": "函館站採買",
@@ -665,37 +663,6 @@
     return new Intl.DateTimeFormat("zh-TW", { timeZone: "Asia/Tokyo", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date());
   }
 
-  function groupRouteSwitchHtml() {
-    const description = mode === "overview"
-      ? "D5 約 16:00 白色戀人公園會合；D6 分組行動。其他日期一起走。"
-      : state.selectedDay === 5
-        ? (selectedGroup === "A" ? "D5 A 線市區觀光，下午搭地鐵去白色戀人公園。" : "D5 B 線自駕滑雪，15:00 從滑雪場出發。") + " 約 16:00 公園入口會合，逛完一起搭車回 APA。"
-        : (selectedGroup === "A" ? "D6 A 線市區觀光。" : "D6 B 線自行開車滑雪；結束後回 APA、另約晚餐。");
-    return `<section class="group-route-picker" aria-label="分組路線">
-      <div class="group-route-switch" role="group" aria-label="選擇要查看的路線">${Object.entries(groupRouteLabels).map(([group, label]) => `<button type="button" data-group-route="${group}" aria-pressed="${selectedGroup === group}">${escapeHtml(label)}</button>`).join("")}</div>
-      <p>${escapeHtml(description)}</p>
-    </section>`;
-  }
-
-  function renderSkiDay() {
-    pausePlayback();
-    playback = null;
-    previewPosition = null;
-    const day = state.selectedDay;
-    const route = getGroupRouteForDay(day, selectedGroup);
-    host.innerHTML = `<header class="winter-heading"><div><p>HOKKAIDO WINTER WALK</p><h2 id="journey-title" tabindex="-1">Day ${day} · ${escapeHtml(route.title)}</h2><span>B 滑雪 · 札幌</span></div><div class="winter-date"><strong>${tripDates[day - 1].replace("/", ".")}</strong><span>日本時間</span></div></header>
-      ${groupRouteSwitchHtml()}
-      ${typeof dayWeatherSwapHtml === "function" ? dayWeatherSwapHtml() : ""}
-      ${dayDepartureHtml(day, "B")}
-      <section class="day-timing-draft group-ski-day" aria-labelledby="ski-route-title">
-        <h3 id="ski-route-title">B 線 · ${escapeHtml(route.title)}</h3>
-        <p class="day-schedule-route">${escapeHtml(route.route)}</p>
-        <ol class="group-ski-stages">${route.stages.map(([time, title, note]) => `<li><p><strong>${escapeHtml(time)}</strong></p><h4>${escapeHtml(title)}</h4><p>${escapeHtml(note)}</p></li>`).join("")}</ol>
-        <div class="group-ski-actions"><a class="small-button map-link" href="https://sapporo-moiwa.jp/access/" target="_blank" rel="noopener noreferrer">滑雪場入口與官方交通</a>${day === 6 ? `<a class="small-button map-link" href="${daySixStepUrl({destination: "SOTORENT 手稲駅前リターン店 札幌市手稲区手稲本町2条4丁目8-27", mode: "driving"})}" target="_blank" rel="noopener noreferrer">開車去歸還裝備（8-27）</a>` : ""}</div>
-        <p>出發前確認當季營業、課程與租具報到入口；時間未定的項目不代表已預約。</p>
-      </section>`;
-  }
-
   function renderOverview() {
     pausePlayback();
     function highlights(places) {
@@ -724,8 +691,7 @@
       const areas = [...new Set(places.map(spot => spot.area).filter(Boolean))];
       const done = mainPlaces.filter(spot => progress(day)[day]?.[spot.id] === "done").length;
       const skipped = mainPlaces.filter(spot => progress(day)[day]?.[spot.id] === "skipped").length;
-      const groupRoute = getGroupRouteForDay(day, selectedGroup);
-      return { day, date, places, mainPlaces, areas: groupRoute ? ["札幌"] : areas, done, skipped, groupRoute };
+      return { day, date, places, mainPlaces, areas, done, skipped };
     });
     const cities = [
       { name: "旭川", areas: ["旭川"], x: 272, y: 106, theme: "city" },
@@ -759,13 +725,12 @@
     host.innerHTML = `
       <header class="winter-heading winter-overview-heading"><div><p>HOKKAIDO WINTER WALK</p><h2 id="journey-overview-title" tabindex="-1">北海道十日總覽</h2><span>12/23 — 1/1 · 選一天，查看路線與導航</span></div></header>
       ${window.HOKKAIDO_DEPARTURE_PREP?.html() || ""}
-      ${groupRouteSwitchHtml()}
       <div class="journey-overview-days formal-overview-days">${days.map(day => {
         const scene = scenes.days[day.day - 1];
         const featured = highlights(day.mainPlaces);
         return `<button type="button" class="journey-overview-card${day.day === state.selectedDay ? ' is-selected' : ''}" data-overview-day="${day.day}" aria-label="查看 Day ${day.day} ${day.date} 的行程">
           <span class="formal-day-badge"><strong>D${day.day}</strong><span>${day.date}</span></span>
-          <span class="formal-day-summary"><strong>${escapeHtml(day.groupRoute?.title || scene.title)}</strong><span>${escapeHtml(day.groupRoute ? day.groupRoute.route : featured.map(spot => shortNames[spot.id] || spot.name.replace(/（.*?）|\(.*?\)/g, '')).join(' → ') || '尚未安排')}${!day.groupRoute && day.mainPlaces.length > featured.length ? ` · 另 ${day.mainPlaces.length - featured.length} 站` : ''}</span></span>
+          <span class="formal-day-summary"><strong>${escapeHtml(scene.title)}</strong><span>${escapeHtml(featured.map(spot => shortNames[spot.id] || spot.name.replace(/（.*?）|\(.*?\)/g, '')).join(' → ') || '尚未安排')}${day.mainPlaces.length > featured.length ? ` · 另 ${day.mainPlaces.length - featured.length} 站` : ''}</span></span>
           <span class="formal-day-arrow" aria-hidden="true">›</span>
         </button>`;
       }).join('')}</div>
@@ -792,7 +757,6 @@
     if (typeof refreshCompleteSchedule === "function") refreshCompleteSchedule();
     if (host.hidden) return;
     if (mode === "overview") { renderOverview(); return; }
-    if (getGroupRouteForDay(state.selectedDay, selectedGroup)) { renderSkiDay(); return; }
 
     const context = `${progressKey()}|${state.selectedDay}`;
     if (progressContext !== context) { feedback = ""; undoProgress = null; }
@@ -827,7 +791,6 @@
       <header class="winter-heading"><div><p>HOKKAIDO WINTER WALK</p><h2 id="journey-title" tabindex="-1">Day ${state.selectedDay} · ${scene.title}</h2><span>${escapeHtml(areas.join(" → ") || "今天的路線，等你來安排")}</span></div><div class="winter-date"><strong>${tripDates[state.selectedDay - 1].replace("/", ".")}</strong><span>${weekday} · 日本時間</span></div></header>
       ${airportBusQuickInfoHtml(ids)}
       ${dayFlightHtml(state.selectedDay, "journey")}
-      ${getGroupRouteForDay(state.selectedDay, "B") ? groupRouteSwitchHtml() : ""}
       ${routeChoiceHtml()}
       ${typeof dayWeatherSwapHtml === "function" ? dayWeatherSwapHtml() : ""}
       <section class="journey-next-card winter-focus-card" aria-labelledby="journey-next-title"></section>
@@ -871,13 +834,12 @@
   let scheduleContext = "";
   function refreshCompleteSchedule() {
     if (!scheduleDialog?.open) return;
-    const group = mode === "edit" ? "A" : selectedGroup;
     const station = mode !== "edit" && stationRouteActive();
-    const context = `${state.selectedDay}|${group}|${station}|${JSON.stringify(state.plan[state.selectedDay])}`;
+    const context = `${state.selectedDay}|${station}|${JSON.stringify(state.plan[state.selectedDay])}`;
     if (context === scheduleContext) return;
     scheduleContext = context;
     document.getElementById("complete-schedule-title").textContent = `Day ${state.selectedDay} · 完整時間表`;
-    scheduleContent.innerHTML = completeScheduleHtml(state.selectedDay, {group, station});
+    scheduleContent.innerHTML = completeScheduleHtml(state.selectedDay, {station});
     const mainTable = scheduleContent.querySelector(".day-schedule");
     if (mainTable) mainTable.open = true;
     const scroll = scheduleDialog.querySelector(".complete-schedule-scroll");
@@ -952,16 +914,6 @@
       pausePlayback(); previewPosition = null; undoProgress = null;
       renderJourney();
       focusJourneyHeading(true);
-      return;
-    }
-    const groupButton = target.closest("[data-group-route]");
-    if (groupButton) {
-      const nextGroup = groupButton.dataset.groupRoute;
-      if (!Object.hasOwn(groupRouteLabels, nextGroup)) return;
-      selectedGroup = nextGroup;
-      try { window.localStorage.setItem(groupRouteKey, selectedGroup); } catch { /* Keep this choice for the current visit. */ }
-      renderJourney();
-      host.querySelector(`[data-group-route="${selectedGroup}"]`)?.focus();
       return;
     }
     const infoButton = target.closest("[data-winter-info]");

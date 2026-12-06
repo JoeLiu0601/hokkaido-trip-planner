@@ -128,37 +128,18 @@ test('D4 derived schedules preserve the plan and distinguish a feasible draft fr
   slots.forEach(([start, end], i) => { assert.ok(end >= start); if (i) assert.ok(start >= slots[i - 1][1]); });
 });
 
-test('D4 rental route visits the new pickup store before Moiwa and warns when optional detours miss closing', () => {
+test('D4 goes directly to Moiwa after the selected market lunch', () => {
   const { r, state } = setup();
-  const before = JSON.stringify(state.plan);
-  const direct = ['noboribetsu-valley', 'noboribetsu-onsen-ichiba', 'sotorent-teine-pickup', 'moiwa-yama'];
-  state.plan[4] = direct;
+  state.plan[4] = ['noboribetsu-valley', 'noboribetsu-onsen-ichiba', 'moiwa-yama'];
   assert.equal(r.isDailyTimingDraftApplicable(4), true);
   const draft = r.getDailyTimingDraft(4);
-  const pickup = draft.rows.findIndex(row => row[3]?.includes('sotorent-teine-pickup'));
-  assert.ok(draft.rows.some(row => row[3]?.includes('noboribetsu-onsen-ichiba')), 'a selected market lunch must keep its own timing row');
-  const night = draft.rows.findIndex(row => row[3]?.includes('moiwa-yama'));
-  assert.ok(pickup >= 0 && pickup < night);
-  assert.ok(draft.requiredIds.includes('sotorent-teine-pickup'));
-  assert.ok(draft.driveReview.normal.legIds.includes('directRental'));
-  assert.ok(draft.driveReview.normal.legIds.includes('rentalMoiwa'));
-  assert.ok(!draft.driveReview.normal.legIds.includes('directMoiwa'));
-  assert.equal(draft.driveReview.conservative.rentalExceedsWindow, false);
+  assert.ok(draft.rows.some(row => row[3]?.includes('noboribetsu-onsen-ichiba')));
+  assert.deepEqual(Array.from(draft.driveReview.normal.legIds), ['outbound', 'directMoiwa', 'hotel']);
+  assert.equal(draft.driveReview.normal.moiwaArrival, 14 * 60 + 45);
+  assert.equal(draft.driveReview.conservative.moiwaArrival, 16 * 60 + 10);
   assert.equal(draft.driveReview.conservative.exceedsOperatingWindow, false);
-  assert.match(draft.rows.at(-1)[1], /下山後晚餐（店家待選）/);
-  assert.match(draft.route, /藻岩山.*APA 停車.*晚餐/);
+  assert.match(draft.rows.at(-1)[1], /下山後晚餐/);
   assert.doesNotMatch(r.dayFourDriveReviewHtml(draft), /四種走法|白鳥|幸福之鐘/);
-  state.plan[4] = [...direct, 'muroran-hakucho-bridge-view', 'happiness-bell'];
-  const html = r.dayFourDriveReviewHtml(r.getDailyTimingDraft(4));
-  assert.match(html, /兩點都略過：約 18:25/);
-  assert.match(html, /四種走法皆包含手稻取件/);
-  assert.equal(r.getDailyTimingDraft(4).driveReview.normal.moiwaArrival, draft.driveReview.normal.moiwaArrival);
-  const full = r.calculateDayFourScenario([...direct, 'muroran-hakucho-bridge-view', 'happiness-bell'], 2);
-  assert.equal(full.rentalExceedsWindow, true);
-  assert.equal(full.exceedsOperatingWindow, true);
-  state.plan[4] = direct.filter(id => id !== 'sotorent-teine-pickup').concat('sotorent-teine-pickup');
-  assert.equal(r.isDailyTimingDraftApplicable(4), false, 'pickup after the night view must invalidate the schedule');
-  state.plan = JSON.parse(before);
 });
 
 test('D8 station lunch and tower-side dinner support the hotel-first luggage stop', () => {
