@@ -100,7 +100,7 @@ const dailyTimingDrafts = {
       ["12:00–13:30","Ario 購物、休息","與博物館相鄰，步行串接；肚子餓可少量點心，留胃口給稍後壽司。",["ario-sapporo"],"約 1.5 小時"],
       ["13:30–14:00","步行／計程車至 Toriton","雪地步行先留約 30 分鐘；太冷或路面不好就搭計程車。到店先取號，無座位預約，實際候位另計。"],
       ["14:00–15:30","Toriton 迴轉壽司午餐","離峰規劃仍留 90 分含候位；若要等超過 1 小時，可改鄰近餐廳，或刪減後面的購物時間。",["toriton-kita8"],"含候位約 1.5 小時"],
-      ["15:30–16:30","東豐線：東区役所前 H05 → 大通 H08","Toriton 雪地步行 15–20 分鐘到東区役所前站 4 號入口，進站另留 5 分鐘；先抓現行平日 15:57 往福住，錯過接 16:05。3 站約 6 分鐘到大通 H08，再循南北線／すすきの／Pole Town 指標走 10–15 分鐘到 KINOTOYA；這段全程規劃 1 小時。"],
+      ["15:30–16:30","東豐線：東区役所前 H05 → 大通 H08","Toriton 雪地步行 15–20 分鐘到東区役所前站 4 號入口，進站另留 5 分鐘；先抓現行平日 15:57 往福住，錯過接 16:05。3 站約 6 分鐘到大通 H08，再循南北線／すすきの／Pole Town 指標走 10–15 分鐘到地下街；這段全程規劃 1 小時。"],
       ["16:30–17:00","Pole Town、KINOTOYA 甜點","進地下街後步行；壽司吃飽了就外帶或略過甜點。",["kinotoya-bake-pole-town"],"約 30 分"],
       ["17:00–17:40","3COINS Pole Town","在同一地下街逛約 40 分，購物不必趕，想加逛可用後面的自由時間。",["3coins-pole-town"],"約 40 分"],
       ["17:40–18:30","自由逛街／回飯店休息","保留食慾與體力，晚餐前不再硬塞景點。"],
@@ -234,12 +234,12 @@ function buildDayFiveTimingDraft(stops) {
       requiredIds: stopIds,
       rows: [
         ...base.rows.slice(0, 5),
-        ["12:45–13:25", "南北線：中島公園 → 北12条", "搭南北線往麻生，4 站到北12条 N05。從北13条門走到博物館，雪天步行留 10–15 分鐘。"],
-        ["13:25–14:40", "北海道大學・總合博物館", "挑想看的展區，並在校園周邊拍雪景。免費入館，14:40 左右離開。", ["hokkaido-university"], "校園與博物館約 75 分鐘"],
+        ["12:45–13:25", "南北線：中島公園 → 北12条", "搭南北線往麻生，4 站到北12条 N05。從北12条站走到北13条門，雪天步行留 10–15 分鐘。"],
+        ["13:25–14:40", "北海道大學校園散步", "從北13条門沿主路往南，經古河講堂外觀、克拉克像與中央草坪。14:40 左右離開校園。", ["hokkaido-university"], "約 75 分鐘"],
         ["14:40–16:00", "地鐵：北12条 → 大通 → 宮の沢", "北12条搭南北線往真駒内，2 站到大通，轉東西線往宮の沢至終點。從 5 號出口走到白色戀人，含雪地步行與轉車留 80 分鐘。"],
         ...base.rows.slice(base.rows.findIndex(row => row[3]?.includes("shiroi-koibito-park")))
       ],
-      sources: [...base.sources, ["北大總合博物館", "https://www.museum.hokudai.ac.jp/outline/open/"]]
+      sources: [...base.sources, ["北大校園地圖", "https://www.hokudai.ac.jp/introduction/campus/campusmap/index.html"]]
     };
   }
   if (!stops.includes("stellar-place")) return base;
@@ -274,7 +274,25 @@ function buildDaySevenTimingDraft(stops) {
 }
 
 function getDaySixBaseTimingDraft(stops) {
-  const base = dailyTimingDrafts[6];
+  const city = dailyTimingDrafts[6];
+  let base = city;
+  if (stops.includes("sapporo-pole-town")) {
+    const firstShop = city.rows.findIndex(row => row[3]?.includes("kinotoya-bake-pole-town"));
+    base = {
+      ...city,
+      route: city.route.replace("Pole Town／3COINS", "札幌地下街 → KINOTOYA／3COINS"),
+      stopGroups: city.stopGroups.flatMap(ids => ids.includes("kinotoya-bake-pole-town") ? [["sapporo-pole-town"], ids] : [ids]),
+      rows: [
+        ...city.rows.slice(0, firstShop),
+        ["16:30–16:55", "札幌地下街・Pole Town", "從大通沿地下街往薄野走，挑想逛的店。想往電視塔方向逛 Aurora Town，可用晚餐前的自由時間。", ["sapporo-pole-town"], "約 25 分鐘"],
+        ["16:55–17:15", "KINOTOYA 甜點", "沿 Pole Town 步行到店，可買起司塔外帶。", ["kinotoya-bake-pole-town"], "約 20 分鐘"],
+        ["17:15–17:45", "3COINS Pole Town", "在同一條地下街逛生活雜貨。", ["3coins-pole-town"], "約 30 分鐘"],
+        ["17:45–18:30", ...city.rows[firstShop + 2].slice(1)],
+        ...city.rows.slice(firstShop + 3)
+      ],
+      sources: [...city.sources, ["札幌地下街官方地圖", "https://sapporo-chikagai.jp/company/chikagai/index.html"]]
+    };
+  }
   if (!sapporoStationShoppingIds.some(id => stops.includes(id))) return base;
   const shoppingRows = [
     ["10:20–10:40", "大丸札幌短逛", "從 JR 札幌站入口進大丸，挑想看的櫃位或地下食品街。", ["daimaru-sapporo"], "約 20 分鐘"],
@@ -322,15 +340,20 @@ function buildDaySixTimingDraft(stops) {
 
 function buildDaySixMountainTimingDraft(stops) {
   const base = getDaySixBaseTimingDraft(stops);
-  const rows = base.rows.slice(0, base.rows.findIndex(row => row[3]?.includes("kinotoya-bake-pole-town"))).map(row => [...row]);
+  const underground = base.rows.find(row => row[3]?.includes("sapporo-pole-town"));
+  const firstShop = base.rows.findIndex(row => row === underground || row[3]?.includes("kinotoya-bake-pole-town"));
+  const rows = base.rows.slice(0, firstShop).map(row => [...row]);
   if (stops.includes("rokkatei-ario-sapporo")) {
     const ario = rows.find(row => row[3]?.includes("ario-sapporo"));
     ario[2] += " 六花亭在同棟1F，放在這段一起採買。";
     ario[3] = ["ario-sapporo", "rokkatei-ario-sapporo"];
   }
+  if (underground) {
+    rows.push(["16:30–16:40", underground[1], "從大通進 Pole Town，沿薄野方向走到甜點店。", underground[3], "約 10 分鐘"]);
+  }
   rows.push(
-    ["16:30–16:45", "KINOTOYA短逛／外帶", "夜景換到今天，地下街只短逛；午餐候位延誤就先略過購物，不壓縮上山與回程。", ["kinotoya-bake-pole-town"], "約15分鐘"],
-    ["16:45–17:00", "3COINS短逛", "同一地下街快速買需要的東西，17:00前往晚餐。", ["3coins-pole-town"], "約15分鐘"],
+    [underground ? "16:40–16:50" : "16:30–16:45", "KINOTOYA短逛／外帶", "夜景換到今天，地下街只短逛；午餐候位延誤就先略過購物，不壓縮上山與回程。", ["kinotoya-bake-pole-town"], underground ? "約 10 分鐘" : "約 15 分鐘"],
+    [underground ? "16:50–17:00" : "16:45–17:00", "3COINS短逛", "同一地下街快速買需要的東西，17:00前往晚餐。", ["3coins-pole-town"], underground ? "約 10 分鐘" : "約 15 分鐘"],
     ["17:00–18:00", "提前吃拉麵悠晚餐", "晚餐提前，含步行、候位與用餐先留1小時；排隊太久改附近有位的店，18:00離開薄野。尚未訂位。", ["ramen-haruka"], "含候位約1小時"],
     ["18:00–19:00", "市電＋免費接駁：薄野 → 藻岩山山麓站", "步行到市電すすきのSC23，搭外回り往静修学園前／中央図書館前方向，到ロープウェイ入口SC10；步行約1分鐘至免費接駁處，轉乘到山麓站。全段含步行、候車先留60分鐘；12/28週一接駁一般17:17起約每15分鐘，正式冬季班次仍須確認。"],
     ["19:00–21:30", "藻岩山夜景、纜車往返", "含購票、候車、兩段纜車與觀景留2.5小時，目標21:30前回到山麓。候車長時縮短觀景、提早下山；冬季迷你纜車至21:50，不把上行末班當作到場目標。停駛就取消上山。", ["moiwa-yama"], "含候車約2.5小時"],

@@ -364,14 +364,14 @@ const spots = [
   },
   {
     id: "hokkaido-university",
-    name: "北海道大學・總合博物館",
+    name: "北海道大學校園散步",
     area: "札幌",
-    type: "校園・博物館",
+    type: "校園散步",
     season: ["winter"],
     time: "約 75 分鐘",
-    best: "校園雪景、總合博物館",
-    desc: "D5 鰻魚飯後搭南北線到北12条，從北13条門走到總合博物館，挑想看的展區並在附近拍雪景。博物館免費，12/27 參觀，12/28 起休館。14:40 左右離開校園，直接搭地鐵去白色戀人公園看 16:00 點燈。",
-    highlight: "校園雪景・免費入館"
+    best: "中央草坪、克拉克像、古河講堂外觀",
+    desc: "D5 鰻魚飯後搭南北線到北12条。從北13条門進校園，沿主路往南走，經古河講堂外觀、克拉克像與中央草坪。14:40 左右離開校園，回北12条搭地鐵去白色戀人公園看 16:00 點燈。",
+    highlight: "校園雪景"
   },
   {
     id: "nakajima-park",
@@ -841,6 +841,17 @@ const spots = [
     best: "味噌拉麵、辛味噌、拉麵橫丁",
     desc: "元祖札幌拉麵橫丁內的人氣店，主打帶創意感的札幌味噌拉麵，辛味噌和味噌起司都很適合冬天晚上吃。",
     highlight: "橫丁名店"
+  },
+  {
+    id: "sapporo-pole-town",
+    name: "札幌地下街・Pole Town",
+    area: "札幌",
+    type: "逛街購物",
+    season: ["winter"],
+    time: "約 25 分鐘",
+    best: "地下商店、大通至薄野、狸小路",
+    desc: "D6 從大通站出閘後，跟著「ポールタウン／すすきの」指標進地下街，往薄野方向逛約 400 公尺，順路接 KINOTOYA 與 3COINS。若想逛另一條地下街，Aurora Town 從大通往電視塔方向延伸，可依時間折返。",
+    highlight: "大通到薄野"
   },
   {
     id: "kinotoya-bake-pole-town",
@@ -1334,6 +1345,7 @@ const winterTemplate = {
     "sapporo-beer-museum",
     "ario-sapporo",
     "toriton-kita8",
+    "sapporo-pole-town",
     "kinotoya-bake-pole-town",
     "3coins-pole-town",
     "ramen-haruka"
@@ -1399,8 +1411,8 @@ const daySummaries = {
   "2": "旭川退房後先到美瑛神社，再經日之出公園與上富良野午餐，約 15:00 到精靈露臺，留到天黑看木屋燈景。午餐在まん作現場候位。晚餐可選くまげら、唯我獨尊，或到 Lawson 買輕食後直接經芦別回札幌 APA。餐廳方案原估約 18:30 出發、22:00 入住；選輕食可提早離開，抵達仍依當晚路況。大通與薄野留作彈性備選。",
   "3": "07:45 從 APA 出發，目標 08:45 抵達北海道神宮，首段含冬季行車、停車與步行先留一小時。神宮約 50 分鐘，先參拜，09:00 授與所開門後買梅酒「神宮の梅」＋御守；接著手稻只停靠買御守；小樽午餐若雞／武田／ニュー三幸擇一後，再到小樽稻荷短暫參拜。玻璃店、童話十字路後到群青・翠、上天狗山看夜景，再逛運河。晚餐從 ISO／和楽擇一，回札幌後到 Sandria 買 D4 早餐。伏見稻荷依D4／D6當日清單與天候安排。",
   "4": "06:30 從 APA 出發，逛登別地獄谷，在溫泉街閻魔堂附近自選午餐，再直接開到藻岩山纜車山麓站。等天黑看夜景，下山後回 APA 停車、吃晚餐。",
-  "5": "中島公園 11:00 離開，11:20 到うなぎ仲じま，11:30 用餐（已訂位）。餐後搭南北線到北12条，逛北海道大學與總合博物館。14:40 左右離開校園，經大通轉東西線到白色戀人公園，16:00–18:00 看燈。搭地鐵回 APA，晚餐後逛狸小路。",
-  "6": "上午集中逛札幌站的大丸、寶可夢中心和 Stellar Place，約 11:35 搭東豐線前往啤酒博物館。經 Ario 到 Toriton，下午回大通逛地下街。晚餐後約 20:30 到伏見稻荷夜間參拜。藻岩山若因天候換到這天，時間表會調整晚餐、市電及接駁。",
+  "5": "中島公園 11:00 離開，11:20 到うなぎ仲じま，11:30 用餐（已訂位）。餐後搭南北線到北12条，在北海道大學校園散步。14:40 左右離開校園，經大通轉東西線到白色戀人公園，16:00–18:00 看燈。搭地鐵回 APA，晚餐後逛狸小路。",
+  "6": "上午集中逛札幌站的大丸、寶可夢中心和 Stellar Place，約 11:35 搭東豐線前往啤酒博物館。經 Ario 到 Toriton，下午回大通，沿 Pole Town 往薄野逛，順路去 KINOTOYA 與 3COINS。晚餐後約 20:30 到伏見稻荷夜間參拜。藻岩山若因天候換到這天，時間表會調整晚餐、市電及接駁。",
   "7": "約07:00從札幌APA退房出發，冬季含休息先抓約3小時、約10:00到真狩村；多出的時間留給休息與羊蹄山短拍，午餐仍等11:30後供餐。午餐後經SAIRO展望台到洞爺湖，15:15左右入住Toya Kohan Tei；不安排火口，下午留給泡湯與休息。車程為冬季估計。",
   "8": "07:00 從洞爺湖出發，約10:45到函館飯店寄行李、加油還車，再吃函館站前小丑漢堡，搭市電去五稜郭。公園有餘裕才短逛；15:30到塔購票、16:00–17:30看日景轉夜景，之後到對面的回轉壽司旬花吃晚餐，約20:05回飯店入住。湖畔亭早餐07:00開始，這版自備；車程與候餐皆為估計。",
   "9": "原主線 09:30 從 La'gent Stay 函館站前出發，八幡坂與金森後提早上函館山；晚餐後回飯店休息。若 D8 沒逛五稜郭公園，可視當天狀況選擇早上補逛，也可不補；採用需重估上午交通與出發時間，不影響下午上山優先。護國神社午夜初詣仍須確認開放與往返交通。",
@@ -1900,6 +1912,12 @@ const spotLogistics = {
     hours: "常見 12:00-24:00，午餐常見 12:00-14:00；年末年始可能休息，建議預約並於出發前確認",
     access: "地址：札幌市中央区南5条西7丁目。從 APA Hotel Sapporo Susukino Ekinishi 步行約 2-4 分鐘，薄野站步行約 8-10 分鐘"
   },
+  "sapporo-pole-town": {
+    hours: "店家營業時間各異，請看地下街官方公告",
+    access: "從東豐線大通 H08 出閘，循「南北線／すすきの／ポールタウン」指標，朝薄野方向走。地下以現場指標與樓層地圖為準。",
+    infoUrl: "https://sapporo-chikagai.jp/company/chikagai/index.html",
+    checkedAt: "2026/12/7"
+  },
   "kinotoya-bake-pole-town": {
     hours: "常見 10:00-21:00（L.O. 20:45）；休業日同 Pole Town",
     access: "地址：札幌市中央区南2条西3丁目 さっぽろ地下街ポールタウン内。大通、狸小路、薄野都可步行串遊"
@@ -1910,7 +1928,7 @@ const spotLogistics = {
   },
   "sapporo-fushimi-inari": {
     hours: "神社官方2026公告列參拜24小時；授與所另有白天時段，12/28照明、除雪與臨時限制行前確認",
-    access: "地址：札幌市中央区伏見2丁目2-17；電話011-562-1753。D6晚餐後以計程車往返，各留45分鐘含候車與雪季交通，未預約車輛；若互換到D4，則取裝備後自駕前往、回APA再用餐。若改搭車：円山公園轉JR北海道巴士至慈啓会前，再步行；夜間班次另確認",
+    access: "地址：札幌市中央区伏見2丁目2-17；電話011-562-1753。D6晚餐後以計程車往返，各留45分鐘含候車與雪季交通，未預約車輛；若互換到D4，則從登別自駕前往、回APA再用餐。若改搭車：円山公園轉JR北海道巴士至慈啓会前，再步行；夜間班次另確認",
     infoUrl: "https://fushimiinari.or.jp/hokkaido-kamitama-junpai-2026/",
     checkedAt: "2026/11/11"
   },
@@ -1975,10 +1993,9 @@ const spotLogistics = {
     checkedAt: "2026/10/11"
   },
   "hokkaido-university": {
-    hours: "總合博物館 10:00–17:00，12/28–1/4 年末休館",
-    tickets: "校園散步與總合博物館皆免費，個人參觀免預約",
-    access: "地下鐵南北線北12条站步行至北13条門，再到博物館。館方列站到館約9分鐘，雪天留 10–15 分鐘。",
-    infoUrl: "https://www.museum.hokudai.ac.jp/outline/open/",
+    tickets: "校園戶外散步免費",
+    access: "地下鐵南北線北12条站步行至北13条門，校園內沿主路往南。雪天從車站到入口先留 10–15 分鐘。",
+    infoUrl: "https://www.hokudai.ac.jp/introduction/campus/campusmap/index.html",
     checkedAt: "2026/12/7"
   },
   "nakajima-park": {
@@ -2250,7 +2267,8 @@ const drivingPlaceOverrides = {
   "otaru-takeda": "味処たけだ 小樽市稲穂3丁目10-16 三角市場",
   "apa-sogo": "モユク札幌ロフト 札幌市中央区南2条西3丁目20 モユクサッポロ3階",
   "pokemon-center-sapporo": "ポケモンセンターサッポロ 大丸札幌店 8F 札幌市中央区北5条西4丁目7",
-  "hokkaido-university": "北海道大学総合博物館 札幌市北区北10条西8丁目",
+  "hokkaido-university": "北海道大学 北13条門 札幌",
+  "sapporo-pole-town": "さっぽろ地下街 ポールタウン 大通駅 札幌",
   "nakajima-park": "中島公園駅 1番出入口 札幌市中央区",
   "unagi-nakajima": "うなぎ仲じま ホテルマイステイズプレミア札幌パーク 2階 札幌市中央区南9条西2丁目2-10",
   "sandria-honten": "サンドリア本店 札幌市中央区南8条西9丁目758-14",
@@ -2308,6 +2326,7 @@ const knownWalkingLegs = {
   "noboribetsu-valley|noboribetsu-onsen-street": "地獄谷到登別溫泉街可步行串遊；雪地路滑請放慢腳步",
   "otaru-canal|taisho-glass": "小樽運河到大正硝子館建議步行，車輛停放處另確認",
   "taisho-glass|otaru-meruhen-crossing": "大正硝子館到童話十字路建議步行，車輛停放處另確認",
+  "sapporo-pole-town|kinotoya-bake-pole-town": "沿 Pole Town 往薄野方向，照地下街店家指標步行到 KINOTOYA",
   "kinotoya-bake-pole-town|3coins-pole-town": "兩間店都在 Pole Town 地下街，步行即可"
 };
 
@@ -3140,21 +3159,31 @@ function getDaySixTransport(day, index, spotId) {
   if (spotId === "toriton-kita8" && ["ario-sapporo", "rokkatei-ario-sapporo"].includes(previous)) {
     return walkingGuide("步行約 20–30 分鐘｜Ario → Toriton 北8条光星店", [walk("離開 Ario 往西到北8条東5丁目；雪地步行先留 20–30 分鐘。這段直接走，不排巴士；路面結冰難走時可改計程車。到店先取號。", "步行到 Toriton 北8条光星店", toriton)]);
   }
-  if (["kinotoya-bake-pole-town", "3coins-pole-town"].includes(spotId) && previous === "toriton-kita8") {
-    const destination = spotId === "kinotoya-bake-pole-town" ? "KINOTOYA BAKE ポールタウン店 札幌" : "3COINS 札幌ポールタウン店";
+  const undergroundDestinations = {
+    "sapporo-pole-town": drivingPlaceOverrides["sapporo-pole-town"],
+    "kinotoya-bake-pole-town": "KINOTOYA BAKE ポールタウン店 札幌",
+    "3coins-pole-town": "3COINS 札幌ポールタウン店"
+  };
+  if (Object.hasOwn(undergroundDestinations, spotId) && previous === "toriton-kita8") {
+    const destination = undergroundDestinations[spotId];
     return {
       summary: "東豐線往福住｜東区役所前 H05 → 大通 H08",
       boarding: { label: "走到東区役所前站", destination: eastOffice },
       steps: [
         walk("15:30 左右吃完，步行到東区役所前站 4 號入口；雪地先留 15–20 分鐘，進站另留約 5 分鐘。", "① 走到上車站・4 號入口", eastOffice),
         rail("搭東豐線往「福住 Fukuzumi」，3 站、車上約 6 分鐘，在「大通 H08」下車。若 15:30 離店，可先抓 15:57 這班，錯過接 16:05。", "東区役所前駅 札幌", "大通駅 東豊線 札幌"),
-        { text: "大通出閘後循「南北線／すすきの／ポールタウン」指標走到 Pole Town，再找店家；不用上地面。站內加地下街先留 10–15 分鐘，室內以指標為準，地圖可能無法精準定位。", label: "③ 查看地下街店家位置", destination, mapOnly: true }
+        { text: "大通出閘後循「南北線／すすきの／ポールタウン」指標走到 Pole Town，再找店家；不用上地面。站內加地下街先留 10–15 分鐘，室內以指標為準，地圖可能無法精準定位。", label: "③ 查看地下街目的地", destination, mapOnly: true }
       ],
       timetable: [["15 時", "05 · 12 · 20 · 27 · 35 · 42 · 50 · 57"], ["16 時", "05 · 12 · 20 · 27 · 35 · 40 · 46 · 51 · 56"]],
       timetableTitle: "東区役所前出發・往福住",
       timetableUrl: "https://www.city.sapporo.jp/st/time/documents/05hiku.pdf",
       sourceUrl: "https://www.city.sapporo.jp/st/subway/jikan_kyori/jikan_kyori.html"
     };
+  }
+  if (spotId === "kinotoya-bake-pole-town" && previous === "sapporo-pole-town") {
+    return walkingGuide("地下街步行｜Pole Town → KINOTOYA", [
+      { text: "沿 Pole Town 往薄野方向走，照店家指標到 KINOTOYA。", label: "查看 KINOTOYA 位置", destination: undergroundDestinations[spotId], mapOnly: true }
+    ]);
   }
   if (spotId === "3coins-pole-town" && previous === "kinotoya-bake-pole-town") {
     return walkingGuide("地下街步行約 5–10 分鐘｜KINOTOYA → 3COINS", [{ text: "兩間店都在 Pole Town，沿地下街店家指標步行即可，不用再搭地鐵。" }]);
@@ -3271,7 +3300,7 @@ function getStopTransport(day, index, spotId, skipNakajimaPark = false, previous
       steps: [
         walk("午餐後步行回中島公園站。", "步行到中島公園站", nakajima),
         train("搭南北線往「麻生」，4 站到「北12条 N05」。", "查看到北12条的地鐵路線", nakajima, kita12),
-        walk("從北12条站經北13条門走到總合博物館，雪地先留 10–15 分鐘。", "步行到北大總合博物館", drivingPlaceOverrides[spotId])
+        walk("從北12条站走到北13条門，雪地先留 10–15 分鐘。進校門後沿主路朝古河講堂與中央草坪方向走。", "步行到北大北13条門", drivingPlaceOverrides[spotId])
       ]
     };
   }
@@ -3420,7 +3449,7 @@ function getStopNavigationMode(day, index, spotId) {
     if (day === 6 && spotId === "toriton-kita8" && ["ario-sapporo", "rokkatei-ario-sapporo"].includes(previous)) return "walking";
     if ([previous, spotId].every(id => ["ario-sapporo", "rokkatei-ario-sapporo"].includes(id))) return "walking";
     if (getKnownWalkingLeg(day, index, spotId)) return "walking";
-    const downtown = ["kinotoya-bake-pole-town", "3coins-pole-town", "ramen-haruka", "sapporo-susukino", "sapporo-odori", "apa-sapporo-susukino-ekinishi", "samurai-cocono-susukino", "kushidori-susukino-nishi5"];
+    const downtown = ["sapporo-pole-town", "kinotoya-bake-pole-town", "3coins-pole-town", "ramen-haruka", "sapporo-susukino", "sapporo-odori", "apa-sapporo-susukino-ekinishi", "samurai-cocono-susukino", "kushidori-susukino-nishi5"];
     downtown.push("donki-tanukikoji", "tanukikoji-shopping-street", "sandria-honten", "cocono-susukino");
     if (day === 6 && sapporoStationShoppingIds.includes(previous) && sapporoStationShoppingIds.includes(spotId)) return "walking";
     if (day === 6 && downtown.includes(spotId) && (index === 0 || downtown.includes(previous))) return "walking";

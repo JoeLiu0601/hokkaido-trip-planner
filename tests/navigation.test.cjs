@@ -169,6 +169,7 @@ test('D5 uses Kita-12-jo to visit Hokudai and go directly to the park', () => {
   runtime.state.plan[5] = ['unagi-nakajima','hokkaido-university','shiroi-koibito-park'];
   const campus = runtime.getStopTransport(5,1,'hokkaido-university');
   assert.match(campus.steps[1].text,/麻生.*4 站.*北12条/);
+  assert.match(campus.steps[2].destination,/北海道大学 北13条門/);
   const park = runtime.getStopTransport(5,2,'shiroi-koibito-park');
   assert.match(park.boarding.destination,/北12条駅/);
   assert.match(park.steps[1].text,/真駒内.*2 站.*大通/);
@@ -181,6 +182,17 @@ test('D6 station shopping keeps the first and onward subway routes distinct', ()
   const toMuseum = runtime.getStopTransport(6,3,'sapporo-beer-museum');
   assert.match(toMuseum.steps[1].text,/栄町.*2 站.*東区役所前/);
   assert.match(toMuseum.boarding.destination,/さっぽろ駅 東豊線/);
+});
+
+test('D6 Pole Town keeps the subway departure and continues on foot to KINOTOYA', () => {
+  runtime.state.plan[6] = ['toriton-kita8', 'sapporo-pole-town', 'kinotoya-bake-pole-town'];
+  const toPoleTown = runtime.getStopTransport(6, 1, 'sapporo-pole-town');
+  assert.match(toPoleTown.summary, /東区役所前.*大通/);
+  assert.match(toPoleTown.steps[1].text, /福住.*15:57.*16:05/);
+  assert.equal(toPoleTown.steps[2].mapOnly, true);
+  assert.match(toPoleTown.steps[2].destination, /ポールタウン 大通駅/);
+  assert.equal(runtime.getStopNavigation(6, 2, runtime.spotById('kinotoya-bake-pole-town')).mode, 'walking');
+  assert.match(runtime.getStopTransport(6, 2, 'kinotoya-bake-pole-town').summary, /Pole Town.*KINOTOYA/);
 });
 
 test('D6 return route follows Toriton only when it is the previous stop', () => {
