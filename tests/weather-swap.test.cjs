@@ -26,6 +26,8 @@ test('weather swap refuses duplicate, other-day and stale selected-day configura
   const c=setup();
   c.state.plan[3].push('sapporo-fushimi-inari');
   assert.equal(c.api.applyDayWeatherSwap('normal'),false);
+  c.state.plan[6].pop();
+  assert.equal(c.api.dayWeatherSwapHtml(),'','the new D3 shrine placement hides the D4/D6 swap');
   c.state.plan[3].pop(); c.state.selectedDay=3;
   assert.equal(c.api.applyDayWeatherSwap('normal'),false);
   assert.equal(c.api.dayWeatherSwapHtml(),'');

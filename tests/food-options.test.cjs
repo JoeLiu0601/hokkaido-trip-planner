@@ -110,7 +110,7 @@ test('D5 evening shopping stays after the park and preserves the D6 shopping', (
   assert.equal(c.edits(), 0);
   c.choose('cocono-susukino', 5);
   c.choose('cocono-susukino', 5);
-  assert.deepEqual(Array.from(c.state.plan[5]).slice(-5), ['hokkaido-university','shiroi-koibito-park','tokuju-k-place','cocono-susukino','tanukikoji-shopping-street']);
+  assert.deepEqual(Array.from(c.state.plan[5]).slice(-5), ['hokkaido-university','shiroi-koibito-park','totori-honten','cocono-susukino','tanukikoji-shopping-street']);
   assert.equal(c.edits(), 1);
   c.state.selectedDay = 6;
   c.choose('cocono-susukino', 6);

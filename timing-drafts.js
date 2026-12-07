@@ -184,25 +184,34 @@ function buildDayThreeTimingDraft(stops) {
     };
   }
   const letao = stops.includes("letao-otaru-honten");
+  const hasFushimi = stops.includes("sapporo-fushimi-inari");
+  const shrineIds = hasFushimi ? ["sapporo-fushimi-inari"] : [];
+  const shrineRoute = hasFushimi ? " → 伏見稻荷" : "";
+  const time = hasFushimi
+    ? { teine: "11:15–11:35", otaru: "11:35–12:25", lunch: "12:25–13:25", toInari: "13:25–13:50", inari: "13:50–14:05", parking: "14:05–14:25", glass: "14:25–14:40", letao: "14:40–14:55", crossing: "14:55–15:00" }
+    : { teine: "10:15–10:35", otaru: "10:35–11:25", lunch: "11:25–12:25", toInari: "12:25–12:55", inari: "12:55–13:15", parking: "13:15–13:40", glass: "13:40–14:15", letao: "14:15–14:45", crossing: "14:45–15:00" };
+  const toTeine = hasFushimi ? dailyTimingDrafts[3].rows.slice(2, 5) : [
+    ["09:35–10:15","開車：北海道神宮 → 手稻神社","含冬季路口、停車與步行預留40分鐘。"]
+  ];
   return {
-    intro: "07:45從APA出發，08:45抵神宮為目標。伏見稻荷已移至D6，接手稻與小樽；下午群青・翠後看天狗山夜景，再逛運河、約19:45吃晚餐。回札幌買Sandria早餐後，約23:10回APA。時間依當天路況與候位調整。",
-    route: `APA → 北海道神宮 → 手稻神社 → 小樽午餐 → 小樽稻荷 → 大正硝子${letao ? " → LeTAO" : ""} → 童話十字路 → 群青・翠 → 天狗山夜景 → 運河 → 晚餐 → Sandria → APA`,
-    stopGroups: [["hokkaido-shrine"],["teine-shrine"],lunchIds,["otaru-inari-shrine"],["taisho-glass"],["letao-otaru-honten"],["otaru-meruhen-crossing"],["otaru-gunjo-sui"],["otaru-tenguyama"],["otaru-canal"],dayThreeDinnerIds,["sandria-honten"]],
-    requiredIds: ["hokkaido-shrine","teine-shrine","otaru-inari-shrine","taisho-glass","otaru-meruhen-crossing","otaru-gunjo-sui","otaru-tenguyama","otaru-canal","sandria-honten"],
+    intro: "07:45 從 APA 出發，08:45 抵神宮為目標。" + (hasFushimi ? "10:10 短停伏見稻荷，再經手稻前往小樽，約 12:25 午餐。堺町先以快速採買和拍照為主。" : "神宮後經手稻前往小樽。") + "15:30 群青・翠後看天狗山夜景，再到運河、約 19:45 晚餐。回札幌買 Sandria 早餐，約 23:10 回 APA。",
+    route: `APA → 北海道神宮${shrineRoute} → 手稻神社 → 小樽午餐 → 小樽稻荷 → 大正硝子${letao ? " → LeTAO" : ""} → 童話十字路 → 群青・翠 → 天狗山夜景 → 運河 → 晚餐 → Sandria → APA`,
+    stopGroups: [["hokkaido-shrine"],...shrineIds.map(id => [id]),["teine-shrine"],lunchIds,["otaru-inari-shrine"],["taisho-glass"],["letao-otaru-honten"],["otaru-meruhen-crossing"],["otaru-gunjo-sui"],["otaru-tenguyama"],["otaru-canal"],dayThreeDinnerIds,["sandria-honten"]],
+    requiredIds: ["hokkaido-shrine",...shrineIds,"teine-shrine","otaru-inari-shrine","taisho-glass","otaru-meruhen-crossing","otaru-gunjo-sui","otaru-tenguyama","otaru-canal","sandria-honten"],
     optionalIds: [],
     rows: [
       ["07:45–08:45","開車：APA → 北海道神宮","早餐、清車積雪先完成；含冬季行車、停車與步行先留1小時，仍以9點前抵達為目標。"],
       ["08:45–09:35","北海道神宮","08:45 先參拜、拍照，09:00 授與所開門後買梅酒「神宮の梅」＋御守；梅酒供應與限量依當天公告。",["hokkaido-shrine"],"約50分鐘"],
-      ["09:35–10:15","開車：北海道神宮 → 手稻神社","不再繞伏見稻荷；含冬季路口、停車與步行預留40分鐘。"],
-      ["10:15–10:35","手稻神社","只到授與所買御守，含步行先留約20分鐘，買完就往小樽。",["teine-shrine"],"約20分鐘"],
-      ["10:35–11:25","開車：手稻 → 小樽午餐","走可通行的主要道路／札樽道，含進城停車預留50分鐘；風雪另延長。"],
-      ["11:25–12:25", lunch ? "小樽午餐：若雞／武田／ニュー三幸擇一" : "小樽午餐（店家待選）", "含候位先留1小時，餐廳可從午餐選項當天決定。若打算吃整隻蟹，應依候位及料理時間重估下午時段。", lunch ? [lunch] : [], "含候位約1小時"],
-      ["12:25–12:55","開車到小樽稻荷神社","含停車與雪地步行先留30分鐘。"],
-      ["12:55–13:15","小樽稻荷神社","短暫參拜20分鐘，只走安全開放區域。",["otaru-inari-shrine"],"約20分鐘"],
-      ["13:15–13:40","移車至堺町周邊停車場","玻璃店與童話十字路以步行串接，先確認車位與取車路程。"],
-      ["13:40–14:15","大正硝子館","逛店約35分鐘，不含製作體驗。",["taisho-glass"],"約35分鐘"],
-      letao ? ["14:15–14:45","LeTAO本店","採買先留30分鐘，不含咖啡廳候位。",["letao-otaru-honten"],"約30分鐘"] : ["14:15–14:45","堺町步行、取暖與延誤緩衝","保留30分鐘，不自動加入新商店；前面晚到就用這段吸收，不往後壓縮夜景。"],
-      ["14:45–15:00","童話十字路","短拍15分鐘，之後取車前往群青。",["otaru-meruhen-crossing"],"約15分鐘"],
+      ...toTeine,
+      [time.teine,"手稻神社","只到授與所買御守，含步行先留約20分鐘，買完就往小樽。",["teine-shrine"],"約20分鐘"],
+      [time.otaru,"開車：手稻 → 小樽午餐","走可通行的主要道路／札樽道，含進城停車預留50分鐘；風雪另延長。"],
+      [time.lunch, lunch ? "小樽午餐：若雞／武田／ニュー三幸擇一" : "小樽午餐（店家待選）", "含候位先留1小時，餐廳可從午餐選項當天決定。若打算吃整隻蟹，應依候位及料理時間重估下午時段。", lunch ? [lunch] : [], "含候位約1小時"],
+      [time.toInari,"開車到小樽稻荷神社","預留停車與雪地步行時間。"],
+      [time.inari,"小樽稻荷神社","短暫參拜，只走安全開放區域。",["otaru-inari-shrine"],hasFushimi ? "約15分鐘" : "約20分鐘"],
+      [time.parking,"移車至堺町周邊停車場","玻璃店與童話十字路以步行串接，先確認車位與取車路程。"],
+      [time.glass,"大正硝子館",hasFushimi ? "短逛，晚到可先縮短，預留 LeTAO 採買與 15:30 群青・翠。" : "逛店約35分鐘，不含製作體驗。",["taisho-glass"],hasFushimi ? "約15分鐘" : "約35分鐘"],
+      letao ? [time.letao,"LeTAO本店",hasFushimi ? "先買想帶走的品項，咖啡廳另留候位時間。" : "採買先留30分鐘，不含咖啡廳候位。",["letao-otaru-honten"],hasFushimi ? "約15分鐘" : "約30分鐘"] : [time.letao,"堺町步行、取暖與延誤緩衝","前面晚到可用這段吸收；留足移動與停車時間。"],
+      [time.crossing,"童話十字路","路口短拍後取車前往群青。",["otaru-meruhen-crossing"],hasFushimi ? "約5分鐘" : "約15分鐘"],
       ["15:00–15:30","取車、前往群青・翠","含取車、開車、停車及走後方入口先留30分鐘；請停正式車位。"],
       ["15:30–16:30","群青・翠下午茶","日本茶與和菓子，不是晚餐。下午現場候位，這1小時不保證能入座；候位超過預期就縮短／放棄本次入店，保住天狗山。一般18:00關門、17:00最後點餐。",["otaru-gunjo-sui"],"候位及下午茶先留1小時"],
       ["16:30–17:05","開車：群青 → 天狗山山麓站","含雪地行車、停車與走到售票處先留35分鐘；不要導航山頂。"],
@@ -222,10 +231,10 @@ function buildDayThreeTimingDraft(stops) {
 
 function buildDayFiveTimingDraft(stops) {
   const city = dailyTimingDrafts[5];
-  const dinnerId = "tokuju-k-place";
+  const dinnerId = "totori-honten";
   const hasDinner = stops.includes(dinnerId);
-  const eveningRoute = hasDinner ? "札幌站 → 德壽 K-place → 狸小路（有空再逛）" : "薄野／APA → 晚餐 → 狸小路";
-  const eveningNote = hasDinner ? "約 18:00 離開白色戀人，搭地鐵到札幌站，19:30 暫定德壽 K-place 晚餐；有空再逛狸小路。" : "約 18:00 搭地鐵回薄野，晚餐後步行逛狸小路。";
+  const eveningRoute = hasDinner ? "薄野／APA → トトリ本店 → 狸小路（有空再逛）" : "薄野／APA → 晚餐 → 狸小路";
+  const eveningNote = hasDinner ? "約 18:00 離開白色戀人，搭地鐵回薄野，19:30 暫定トトリ本店晚餐；有空再逛狸小路。" : "約 18:00 搭地鐵回薄野，晚餐後步行逛狸小路。";
   const base = hasDinner ? {
     ...city,
     intro: city.intro.slice(0, city.intro.indexOf("約 18:00")) + eveningNote,
@@ -233,13 +242,12 @@ function buildDayFiveTimingDraft(stops) {
     stopGroups: [...city.stopGroups.slice(0, -1), [dinnerId], city.stopGroups.at(-1)],
     requiredIds: [...city.requiredIds.slice(0, -1), dinnerId, city.requiredIds.at(-1)],
     rows: [
-      ...city.rows.slice(0, -3),
-      ["18:00–19:15", "地鐵：宮の沢 → 大通 → 札幌站", "到宮の沢站 5 號入口，搭東西線往新さっぽろ到大通，轉南北線往麻生，1 站到さっぽろ N06。循 14 號出口到餐廳所在大樓，步行、轉乘和找路先留 75 分鐘。"],
-      ["19:15–19:30", "到店與晚餐前緩衝", "進カメイ札幌駅前ビル，上 10F。"],
-      ["19:30–21:00", "德壽 K-place 燒肉（暫定）", "四人尚未訂位，時間與菜色待討論。", [dinnerId], "約 90 分鐘"],
-      ["21:00–22:00", "晚餐後逛狸小路（有空再去）", "可步行經札幌站前地下步行空間、大通與 Pole Town，或先搭南北線至薄野。部分店家已打烊，有特別想買的先查時間。", ["tanukikoji-shopping-street"], "含步行約 1 小時"]
+      ...city.rows.slice(0, -2),
+      ["19:00–19:30", "回 APA 放東西、步行到餐廳", "從飯店走到南5条西7丁目トトリ本店，雪天與找路留在這段緩衝。"],
+      ["19:30–21:00", "トトリ本店燒肉（暫定）", "四人尚未訂位；店內全席禁菸、無吸菸室，桌上自己烤牛肉。", [dinnerId], "約 90 分鐘"],
+      ["21:00–22:00", "晚餐後逛狸小路（有空再去）", "從餐廳走到狸小路西側，沿商店街散步。吃完較晚或累了就直接回 APA。", ["tanukikoji-shopping-street"], "含步行約 1 小時"]
     ],
-    sources: [...city.sources, ["德壽 K-place 官方訂位", "https://yoyaku.toreta.in/k-place/"], ["德壽 K-place 繁中菜單", "https://tabelog.com/tw/hokkaido/A0101/A010101/1009963/dtlmenu/"]]
+    sources: [...city.sources, ["トトリ本店菜單與訂位", "https://tabelog.com/hokkaido/A0101/A010103/1000023/"], ["トトリ本店禁菸資訊", "https://www.hotpepper.jp/strJ000100008/"]]
   } : city;
   if (stops.includes("hokkaido-university")) {
     const shoppingIds = new Set(sapporoStationShoppingIds);

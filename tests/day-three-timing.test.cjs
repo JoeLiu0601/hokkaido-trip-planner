@@ -39,9 +39,12 @@ test('current D3 receives sequential estimates through breakfast shopping withou
   assert.equal(api.getTimingDraftForStop(3, 'wakadori-naruto-honten'), null);
 });
 
-test('the default D3 afternoon uses the same cafe and mountain times as the shared route', () => {
+test('the default D3 includes Fushimi in the morning and preserves the afternoon anchors', () => {
   const {state, api} = setup();
   state.plan = api.buildPlan();
+  assert.equal(api.getTimingDraftForStop(3, 'sapporo-fushimi-inari').time, '10:10–10:30');
+  assert.equal(api.getTimingDraftForStop(3, 'teine-shrine').time, '11:15–11:35');
+  assert.equal(api.getTimingDraftForStop(3, 'letao-otaru-honten').time, '14:40–14:55');
   assert.equal(api.getTimingDraftForStop(3, 'otaru-gunjo-sui').time, '15:30–16:30');
   assert.equal(api.getTimingDraftForStop(3, 'otaru-tenguyama').time, '17:05–18:35');
 });
