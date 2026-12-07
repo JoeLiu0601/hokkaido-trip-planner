@@ -799,6 +799,17 @@ const spots = [
     highlight: "D5 晚餐備選"
   },
   {
+    id: "gourmands-ito",
+    name: "焼肉 グルマンズいとう",
+    area: "札幌",
+    type: "燒肉",
+    season: ["winter"],
+    time: "1.5h",
+    best: "和牛橫膈膜、牛舌、韓式冷麵、狸小路旁",
+    desc: "食べログ燒肉 EAST 百名店 2026 入選。桌上自烤，晚餐食べログ約 ¥10,000–14,999／人。現址列全席禁菸，店內是否另設吸菸室待確認。12/27 19:30 四人可送訂位申請，須等店家確認，目前尚未訂位。",
+    highlight: "D5 晚餐備選"
+  },
+  {
     id: "sapporo-beer-museum",
     name: "札幌啤酒博物館",
     area: "札幌",
@@ -1415,7 +1426,7 @@ const tripDates = ["12/23", "12/24", "12/25", "12/26", "12/27", "12/28", "12/29"
 const dayTwoLunchIds = ["kamifurano-marumasu", "kamifurano-mansaku"];
 const dayThreeLunchIds = ["wakadori-naruto-honten", "otaru-takeda", "otaru-new-sanko"];
 const dayThreeDinnerIds = ["otaru-iso", "otaru-waraku-sushi"];
-const dayFiveDinnerIds = ["totori-honten", "tokuju-k-place", "tamura-odori-bisse"];
+const dayFiveDinnerIds = ["totori-honten", "tokuju-k-place", "tamura-odori-bisse", "gourmands-ito"];
 const dayFourOptionalStopIds = ["muroran-hakucho-bridge-view", "happiness-bell"];
 const dayTenBusTarget = { departure: "13:30", arrival: "13:50", label: "首選" };
 const dayTenBusTime = `${dayTenBusTarget.departure}–${dayTenBusTarget.arrival}`;
@@ -1933,6 +1944,14 @@ const spotLogistics = {
     infoUrl: "https://www.ramenharuka.com/maps",
     checkedAt: "2026/10/12"
   },
+  "gourmands-ito": {
+    hours: "週日通常 17:00–24:00（餐點最後點餐 23:00）；四人座位由店家回覆確認",
+    access: "大通站沿 Pole Town 到狸小路出口，步行至札幌市中央區南3条西3丁目8 克美ビル 1F。",
+    infoUrl: "https://tabelog.com/hokkaido/A0101/A010103/1068431/",
+    foodUrl: "https://autoreserve.com/zh-tw/restaurants/N5Sxczf3s7TTRpxHgRQm",
+    foodUrlLabel: "繁中訂位申請",
+    checkedAt: "2026/12/8"
+  },
   "tamura-odori-bisse": {
     hours: "晚餐 17:00–22:00（最後點餐 21:30）；12/31、1/1 休息",
     access: "東西線大通 T09 下車，循地下通道的大通 BISSE 指標進樓，上 4F（大通西3丁目7）。",
@@ -2314,6 +2333,7 @@ const drivingPlaceOverrides = {
   "totori-honten": "トトリ 本店 札幌市中央区南5条西7丁目4番地",
   "tokuju-k-place": "焼肉 徳寿 K-place カメイ札幌駅前ビル 10階 札幌",
   "tamura-odori-bisse": "肉の割烹 田村 大通BISSE店 4階 札幌市中央区大通西3丁目7",
+  "gourmands-ito": "焼肉 グルマンズいとう 克美ビル 1階 札幌市中央区南3条西3丁目8",
   "sapporo-pole-town": "さっぽろ地下街 ポールタウン 大通駅 札幌",
   "nakajima-park": "中島公園駅 1番出入口 札幌市中央区",
   "unagi-nakajima": "うなぎ仲じま ホテルマイステイズプレミア札幌パーク 2階 札幌市中央区南9条西2丁目2-10",
@@ -3386,10 +3406,12 @@ function getStopTransport(day, index, spotId, skipNakajimaPark = false, previous
       train("南北線往「麻生」，1 站到さっぽろ N06。", "查看大通到札幌站", odori, sapporo),
       walk("循 14 號出口到カメイ札幌駅前ビル，上 10F。", "步行到德壽 K-place", drivingPlaceOverrides[dinnerId])
     ];
-    if (dinnerId === "tamura-odori-bisse") return [
+    if (["tamura-odori-bisse", "gourmands-ito"].includes(dinnerId)) return [
       toMiyanosawa,
       train("搭東西線往「新さっぽろ」，8 站到大通 T09 下車。", "查看宮の沢到大通", miyanosawa, odori),
-      walk("出閘後循地下通道的大通 BISSE 指標進樓，上 4F 到田村。", "步行到大通 BISSE 田村", drivingPlaceOverrides[dinnerId])
+      dinnerId === "tamura-odori-bisse"
+        ? walk("出閘後循地下通道的大通 BISSE 指標進樓，上 4F 到田村。", "步行到大通 BISSE 田村", drivingPlaceOverrides[dinnerId])
+        : walk("出閘後沿 Pole Town 往薄野走，從狸小路出口上地面。餐廳在南3条西3丁目8 克美ビル 1F。", "步行到グルマンズいとう", drivingPlaceOverrides[dinnerId])
     ];
     return [
       toMiyanosawa,
@@ -3398,7 +3420,8 @@ function getStopTransport(day, index, spotId, skipNakajimaPark = false, previous
   };
   const dinnerSummaries = {
     "tokuju-k-place": "白色戀人 → 大通轉南北線 → 札幌站 → 德壽",
-    "tamura-odori-bisse": "白色戀人 → 東西線到大通 → BISSE 4F 田村"
+    "tamura-odori-bisse": "白色戀人 → 東西線到大通 → BISSE 4F 田村",
+    "gourmands-ito": "白色戀人 → 東西線到大通 → Pole Town → グルマンズいとう"
   };
   if (previous === "shiroi-koibito-park" && dinnerSummaries[spotId]) {
     return {
@@ -3499,7 +3522,8 @@ function getStopNavigation(day, index, spot, skipNakajimaPark = false, previousO
     const notes = {
       "totori-honten": "從トトリ步行到狸小路西側，再沿商店街往東逛。吃完若較晚，可直接回 APA。",
       "tokuju-k-place": "從札幌站經地下步行空間到大通，沿 Pole Town 走到狸小路出口；想少走路可搭南北線到薄野。",
-      "tamura-odori-bisse": "從 BISSE 回大通地下通道，沿 Pole Town 到狸小路出口。吃完若較晚，可直接步行回 APA。"
+      "tamura-odori-bisse": "從 BISSE 回大通地下通道，沿 Pole Town 到狸小路出口。吃完若較晚，可直接步行回 APA。",
+      "gourmands-ito": "餐廳在狸小路 3 丁目旁。飯後可沿商店街往西逛，再回 APA。"
     };
     const note = notes[previous] || "白色戀人結束先搭地鐵回 APA、吃晚餐；之後再從飯店或用餐處步行去狸小路。";
     return { url: daySixStepUrl({ destination, mode: "walking" }), label: "晚餐後步行去狸小路", mode: "walking", beforeUrl: previous === "shiroi-koibito-park" ? getDayFiveReturnUrl() : "", beforeLabel: "走到宮の沢站 5 號入口", note };
@@ -3926,8 +3950,11 @@ function getDriveInfoForStop(day, index, spotId) {
       const outbound = fromUniversity ? "14:40 離開北大，搭南北線從北12条往真駒内到大通"
         : fromStation ? "從地下鐵さっぽろ N06 搭南北線往真駒内，1 站到大通" : "中島公園／薄野站搭南北線往麻生至大通";
       const next = dayStops[index + 1];
-      const evening = next === "tamura-odori-bisse" ? "回程搭東西線到大通，下車後經地下通道去 BISSE 4F。"
-        : "回程在大通轉南北線到" + (next === "tokuju-k-place" ? "札幌站" : "薄野") + "。";
+      const evening = {
+        "tamura-odori-bisse": "回程搭東西線到大通，下車後經地下通道去 BISSE 4F。",
+        "gourmands-ito": "回程搭東西線到大通，沿 Pole Town 到狸小路出口再步行到店。",
+        "tokuju-k-place": "回程在大通轉南北線到札幌站。"
+      }[next] || "回程在大通轉南北線到薄野。";
       return prefix + outbound + "，轉東西線往宮の沢至終點，再步行約 7 分（雪天留 10–15 分）。16:00 起看點燈。" + evening;
     }
     if (day === 5 && spotId === "moiwa-yama") return `自行加回 D5 的搭車備案｜APA 步行到資生館小学校前，搭市電至ロープウェイ入口，再搭免費接駁至夜景纜車山麓站。依當日清單安排，回程依市電與接駁末班安排。`;
@@ -5419,7 +5446,7 @@ function getDayDinnerInsertionIndex(ids) {
 }
 
 function dayDinnerOptionsHtml() {
-  if (state.selectedDay === 5) return dayTwoMealOptionsHtml(dayFiveDinnerIds, "白色戀人公園後晚餐", "トトリ在薄野、德壽在札幌站、田村在大通站。先抓 19:30、四人，選餐後會更新搭車方式。", "晚餐", 5);
+  if (state.selectedDay === 5) return dayTwoMealOptionsHtml(dayFiveDinnerIds, "白色戀人公園後晚餐", "先抓 19:30、四人。トトリ在 APA 附近，德壽在札幌站，田村在大通站，グルマンズいとう在狸小路旁。", "晚餐", 5);
   if (state.selectedDay === 3) return dayTwoMealOptionsHtml(dayThreeDinnerIds, "小樽運河後晚餐", "逛完運河後，ISO 與和楽擇一，約 19:45 用餐。ISO 可先查空位，和楽採現場候位、只收現金。12/25 特別營業請確認。", "晚餐", 3);
   return dayTwoMealOptionsHtml(dayOptionalSpots[2].dinnerIds, "富良野晚餐", "精靈露臺看完燈景後，可選くまげら／唯我獨尊用餐，或到 Lawson 買輕食、熱飲就直接回札幌。三種方式擇一；餐廳原留約 17:30–18:30，Lawson 採買先留 15–30 分鐘，回程與入住時間依當晚路況調整。", "晚餐");
 }
@@ -5441,7 +5468,7 @@ function dayThreeLunchOptionsHtml() {
 
 function dayTwoMealOptionsHtml(ids, title, note, meal, day = 2) {
   const selectedIds = ids.filter(id => state.plan[day].includes(id));
-  const choiceLabel = ids.length === 1 ? "餐廳資訊" : ids.length === 3 ? "三選一" : "二選一";
+  const choiceLabel = { 1: "餐廳資訊", 2: "二選一", 3: "三選一", 4: "四選一" }[ids.length] || ids.length + " 選一";
   return `<details class="day-alternative inline-lunch-options" aria-label="${title}${choiceLabel}">
     <summary>${title} · ${choiceLabel} · ${selectedIds.length === 1 ? escapeHtml(spotById(selectedIds[0]).name) : "選擇用餐"}</summary>
     <p>${note}</p>

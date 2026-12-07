@@ -275,6 +275,21 @@ function buildDayFiveTimingDraft(stops) {
       shoppingDuration: "含步行約 45 分鐘",
       shoppingNote: "從大通沿 Pole Town 到狸小路出口，視仍有營業的店短逛，也可沿薄野方向步行回 APA。",
       sources: [["田村「和」套餐與空位", "https://tabelog.com/hokkaido/A0101/A010102/1029717/party/285585986/?svd=20261227&svps=4&svt=1930"], ["大通 BISSE 官方交通", "https://www.odori-bisse.com/access/"], ["田村官方營業與禁菸說明", "https://fmc-tamura.co.jp/oodori-bisse/faq/"]]
+    },
+    "gourmands-ito": {
+      restaurant: "グルマンズいとう",
+      station: "大通站／Pole Town",
+      trip: "搭東西線到大通，再走 Pole Town 到狸小路",
+      travelRows: [
+        ["18:00–19:05", "地鐵：宮の沢 → 大通", "從宮の沢站 5 號入口搭東西線往新さっぽろ，8 站到大通 T09，含冬季步行與候車。"],
+        ["19:05–19:30", "沿 Pole Town 步行到餐廳", "出閘後沿 Pole Town 往薄野走，從狸小路出口上地面到克美ビル 1F。若提早到大通，可在飯前看幾家地下街商店。"]
+      ],
+      dinnerTime: "19:30–21:00",
+      duration: "約 90 分鐘",
+      note: "四人尚未訂位，線上申請須等店家確認。食べログ列全席禁菸，店內是否另設吸菸室待確認。",
+      shoppingTime: "21:00–22:00",
+      shoppingNote: "餐廳在狸小路 3 丁目旁，飯後可沿商店街往西短逛，再步行回 APA。",
+      sources: [["グルマンズいとう訂位申請", "https://autoreserve.com/zh-tw/restaurants/N5Sxczf3s7TTRpxHgRQm"], ["食べログ店家資訊", "https://tabelog.com/hokkaido/A0101/A010103/1068431/"], ["Pole Town 官方店鋪地圖", "https://www.sapporo-chikagai.jp/floorguide/pole"]]
     }
   };
   const dinnerId = stops.find(id => Object.hasOwn(dinners, id));
