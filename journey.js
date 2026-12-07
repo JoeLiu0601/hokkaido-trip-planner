@@ -68,7 +68,8 @@
     3: [
       { id: "d3-lunch-choice", title: "小樽午餐", meal: "午餐", options: dayThreeLunchIds, insertionIndex: getDayThreeLunchInsertionIndex },
       { id: "d3-dinner-choice", title: "小樽運河後晚餐", meal: "晚餐", options: dayThreeDinnerIds, insertionIndex: getDayDinnerInsertionIndex }
-    ]
+    ],
+    5: [{ id: "d5-dinner-choice", title: "白色戀人公園後晚餐", meal: "晚餐", options: dayFiveDinnerIds, insertionIndex: getDayDinnerInsertionIndex }]
   };
   const dayEightHotelId = "lagent-hakodate-ekimae";
   const dayEightMorningStops = {
@@ -809,7 +810,7 @@
     if (map?.matches("details")) map.open = mapOpen;
     const optional = host.querySelector(".journey-optional");
     if (optional) optional.open = optionalOpen;
-    if ([2, 3].includes(state.selectedDay)) {
+    if ([2, 3, 5].includes(state.selectedDay)) {
       bindDayOptionButtons(host, state.selectedDay, dayOptionalSpots[state.selectedDay], id => {
         if (meal?.options.includes(id)) host.querySelector("#journey-next-title")?.focus();
       });

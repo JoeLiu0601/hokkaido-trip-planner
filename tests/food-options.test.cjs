@@ -118,6 +118,25 @@ test('D5 evening shopping stays after the park and preserves the D6 shopping', (
   assert.equal(JSON.stringify(c.state.plan[6]), before);
 });
 
+test('D5 dinner choice replaces one stop and keeps the existing shopping and timing', () => {
+  const c = setup();
+  c.state.selectedDay = 5;
+  c.choose('cocono-susukino', 5);
+  const main = Array.from(c.state.plan[5]);
+  const before = JSON.stringify(c.state.plan);
+  const dinner = main.indexOf('totori-honten');
+  assert.equal(c.runtime.getDayDinnerInsertionIndex(main), dinner);
+  c.choose('tokuju-k-place', 5);
+  assert.deepEqual(Array.from(c.state.plan[5]), main.with(dinner, 'tokuju-k-place'));
+  c.choose('tokuju-k-place', 5);
+  assert.equal(c.edits(), 2);
+  c.choose('totori-honten', 5);
+  assert.equal(JSON.stringify(c.state.plan), before);
+  c.state.plan[5] = main.filter(id => id !== 'cocono-susukino');
+  c.choose('tokuju-k-place', 5);
+  assert.equal(c.runtime.isDailyTimingDraftApplicable(5), true);
+});
+
 test('D6 optional purchases stay near their anchors, avoid duplicates and preserve other days', () => {
   const c = setup();
   c.state.selectedDay = 6;

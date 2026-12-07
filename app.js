@@ -777,6 +777,17 @@ const spots = [
     highlight: "札幌燒肉必吃"
   },
   {
+    id: "tokuju-k-place",
+    name: "德壽 K-place（燒肉）",
+    area: "札幌",
+    type: "燒肉",
+    season: ["winter"],
+    time: "約 90 分鐘",
+    best: "白老德壽牛、熟成牛舌、札幌站前",
+    desc: "D5 白色戀人公園後的另一個晚餐選項。桌上自烤，主打自家白老德壽牛和熟成牛舌。店內全席禁菸、無吸菸室。餐廳在札幌站前大樓 10F，四人 19:30 空位待確認。",
+    highlight: "D5 晚餐備選"
+  },
+  {
     id: "sapporo-beer-museum",
     name: "札幌啤酒博物館",
     area: "札幌",
@@ -1393,6 +1404,7 @@ const tripDates = ["12/23", "12/24", "12/25", "12/26", "12/27", "12/28", "12/29"
 const dayTwoLunchIds = ["kamifurano-marumasu", "kamifurano-mansaku"];
 const dayThreeLunchIds = ["wakadori-naruto-honten", "otaru-takeda", "otaru-new-sanko"];
 const dayThreeDinnerIds = ["otaru-iso", "otaru-waraku-sushi"];
+const dayFiveDinnerIds = ["totori-honten", "tokuju-k-place"];
 const dayFourOptionalStopIds = ["muroran-hakucho-bridge-view", "happiness-bell"];
 const dayTenBusTarget = { departure: "13:30", arrival: "13:50", label: "首選" };
 const dayTenBusTime = `${dayTenBusTarget.departure}–${dayTenBusTarget.arrival}`;
@@ -1910,6 +1922,14 @@ const spotLogistics = {
     infoUrl: "https://www.ramenharuka.com/maps",
     checkedAt: "2026/10/12"
   },
+  "tokuju-k-place": {
+    hours: "週日通常 11:30–22:30，最後點餐 22:00；19:30 四人空位待確認",
+    access: "地下鐵さっぽろ站 14 號出口，カメイ札幌駅前ビル 10F。地址：札幌市中央區北4条西2丁目。",
+    infoUrl: "https://www.tokuju.com/shop/k-place/",
+    foodUrl: "https://yoyaku.toreta.in/k-place/",
+    foodUrlLabel: "德壽 K-place 官方訂位",
+    checkedAt: "2026/12/8"
+  },
   "totori-honten": {
     hours: "一般 12:00–24:00。全席禁菸，店內無吸菸室；晚餐尚未訂位",
     access: "地址：札幌市中央區南5条西7丁目4番地。薄野站步行約 6 分鐘；從 APA 薄野站西步行約 2–4 分鐘，雪天另留緩衝。",
@@ -2273,6 +2293,7 @@ const drivingPlaceOverrides = {
   "pokemon-center-sapporo": "ポケモンセンターサッポロ 大丸札幌店 8F 札幌市中央区北5条西4丁目7",
   "hokkaido-university": "北海道大学 北13条門 札幌",
   "totori-honten": "トトリ 本店 札幌市中央区南5条西7丁目4番地",
+  "tokuju-k-place": "焼肉 徳寿 K-place カメイ札幌駅前ビル 10階 札幌",
   "sapporo-pole-town": "さっぽろ地下街 ポールタウン 大通駅 札幌",
   "nakajima-park": "中島公園駅 1番出入口 札幌市中央区",
   "unagi-nakajima": "うなぎ仲じま ホテルマイステイズプレミア札幌パーク 2階 札幌市中央区南9条西2丁目2-10",
@@ -3337,10 +3358,23 @@ function getStopTransport(day, index, spotId, skipNakajimaPark = false, previous
     };
   }
   const miyanosawaEntrance = "宮の沢駅 5番出入口 札幌";
-  const parkReturnSteps = () => [
+  const parkReturnSteps = (toStation = false) => [
     walk("從白色戀人公園步行到宮の沢站 5 號入口。", "回程步行到宮の沢站", miyanosawaEntrance),
-    train("搭東西線往「新さっぽろ」到大通，轉南北線往「真駒内」，在薄野 N08 下車，走 4 號出口回 APA。", "查看回薄野地鐵路線", miyanosawa, susukino)
+    ...(toStation ? [
+      train("東西線往「新さっぽろ」，在大通 T09 下車，轉南北線。", "查看宮の沢到大通", miyanosawa, odori),
+      train("南北線往「麻生」，1 站到さっぽろ N06。", "查看大通到札幌站", odori, sapporo),
+      walk("循 14 號出口到カメイ札幌駅前ビル，上 10F。", "步行到德壽 K-place", drivingPlaceOverrides["tokuju-k-place"])
+    ] : [
+      train("搭東西線往「新さっぽろ」到大通，轉南北線往「真駒内」，在薄野 N08 下車，走 4 號出口回 APA。", "查看回薄野地鐵路線", miyanosawa, susukino)
+    ])
   ];
+  if (spotId === "tokuju-k-place" && previous === "shiroi-koibito-park") {
+    return {
+      summary: "白色戀人 → 大通轉南北線 → 札幌站 → 德壽",
+      boarding: { label: "走到宮の沢站 5 號入口", destination: miyanosawaEntrance },
+      steps: parkReturnSteps(true)
+    };
+  }
   if (spotId === "totori-honten" && previous === "shiroi-koibito-park") {
     return {
       summary: "白色戀人 → 大通轉南北線 → 薄野 → トトリ",
@@ -3370,7 +3404,7 @@ function getStopTransport(day, index, spotId, skipNakajimaPark = false, previous
         train(fromUniversity ? "搭南北線往真駒内，2 站到大通 N07。" : fromNakajima ? "搭南北線往麻生，2 站到大通 N07。" : "搭南北線往「真駒内」，1 站到大通 N07。", "查看南北線到大通", boarding.destination, odori),
         train("在大通站內轉東西線 T09 往「宮の沢」，搭 8 站約 16 分鐘，在終點 T01 下車。", "查看大通到宮之澤", odori, miyanosawa),
         walk("從宮之澤站 5 號出口去白色戀人公園，雪天步行先抓 10–15 分鐘。從 Welcome Gate 入園，16:00 起看燈。", "步行到白色戀人公園", "白い恋人パーク ウェルカムゲート 札幌"),
-        ...parkReturnSteps()
+        ...parkReturnSteps(stops[index + 1] === "tokuju-k-place")
       ]
     };
   }
@@ -3418,15 +3452,20 @@ function getStopNavigation(day, index, spot, skipNakajimaPark = false, previousO
     };
   }
   if (day === 5 && index >= 0 && state.plan[5]?.[index] === spot.id && spot.id === "cocono-susukino") {
+    if ((previousOverride ?? state.plan[5][index - 1]) === "tokuju-k-place") {
+      return { url: daySixStepUrl({ destination: drivingPlaceOverrides[spot.id], mode: "transit" }), label: "搭地鐵到 COCONO", mode: "transit", note: "從札幌站搭南北線往真駒内，到薄野 N08 後循 COCONO 指標走。購物樓層一般 21:00 結束。" };
+    }
     return {url: daySixStepUrl({destination:drivingPlaceOverrides[spot.id],mode:"walking"}), label:"步行到COCONO", mode:"walking", beforeUrl: state.plan[5][index-1] === "shiroi-koibito-park" ? getDayFiveReturnUrl() : "", beforeLabel:"走到宮の沢站 5 號入口", note:state.plan[5][index-1] === "totori-honten" ? "飯後步行到薄野站旁的 COCONO。購物樓層一般 21:00 結束。" : "白色戀人結束先搭地鐵回 APA、吃晚餐，再步行到COCONO；購物樓層一般21:00結束，可與狸小路擇一或各縮短。"};
   }
   if (day === 6 && spot.id === "sapporo-fushimi-inari") return {url: getMapUrl(spot), label: "計程車目的地", mode: "", note: "晚餐後夜間參拜，請給司機看札幌市中央区伏見2丁目2-17。往返計程車與叫車等待另留時間，不預設夜間巴士接得上。"};
   if (day === 5 && index >= 0 && state.plan[5]?.[index] === spot.id && spot.id === "tanukikoji-shopping-street") {
     const destination = drivingPlaceOverrides[spot.id];
     const previous = previousOverride ?? state.plan[5][index - 1];
-    const note = previous === "totori-honten"
-      ? "從トトリ步行到狸小路西側，再沿商店街往東逛。吃完若較晚，可直接回 APA。"
-      : "白色戀人結束先搭地鐵回 APA、吃晚餐；之後再從飯店或用餐處步行去狸小路。";
+    const notes = {
+      "totori-honten": "從トトリ步行到狸小路西側，再沿商店街往東逛。吃完若較晚，可直接回 APA。",
+      "tokuju-k-place": "從札幌站經地下步行空間到大通，沿 Pole Town 走到狸小路出口；想少走路可搭南北線到薄野。"
+    };
+    const note = notes[previous] || "白色戀人結束先搭地鐵回 APA、吃晚餐；之後再從飯店或用餐處步行去狸小路。";
     return { url: daySixStepUrl({ destination, mode: "walking" }), label: "晚餐後步行去狸小路", mode: "walking", beforeUrl: previous === "shiroi-koibito-park" ? getDayFiveReturnUrl() : "", beforeLabel: "走到宮の沢站 5 號入口", note };
   }
   if ((day === 5 || day === 6) && spot.id === "pokemon-center-sapporo" && state.plan[day]?.[index - 1] === "daimaru-sapporo") {
@@ -3844,7 +3883,15 @@ function getDriveInfoForStop(day, index, spotId) {
     if (guide) return `${prefix}${guide.summary}。${guide.steps.map(step => step.text).join(" ")}`;
     if (day === 5 && spotId === "tanukikoji-shopping-street") return "D5 晚間｜白色戀人公園後先搭地鐵回 APA，19:00–20:00 附近晚餐；約 20:00 再從飯店／用餐地點步行去狸小路 3–5 丁目，先逛約 1 小時。各店關門時間不同，走累就回飯店休息。";
     if (spotId === "pokemon-center-sapporo" && dayStops[index - 1] === "daimaru-sapporo") return "同棟移動｜已在大丸札幌，搭電梯／手扶梯上 8F，不需出大樓或搭車。";
-    if (day === 5 && spotId === "shiroi-koibito-park") return `${prefix}${["daimaru-sapporo", "pokemon-center-sapporo", "stellar-place", "tokyu-sapporo"].includes(dayStops[index - 1]) ? "從地下鐵さっぽろ N06 搭南北線往真駒内，1 站到大通" : "中島公園／薄野站搭南北線往麻生至大通"}，轉東西線往宮の沢至終點，再步行約 7 分（雪天留 10–15 分）。${dayStops.includes("stellar-place") ? "14:45" : "14:20"} 前離開札幌站購物區，16:00 起看點燈，回程在大通轉南北線到薄野。`;
+    if (day === 5 && spotId === "shiroi-koibito-park") {
+      const previous = dayStops[index - 1];
+      const fromUniversity = previous === "hokkaido-university";
+      const fromStation = ["daimaru-sapporo", "pokemon-center-sapporo", "stellar-place", "tokyu-sapporo"].includes(previous);
+      const outbound = fromUniversity ? "14:40 離開北大，搭南北線從北12条往真駒内到大通"
+        : fromStation ? "從地下鐵さっぽろ N06 搭南北線往真駒内，1 站到大通" : "中島公園／薄野站搭南北線往麻生至大通";
+      const returnStation = dayStops[index + 1] === "tokuju-k-place" ? "札幌站" : "薄野";
+      return prefix + outbound + "，轉東西線往宮の沢至終點，再步行約 7 分（雪天留 10–15 分）。16:00 起看點燈，回程在大通轉南北線到" + returnStation + "。";
+    }
     if (day === 5 && spotId === "moiwa-yama") return `自行加回 D5 的搭車備案｜APA 步行到資生館小学校前，搭市電至ロープウェイ入口，再搭免費接駁至夜景纜車山麓站。依當日清單安排，回程依市電與接駁末班安排。`;
     if (mode === "walking") return `${prefix}${getKnownWalkingLeg(day, index, spotId) || "步行串接附近景點，雪地請留緩衝；走累可改計程車。"}`;
     return `${prefix}依目前位置搭地鐵／市電／巴士前往，班次不合或風雪大可改計程車；不需回 APA 取車或停車。`;
@@ -5260,7 +5307,8 @@ const dayOptionalSpots = {
   5: {
     title: "D5 札幌購物備選",
     note: "北大逛完直接搭地鐵去白色戀人。大丸、寶可夢中心與 Stellar Place 集中在 D6 上午。D5 晚餐後可在狸小路或 COCONO 逛街。",
-    ids: ["cocono-susukino"]
+    ids: [...dayFiveDinnerIds, "cocono-susukino"],
+    dinnerIds: dayFiveDinnerIds
   },
   3: {
     title: "D3 小樽用餐選擇",
@@ -5327,12 +5375,13 @@ function dayTwoLunchOptionsHtml() {
 }
 
 function getDayDinnerInsertionIndex(ids) {
-  const anchor = { 2: "ningle-terrace", 3: "otaru-canal" }[state.selectedDay];
+  const anchor = { 2: "ningle-terrace", 3: "otaru-canal", 5: "shiroi-koibito-park" }[state.selectedDay];
   const index = ids.indexOf(anchor);
   return index >= 0 ? index + 1 : -1;
 }
 
 function dayDinnerOptionsHtml() {
+  if (state.selectedDay === 5) return dayTwoMealOptionsHtml(dayFiveDinnerIds, "白色戀人公園後晚餐", "トトリ在 APA 附近，德壽在札幌站 14 號出口旁。選另一家會換掉原晚餐，並更新搭車方式。兩家都先以 19:30、四人規劃，尚未訂位。", "晚餐", 5);
   if (state.selectedDay === 3) return dayTwoMealOptionsHtml(dayThreeDinnerIds, "小樽運河後晚餐", "逛完運河後，ISO 與和楽擇一，約 19:45 用餐。ISO 可先查空位，和楽採現場候位、只收現金。12/25 特別營業請確認。", "晚餐", 3);
   return dayTwoMealOptionsHtml(dayOptionalSpots[2].dinnerIds, "富良野晚餐", "精靈露臺看完燈景後，可選くまげら／唯我獨尊用餐，或到 Lawson 買輕食、熱飲就直接回札幌。三種方式擇一；餐廳原留約 17:30–18:30，Lawson 採買先留 15–30 分鐘，回程與入住時間依當晚路況調整。", "晚餐");
 }
@@ -5418,7 +5467,7 @@ function renderDayOptions() {
   shell.dataset.day = String(day);
   document.getElementById("day-options-title").textContent = options.title;
   const timetable = options.timetable ? airportBusTimetableHtml() : "";
-  const visibleIds = day === 2 ? options.dinnerIds : options.ids;
+  const visibleIds = day === 5 ? options.ids.filter(id => !options.dinnerIds.includes(id)) : options.ids;
   panel.innerHTML = `${dayWeatherSwapHtml()}${options.note ? `<p class="day-options-note">${escapeHtml(options.note)}</p>` : ""}${timetable}${visibleIds.map((id) => {
     const spot = spotById(id);
     const selected = state.plan[day].includes(id);
@@ -5451,7 +5500,7 @@ function bindDayOptionButtons(panel, day, options, onChoose) {
       const id = button.dataset.dayOption;
       if (state.selectedDay !== day || !options.ids.includes(id)) return;
       const isDinner = options.dinnerIds?.includes(id);
-      if (day === 3 && isDinner && !state.plan[day].includes("otaru-canal")) return;
+      if ([3, 5].includes(day) && isDinner && getDayDinnerInsertionIndex(state.plan[day]) < 0) return;
       const choiceIds = isDinner ? options.dinnerIds : day === 3 ? dayThreeLunchIds : day === 2 ? dayTwoLunchIds : [];
       if (state.plan[day].includes(id) && (!choiceIds.length || choiceIds.filter(spotId => state.plan[day].includes(spotId)).length === 1)) return;
       const otherDays = Object.keys(state.plan).filter(key => Number(key) !== day && state.plan[key].includes(id));
@@ -5481,9 +5530,8 @@ function bindDayOptionButtons(panel, day, options, onChoose) {
           insertion = valleyIndex >= 0 ? valleyIndex + 1 : stops.findIndex(spotId => [...dayFourOptionalStopIds, "moiwa-yama"].includes(spotId));
         }
       } else if (day === 5) {
-        insertion = id === "cocono-susukino"
-          ? (stops.includes("tanukikoji-shopping-street") ? stops.indexOf("tanukikoji-shopping-street") : stops.length)
-          : stops.indexOf("shiroi-koibito-park");
+        const shoppingIndex = stops.indexOf("tanukikoji-shopping-street");
+        insertion = isDinner ? getDayDinnerInsertionIndex(stops) : shoppingIndex;
       } else if (day === 6) {
         const anchor = id === "rokkatei-ario-sapporo" ? "ario-sapporo" : ["tanukikoji-shopping-street", "cocono-susukino"].includes(id) ? "3coins-pole-town" : id === "donki-tanukikoji" ? (stops.includes("tanukikoji-shopping-street") ? "tanukikoji-shopping-street" : "3coins-pole-town") : null;
         const anchorIndex = anchor ? stops.indexOf(anchor) : -1;
@@ -5650,7 +5698,7 @@ function renderItinerary() {
   });
 
   bindPlacePanels(dom.itineraryList);
-  if ([2, 3].includes(state.selectedDay)) bindDayOptionButtons(dom.itineraryList, state.selectedDay, dayOptionalSpots[state.selectedDay]);
+  if ([2, 3, 5].includes(state.selectedDay)) bindDayOptionButtons(dom.itineraryList, state.selectedDay, dayOptionalSpots[state.selectedDay]);
 
   dom.itineraryList.querySelectorAll(".stop-card").forEach((card) => {
     const handle = card.querySelector(".drag-handle[draggable='true']");

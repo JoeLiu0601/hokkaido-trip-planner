@@ -233,9 +233,23 @@ function buildDayFiveTimingDraft(stops) {
   const city = dailyTimingDrafts[5];
   const dinnerId = "totori-honten";
   const hasDinner = stops.includes(dinnerId);
-  const eveningRoute = hasDinner ? "薄野／APA → トトリ本店 → 狸小路（有空再逛）" : "薄野／APA → 晚餐 → 狸小路";
-  const eveningNote = hasDinner ? "約 18:00 離開白色戀人，搭地鐵回薄野，19:30 暫定トトリ本店晚餐；有空再逛狸小路。" : "約 18:00 搭地鐵回薄野，晚餐後步行逛狸小路。";
-  const base = hasDinner ? {
+  const eveningRoute = stops.includes("tokuju-k-place") ? "札幌站 → 德壽 K-place → 狸小路（有空再逛）" : hasDinner ? "薄野／APA → トトリ本店 → 狸小路（有空再逛）" : "薄野／APA → 晚餐 → 狸小路";
+  const eveningNote = stops.includes("tokuju-k-place") ? "約 18:00 離開白色戀人，搭地鐵到札幌站，19:30 暫定德壽 K-place 晚餐。" : hasDinner ? "約 18:00 離開白色戀人，搭地鐵回薄野，19:30 暫定トトリ本店晚餐；有空再逛狸小路。" : "約 18:00 搭地鐵回薄野，晚餐後步行逛狸小路。";
+  const base = stops.includes("tokuju-k-place") ? {
+    ...city,
+    intro: city.intro.slice(0, city.intro.indexOf("約 18:00")) + eveningNote,
+    route: city.route.replace("薄野／APA → 晚餐 → 狸小路", eveningRoute),
+    stopGroups: [...city.stopGroups.slice(0, -1), ["tokuju-k-place"], city.stopGroups.at(-1)],
+    requiredIds: [...city.requiredIds.slice(0, -1), "tokuju-k-place", city.requiredIds.at(-1)],
+    rows: [
+      ...city.rows.slice(0, -3),
+      ["18:00–19:15", "地鐵：宮の沢 → 大通 → 札幌站", "到宮の沢站 5 號入口，搭東西線往新さっぽろ到大通，再轉南北線往麻生，1 站到さっぽろ N06。循 14 號出口到カメイ札幌駅前ビル 10F。"],
+      ["19:15–19:30", "到店與晚餐前緩衝", "含找大樓入口、等電梯與集合。"],
+      ["19:30–21:00", "德壽 K-place 燒肉（暫定）", "四人尚未訂位，先查空位。店內全席禁菸、無吸菸室。", ["tokuju-k-place"], "約 90 分鐘"],
+      ["21:00–22:00", "晚餐後逛狸小路（有空再去）", "可步行經大通與 Pole Town，或先搭南北線至薄野。吃完也可回 APA 休息。", ["tanukikoji-shopping-street"], "含步行約 1 小時"]
+    ],
+    sources: [...city.sources, ["德壽 K-place 官方訂位", "https://yoyaku.toreta.in/k-place/"], ["德壽 K-place 禁菸資訊", "https://www.hotpepper.jp/strJ000717246/"]]
+  } : hasDinner ? {
     ...city,
     intro: city.intro.slice(0, city.intro.indexOf("約 18:00")) + eveningNote,
     route: city.route.replace("薄野／APA → 晚餐 → 狸小路", eveningRoute),
