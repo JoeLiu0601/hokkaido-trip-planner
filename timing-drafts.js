@@ -231,37 +231,69 @@ function buildDayThreeTimingDraft(stops) {
 
 function buildDayFiveTimingDraft(stops) {
   const city = dailyTimingDrafts[5];
-  const dinnerId = "totori-honten";
-  const hasDinner = stops.includes(dinnerId);
-  const eveningRoute = stops.includes("tokuju-k-place") ? "札幌站 → 德壽 K-place → 狸小路（有空再逛）" : hasDinner ? "薄野／APA → トトリ本店 → 狸小路（有空再逛）" : "薄野／APA → 晚餐 → 狸小路";
-  const eveningNote = stops.includes("tokuju-k-place") ? "約 18:00 離開白色戀人，搭地鐵到札幌站，19:30 暫定德壽 K-place 晚餐。" : hasDinner ? "約 18:00 離開白色戀人，搭地鐵回薄野，19:30 暫定トトリ本店晚餐；有空再逛狸小路。" : "約 18:00 搭地鐵回薄野，晚餐後步行逛狸小路。";
-  const base = stops.includes("tokuju-k-place") ? {
-    ...city,
-    intro: city.intro.slice(0, city.intro.indexOf("約 18:00")) + eveningNote,
-    route: city.route.replace("薄野／APA → 晚餐 → 狸小路", eveningRoute),
-    stopGroups: [...city.stopGroups.slice(0, -1), ["tokuju-k-place"], city.stopGroups.at(-1)],
-    requiredIds: [...city.requiredIds.slice(0, -1), "tokuju-k-place", city.requiredIds.at(-1)],
-    rows: [
-      ...city.rows.slice(0, -3),
-      ["18:00–19:15", "地鐵：宮の沢 → 大通 → 札幌站", "到宮の沢站 5 號入口，搭東西線往新さっぽろ到大通，再轉南北線往麻生，1 站到さっぽろ N06。循 14 號出口到カメイ札幌駅前ビル 10F。"],
-      ["19:15–19:30", "到店與晚餐前緩衝", "含找大樓入口、等電梯與集合。"],
-      ["19:30–21:00", "德壽 K-place 燒肉（暫定）", "四人尚未訂位，先查空位。店內全席禁菸、無吸菸室。", ["tokuju-k-place"], "約 90 分鐘"],
-      ["21:00–22:00", "晚餐後逛狸小路（有空再去）", "可步行經大通與 Pole Town，或先搭南北線至薄野。吃完也可回 APA 休息。", ["tanukikoji-shopping-street"], "含步行約 1 小時"]
-    ],
-    sources: [...city.sources, ["德壽 K-place 官方訂位", "https://yoyaku.toreta.in/k-place/"], ["德壽 K-place 禁菸資訊", "https://www.hotpepper.jp/strJ000717246/"]]
-  } : hasDinner ? {
+  const dinners = {
+    "totori-honten": {
+      restaurant: "トトリ本店",
+      station: "薄野／APA",
+      trip: "搭地鐵回薄野",
+      keepReturnRow: true,
+      travelRows: [["19:00–19:30", "回 APA 放東西、步行到餐廳", "從飯店走到南5条西7丁目トトリ本店，雪天與找路留在這段緩衝。"]],
+      dinnerTime: "19:30–21:00",
+      duration: "約 90 分鐘",
+      note: "四人尚未訂位；店內全席禁菸、無吸菸室，桌上自己烤牛肉。",
+      shoppingTime: "21:00–22:00",
+      shoppingNote: "從餐廳走到狸小路西側，沿商店街散步。吃完較晚或累了就直接回 APA。",
+      sources: [["トトリ本店菜單與訂位", "https://tabelog.com/hokkaido/A0101/A010103/1000023/"], ["トトリ本店禁菸資訊", "https://www.hotpepper.jp/strJ000100008/"]]
+    },
+    "tokuju-k-place": {
+      restaurant: "德壽 K-place",
+      station: "札幌站",
+      trip: "搭地鐵到札幌站",
+      travelRows: [
+        ["18:00–19:15", "地鐵：宮の沢 → 大通 → 札幌站", "到宮の沢站 5 號入口，搭東西線往新さっぽろ到大通，再轉南北線往麻生，1 站到さっぽろ N06。循 14 號出口到カメイ札幌駅前ビル 10F。"],
+        ["19:15–19:30", "到店與晚餐前緩衝", "含找大樓入口、等電梯與集合。"]
+      ],
+      dinnerTime: "19:30–21:00",
+      duration: "約 90 分鐘",
+      note: "四人尚未訂位，先查空位。店內全席禁菸、無吸菸室。",
+      shoppingTime: "21:00–22:00",
+      shoppingNote: "可步行經大通與 Pole Town，或先搭南北線至薄野。吃完也可回 APA 休息。",
+      sources: [["德壽 K-place 官方訂位", "https://yoyaku.toreta.in/k-place/"], ["德壽 K-place 禁菸資訊", "https://www.hotpepper.jp/strJ000717246/"]]
+    },
+    "tamura-odori-bisse": {
+      restaurant: "田村 大通BISSE店",
+      station: "大通站",
+      trip: "搭東西線到大通",
+      travelRows: [
+        ["18:00–19:05", "地鐵：宮の沢 → 大通", "走到宮の沢站 5 號入口，搭東西線往新さっぽろ，8 站到大通 T09。出閘後循地下通道的 BISSE 指標，上 4F 到田村。"],
+        ["19:05–19:30", "休息與到店緩衝", "含地鐵、冬季步行及集合延誤。"]
+      ],
+      dinnerTime: "19:30–21:30",
+      duration: "約 2 小時",
+      note: "四人尚未訂位。¥10,000「和」套餐含暢飲，套餐未列羊肉。餐廳全席禁菸，大樓另設吸菸區。",
+      shoppingTime: "21:30–22:15",
+      shoppingDuration: "含步行約 45 分鐘",
+      shoppingNote: "從大通沿 Pole Town 到狸小路出口，視仍有營業的店短逛，也可沿薄野方向步行回 APA。",
+      sources: [["田村「和」套餐與空位", "https://tabelog.com/hokkaido/A0101/A010102/1029717/party/285585986/?svd=20261227&svps=4&svt=1930"], ["大通 BISSE 官方交通", "https://www.odori-bisse.com/access/"], ["田村官方營業與禁菸說明", "https://fmc-tamura.co.jp/oodori-bisse/faq/"]]
+    }
+  };
+  const dinnerId = stops.find(id => Object.hasOwn(dinners, id));
+  const dinner = dinners[dinnerId];
+  const eveningRoute = dinner ? dinner.station + " → " + dinner.restaurant + " → 狸小路（有空再逛）" : "薄野／APA → 晚餐 → 狸小路";
+  const eveningNote = dinner ? "約 18:00 離開白色戀人，" + dinner.trip + "，19:30 暫定" + dinner.restaurant + "晚餐；有空再逛狸小路。" : "約 18:00 搭地鐵回薄野，晚餐後步行逛狸小路。";
+  const base = dinner ? {
     ...city,
     intro: city.intro.slice(0, city.intro.indexOf("約 18:00")) + eveningNote,
     route: city.route.replace("薄野／APA → 晚餐 → 狸小路", eveningRoute),
     stopGroups: [...city.stopGroups.slice(0, -1), [dinnerId], city.stopGroups.at(-1)],
     requiredIds: [...city.requiredIds.slice(0, -1), dinnerId, city.requiredIds.at(-1)],
     rows: [
-      ...city.rows.slice(0, -2),
-      ["19:00–19:30", "回 APA 放東西、步行到餐廳", "從飯店走到南5条西7丁目トトリ本店，雪天與找路留在這段緩衝。"],
-      ["19:30–21:00", "トトリ本店燒肉（暫定）", "四人尚未訂位；店內全席禁菸、無吸菸室，桌上自己烤牛肉。", [dinnerId], "約 90 分鐘"],
-      ["21:00–22:00", "晚餐後逛狸小路（有空再去）", "從餐廳走到狸小路西側，沿商店街散步。吃完較晚或累了就直接回 APA。", ["tanukikoji-shopping-street"], "含步行約 1 小時"]
+      ...city.rows.slice(0, dinner.keepReturnRow ? -2 : -3),
+      ...dinner.travelRows,
+      [dinner.dinnerTime, dinner.restaurant + "燒肉（暫定）", dinner.note, [dinnerId], dinner.duration],
+      [dinner.shoppingTime, "晚餐後逛狸小路（有空再去）", dinner.shoppingNote, ["tanukikoji-shopping-street"], dinner.shoppingDuration || "含步行約 1 小時"]
     ],
-    sources: [...city.sources, ["トトリ本店菜單與訂位", "https://tabelog.com/hokkaido/A0101/A010103/1000023/"], ["トトリ本店禁菸資訊", "https://www.hotpepper.jp/strJ000100008/"]]
+    sources: [...city.sources, ...dinner.sources]
   } : city;
   if (stops.includes("hokkaido-university")) {
     const shoppingIds = new Set(sapporoStationShoppingIds);

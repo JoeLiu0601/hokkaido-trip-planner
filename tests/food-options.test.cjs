@@ -130,11 +130,15 @@ test('D5 dinner choice replaces one stop and keeps the existing shopping and tim
   assert.deepEqual(Array.from(c.state.plan[5]), main.with(dinner, 'tokuju-k-place'));
   c.choose('tokuju-k-place', 5);
   assert.equal(c.edits(), 2);
+  c.choose('tamura-odori-bisse', 5);
+  assert.deepEqual(Array.from(c.state.plan[5]), main.with(dinner, 'tamura-odori-bisse'));
   c.choose('totori-honten', 5);
   assert.equal(JSON.stringify(c.state.plan), before);
   c.state.plan[5] = main.filter(id => id !== 'cocono-susukino');
-  c.choose('tokuju-k-place', 5);
-  assert.equal(c.runtime.isDailyTimingDraftApplicable(5), true);
+  for (const candidate of ['tokuju-k-place', 'tamura-odori-bisse', 'totori-honten']) {
+    c.choose(candidate, 5);
+    assert.equal(c.runtime.isDailyTimingDraftApplicable(5), true);
+  }
 });
 
 test('D6 optional purchases stay near their anchors, avoid duplicates and preserve other days', () => {

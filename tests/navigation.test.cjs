@@ -185,6 +185,12 @@ test('D5 takes the subway back to Susukino and walks to Totori', () => {
   assert.match(dinner.steps.at(-1).destination,/トトリ 本店.*南5条西7丁目/);
   const shopping = runtime.getStopNavigation(5,3,runtime.spotById('tanukikoji-shopping-street'));
   assert.match(shopping.note,/トトリ.*步行.*狸小路西側/);
+  runtime.state.plan[5][2] = 'tamura-odori-bisse';
+  const toTamura = runtime.getStopTransport(5, 2, 'tamura-odori-bisse');
+  assert.match(toTamura.steps[1].text, /新さっぽろ.*8 站.*大通 T09/);
+  assert.match(toTamura.steps.at(-1).destination, /田村.*4階/);
+  assert.doesNotMatch(toTamura.steps.map(step => step.text).join(' '), /南北線|薄野/);
+  assert.match(runtime.getStopTransport(5, 1, 'shiroi-koibito-park').steps.at(-1).text, /地下通道.*4F/);
 });
 
 test('D6 station shopping keeps the first and onward subway routes distinct', () => {

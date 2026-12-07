@@ -72,6 +72,10 @@ test('D5 retains lunch and lists the tentative Totori dinner only when present',
   const withoutDinner=api.completeScheduleHtml(5);
   assert.match(withoutDinner,/宮の沢 → 大通 → 薄野/);
   assert.doesNotMatch(withoutDinner,/トトリ本店/);
+  state.plan[5].splice(state.plan[5].indexOf('shiroi-koibito-park') + 1, 0, 'tamura-odori-bisse');
+  const tamura = api.completeScheduleHtml(5);
+  assert.match(tamura,/宮の沢 → 大通.*BISSE.*19:30–21:30.*田村.*10,000/s);
+  assert.doesNotMatch(tamura,/宮の沢 → 大通 → 薄野|トトリ本店/);
 });
 
 test('weather swap replaces stale D4 and D6 tables, then restores originals when reversed', () => {
