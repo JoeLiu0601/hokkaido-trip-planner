@@ -330,6 +330,50 @@ const spots = [
     highlight: "深夜食堂"
   },
   {
+    id: "gyoza-yamaokaya-susukino",
+    name: "餃子の山岡家 すすきの店",
+    area: "札幌",
+    type: "美食",
+    season: ["winter"],
+    time: "30m",
+    best: "24 小時、鍋貼、炸雞、可外帶",
+    desc: "和 APA 薄野站西同一條大路，臨時想吃鍋貼、炸雞或帶回飯店很方便。全席禁菸。",
+    highlight: "宵夜"
+  },
+  {
+    id: "menya-yukikaze-susukino",
+    name: "麺屋 雪風 すすきの店",
+    area: "札幌",
+    type: "拉麵",
+    season: ["winter"],
+    time: "45m",
+    best: "濃厚味噌拉麵、深夜熱食",
+    desc: "想吃札幌濃厚味噌拉麵時可來這裡。全席禁菸，座位少，四人想一起坐可先看現場候位。",
+    highlight: "宵夜"
+  },
+  {
+    id: "sho-rin-susukino",
+    name: "SHO-RIN すすきの本店（湯咖哩）",
+    area: "札幌",
+    type: "美食／湯咖哩",
+    season: ["winter"],
+    time: "1h",
+    best: "雞腿蔬菜湯咖哩、深夜用餐、可外帶",
+    desc: "薄野站步行可達。想吃正餐可點雞腿蔬菜湯咖哩，全席禁菸。湯售完可能提早收店。",
+    highlight: "宵夜"
+  },
+  {
+    id: "nanakamado-susukino",
+    name: "夜パフェ専門店 ななかま堂",
+    area: "札幌",
+    type: "甜點",
+    season: ["winter"],
+    time: "45m",
+    best: "札幌夜聖代、季節水果",
+    desc: "飯後想來一杯札幌夜聖代可選，全席禁菸，現場候位。",
+    highlight: "宵夜"
+  },
+  {
     id: "otaru-canal",
     name: "小樽運河",
     area: "小樽",
@@ -1941,6 +1985,38 @@ const spotLogistics = {
     hours: "日-四/祝 11:00-22:00（L.O. 21:30）；五六/祝前 11:00-23:00（L.O. 22:30）；平日午餐 11:00-15:00",
     access: "地址：札幌市中央区北1条西2丁目1 札幌時計台ビル1F。大通站步行約 3 分鐘；部分時段可電話預約"
   },
+  "gyoza-yamaokaya-susukino": {
+    hours: "官方一般 24 小時；年末特殊營業尚待確認",
+    access: "地址：札幌市中央区南4条西5丁目6-3 第2秀高ビル1F。從 APA 薄野站西可步行前往，全席禁菸",
+    infoUrl: "https://www.yamaokaya.com/shops/5104/",
+    foodUrl: "https://tabelog.com/hokkaido/A0101/A010103/1072483/",
+    foodUrlLabel: "店家禁菸與營業資訊",
+    checkedAt: "2026/12/9"
+  },
+  "menya-yukikaze-susukino": {
+    hours: "週一至四 18:00–翌日 03:00（最後點餐 02:30）；週五六至 04:00（03:30）；週日至 00:30（00:00）；年末特別營業待確認",
+    access: "地址：札幌市中央区南7条西4丁目2-6 LC拾壱番館1F。從 APA 薄野站西可步行前往，全席禁菸",
+    infoUrl: "https://menyayukikaze.com/shop/",
+    foodUrl: "https://tabelog.com/hokkaido/A0101/A010103/1004868/",
+    foodUrlLabel: "店家禁菸與營業資訊",
+    checkedAt: "2026/12/9"
+  },
+  "sho-rin-susukino": {
+    hours: "週一至六夜間至翌日 03:00（最後點餐 02:15）；週日來源不同，12/27 建議 22:30 前點餐；年末特別營業待確認",
+    access: "地址：札幌市中央区南5条西3丁目10 グランド桂和ビル1F。從 APA 薄野站西可步行前往，全席禁菸",
+    infoUrl: "https://susukino.sho-rin.site/access/",
+    foodUrl: "https://tabelog.com/hokkaido/A0101/A010103/1000615/",
+    foodUrlLabel: "店家禁菸與營業資訊",
+    checkedAt: "2026/12/9"
+  },
+  "nanakamado-susukino": {
+    hours: "店家公告 12/27–12/30 最晚 23:30 受理，客滿可能提前；12/31–1/2 休店；其他時段見店家公告",
+    access: "地址：札幌市中央区南4条西5-10 第4藤井ビル2F。從 APA 薄野站西可步行前往，全席禁菸",
+    infoUrl: "https://yoru-parfait-gaku.com/parfait/shop-info/",
+    foodUrl: "https://tabelog.com/hokkaido/A0101/A010103/1055816/",
+    foodUrlLabel: "店家禁菸與營業資訊",
+    checkedAt: "2026/12/9"
+  },
   "ramen-haruka": {
     hours: "官方目前列週一–週六 12:00–翌日 00:30、週日 12:00–23:00；不定休，售完即結束。D6（12/28 週一）年末特別營業仍需出發前確認",
     access: "地址：札幌市中央区南5条西3丁目 N・グランデビル1F 元祖ラーメン横丁内，薄野站周邊步行可達",
@@ -2331,6 +2407,10 @@ function getDayDeparture(day) {
 }
 
 const drivingPlaceOverrides = {
+  "gyoza-yamaokaya-susukino": "餃子の山岡家 すすきの店 札幌市中央区南4条西5丁目6-3 第2秀高ビル1F",
+  "menya-yukikaze-susukino": "麺屋 雪風 すすきの店 札幌市中央区南7条西4丁目2-6 LC拾壱番館1F",
+  "sho-rin-susukino": "SHO-RIN すすきの本店 札幌市中央区南5条西3丁目10 グランド桂和ビル1F",
+  "nanakamado-susukino": "夜パフェ専門店 ななかま堂 札幌市中央区南4条西5-10 第4藤井ビル2F",
   "cocono-susukino": "COCONO SUSUKINO 札幌市中央区南4条西4丁目1-1",
   "noboribetsu-onsen-street": "閻魔堂 北海道登別市登別温泉町",
   "letao-otaru-honten": "ルタオ本店 小樽市堺町7-16",
@@ -5492,8 +5572,8 @@ function dayTwoLunchOptionsHtml() {
   return dayTwoMealOptionsHtml(["kamifurano-mansaku"], "上富良野午餐", "日之出公園後吃手打ちそば まん作，先留約 11:30–13:00，含候位。店家不接受訂位，當天現場候位。", "午餐");
 }
 
-function getDayDinnerInsertionIndex(ids) {
-  const anchor = { 2: "ningle-terrace", 3: "otaru-canal", 5: "shiroi-koibito-park" }[state.selectedDay];
+function getDayDinnerInsertionIndex(ids, day = state.selectedDay) {
+  const anchor = { 2: "ningle-terrace", 3: "otaru-canal", 5: "shiroi-koibito-park" }[day];
   const index = ids.indexOf(anchor);
   return index >= 0 ? index + 1 : -1;
 }
@@ -5504,8 +5584,8 @@ function dayDinnerOptionsHtml() {
   return dayTwoMealOptionsHtml(dayOptionalSpots[2].dinnerIds, "富良野晚餐", "精靈露臺看完燈景後，可選くまげら／唯我獨尊用餐，或到 Lawson 買輕食、熱飲就直接回札幌。三種方式擇一；餐廳原留約 17:30–18:30，Lawson 採買先留 15–30 分鐘，回程與入住時間依當晚路況調整。", "晚餐");
 }
 
-function getDayThreeLunchInsertionIndex(ids) {
-  if (state.selectedDay !== 3 || !ids.some(id => spotById(id)?.area === "小樽")) return -1;
+function getDayThreeLunchInsertionIndex(ids, day = state.selectedDay) {
+  if (day !== 3 || !ids.some(id => spotById(id)?.area === "小樽")) return -1;
   const lunch = ids.findIndex(id => dayThreeLunchIds.includes(id));
   if (lunch >= 0) return lunch;
   const anchor = ids.findIndex(id => ["otaru-inari-shrine", "taisho-glass", "otaru-meruhen-crossing", "otaru-tenguyama", "otaru-canal"].includes(id));
@@ -6387,116 +6467,132 @@ function renderFlightCards() {
   bindDisclosures(host);
 }
 
-function renderPrintReport() {
-  if (!dom.printReport) {
-    return;
+function concisePrintNote(note = "") {
+  const sentences = note.match(/[^。！？]+[。！？]?/g) || [];
+  if (sentences.length < 2) return note;
+  return (sentences[0].length + sentences[1].length <= 108 ? sentences.slice(0, 2).join("") : sentences[0]).trim();
+}
+
+function printItineraryRows(day, data) {
+  const rows = [...data.main];
+  if (data.applicable && day === 1) {
+    const pickup = rows.findIndex(row => row.id === "nippon-rentacar-new-chitose");
+    if (pickup >= 0) rows.splice(pickup + 1, 0, {
+      time: "14:15–17:45", name: "開車往旭川",
+      note: "途中吃午餐、休息。含冬季移動預留約 3.5 小時，風雪可能更久。"
+    });
   }
+  if (data.applicable && day === 9) {
+    for (const [stopId, title] of [["kanemori-warehouse", "海灣周邊午餐"], ["hakodate-mt", "站前晚餐"]]) {
+      const index = rows.findIndex(row => row.id === stopId);
+      const [time, name, note] = dayNineSchedule.find(row => row[1] === title);
+      if (index >= 0) rows.splice(index + 1, 0, { time, name, note, meal: true });
+    }
+  }
+  const mealNotes = {
+    "d2-dinner-choice": "可在富良野用餐，也可到 Lawson 外帶後直接回札幌。",
+    "d3-lunch-choice": "看候位擇一。若想點整隻蟹，須重估下午行程。",
+    "d3-dinner-choice": "ISO 可查四人位。和楽現場候位、只收現金。",
+    "d5-dinner-choice": "四人擇一，先確認座位與年末營業。"
+  };
+  const choiceTimes = {
+    "d2-dinner-choice": "17:30–18:30",
+    "d3-lunch-choice": data.applicable && day === 3 ? getDailyTimingDraft(3).rows.find(row => row[1] === "小樽午餐（店家待選）")?.[0] : "",
+    "d3-dinner-choice": "19:45",
+    "d5-dinner-choice": "19:30"
+  };
+  for (const choice of data.choices) {
+    const ids = rows.map(row => row.id);
+    const index = choice.insertionIndex(ids, day);
+    if (index < 0) continue;
+    const options = choice.options.map(id => spotById(id)?.name.replace(/（[^）]*）/g, "")).filter(Boolean);
+    rows.splice(index, 0, {
+      time: data.applicable ? choiceTimes[choice.id] : "",
+      name: choice.title + "（擇一）", note: options.join("／") + "。 " + mealNotes[choice.id], meal: true
+    });
+  }
+  return [...rows, ...data.optional];
+}
 
+function renderPrintReport() {
+  if (!dom.printReport) return;
   const generatedAt = new Intl.DateTimeFormat("zh-TW", {
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit"
+    year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Taipei"
   }).format(new Date());
+  const days = tripDates.map((date, index) => {
+    const day = index + 1;
+    const title = window.HOKKAIDO_SCENES?.days[index]?.title || dayBaseAreas[day];
+    return { day, date, title };
+  });
+  const flightHtml = flight => `<div class="print-flight">
+    <span>${escapeHtml(flight.airline)} ${escapeHtml(flight.number)} · ${escapeHtml(flight.date)}</span>
+    <strong>${flight.departureTime} ${flight.departureCode} → ${flight.arrivalTime} ${flight.arrivalCode}</strong>
+    <small>${escapeHtml(flight.departureAirport)} → ${escapeHtml(flight.arrivalAirport)}${flight.arrivalCode === "TPE" ? "第 1 航廈" : ""}</small>
+  </div>`;
+  const contextRow = html => `<tr class="print-context-row"><td colspan="2">${html}</td></tr>`;
+  const dayPages = days.map(({ day, date, title }) => {
+    const data = window.HOKKAIDO_JOURNEY?.printableDay(day) || {
+      main: (state.plan[day] || []).map(id => spotById(id)).filter(Boolean).map(spot => ({
+        id: spot.id, name: spot.name, navigation: { url: getMapUrl(spot), label: "地圖" }
+      })),
+      optional: [], choices: [], applicable: false, station: false
+    };
+    const departure = getDayDeparture(day);
+    const hotel = getAccommodationForDay(day);
+    const weekday = new Intl.DateTimeFormat("zh-TW", { weekday: "short", timeZone: "UTC" }).format(new Date(Date.UTC(2026, 11, 22 + day)));
+    const rows = printItineraryRows(day, data);
+    const bus = rows.find(row => row.id === "hakodate-station-airport-bus");
+    const critical = day === 10 && bus ? contextRow(`<div class="print-important">
+      <strong>13:10 前到函館站前 11 號站牌</strong>
+      <p>首選 ${dayTenBusTarget.departure} → ${dayTenBusTarget.arrival}。客滿或延誤即搭計程車。</p>
+      <p>JX861 18:00 起飛 · 17:00 截止報到</p>
+      <p>早到可搭 ${dayTenBusTimetable.rows.slice(0, 2).map(row => row.departure + " → " + row.arrival).join(" 或 ")}。</p>
+      <p><a href="${escapeHtml(bus.navigation.url)}">11 號站牌地圖</a></p>
+    </div>`) : "";
+    const flight = day === 1 ? contextRow(flightHtml(flights[0])) : "";
+    const starts = departure || hotel ? contextRow(`<div class="print-departure">
+      ${departure ? `<strong>${data.applicable ? escapeHtml(departure.time) + " " : ""}${data.station ? "帶齊行李，10:00 前退房" : "出發 · " + escapeHtml(departure.name)}</strong>` : ""}
+      ${hotel ? `<p>今晚 · <a href="${escapeHtml(getAccommodationMapUrl(hotel))}">${escapeHtml(hotel.name)}</a><br>入住 ${escapeHtml(hotel.checkIn)} · 退房 ${escapeHtml(hotel.checkOut)}</p>` : ""}
+      ${departure && !data.applicable ? "<p>站序已變動，請重新估時。</p>" : ""}
+    </div>`) : "";
+    const fallback = day === 10 && bus && window.HOKKAIDO_TRAVEL_TOOLS?.stationSupported(state.plan[day]) ? contextRow(`<div class="print-departure">
+      <strong>${data.station ? "已選車站備案" : "朝市沒開就走車站備案"}</strong>
+      <p>${data.station ? "退房帶行李去函館站，採買及用餐後直接候車。" : "10:00 前退房，帶行李直接去函館站，不往返元町。"}餐廳沒開可到站內 7-Eleven。</p>
+    </div>`) : "";
 
-  const accommodationCards = accommodations
-    .map((hotel) => `
-      <article class="print-hotel">
-        <span>${escapeHtml(hotel.label)}</span>
-        <strong>${escapeHtml(hotel.name)}</strong>
-        <small>${escapeHtml(hotel.note)}</small>
-        <small>入住 ${escapeHtml(hotel.checkIn)}・退房 ${escapeHtml(hotel.checkOut)}</small>
-      </article>
-    `)
-    .join("");
-
-  const dayPages = tripDates
-    .map((date, index) => {
-      const day = index + 1;
-      const daySpots = (state.plan[day] || []).map((id) => spotById(id)).filter(Boolean);
-      const dayAreas = [...new Set(daySpots.map((spot) => spot.area))];
-      const hotel = getAccommodationForDay(day);
-      const stopsHtml = daySpots.length
-        ? daySpots
-            .map((spot, spotIndex) => {
-              const navigation = getStopNavigation(day, spotIndex, spot);
-              const timingDraft = getTimingDraftForStop(day, spot.id);
-              const ticketSummary = getSpotLogistics(spot.id)?.tickets;
-              return `
-                <li class="print-stop">
-                  <span class="print-stop-number">${spotIndex + 1}</span>
-                  <div class="print-stop-copy">
-                    <h3>${escapeHtml(spot.name)}</h3>
-                    <p>${escapeHtml(spot.area)} · ${escapeHtml(spot.type)} · ${escapeHtml(timingDraft?.duration || spot.time)}</p>
-                    ${timingDraft ? `<small>日本時間：${escapeHtml(timingDraft.time)}（${timingDraft.optional ? "彈性選項" : "預估"}） · ${escapeHtml(timingDraft.note)}</small>` : ""}
-                    ${ticketSummary ? `<small>票券：${escapeHtml(ticketSummary)}</small>` : ""}
-                    <small>${escapeHtml(getDriveInfoForStop(day, spotIndex, spot.id))}</small>
-                  </div>
-                  <a href="${navigation.url}">${navigation.label}</a>
-                </li>
-              `;
-            })
-            .join("")
-        : `<li class="print-empty">尚未安排景點</li>`;
-
-      return `
-        <article class="print-day">
-          <header class="print-day-head">
-            <div>
-              <span>DAY ${day}</span>
-              <h2>${escapeHtml(date)} · ${escapeHtml(dayAreas.join(" / ") || dayBaseAreas[day] || "待安排")}</h2>
-            </div>
-            <p>${daySpots.length} 個點位</p>
-          </header>
-
-          ${dayDepartureHtml(day)}
-          <ol class="print-stop-list">${stopsHtml}</ol>
-
-          <section class="print-day-footer">
-            <div class="print-night">
-              <h3>${hotel ? "今晚住宿" : "當日安排"}</h3>
-              <strong>${hotel ? escapeHtml(hotel.name) : "函館機場返程"}</strong>
-              <span>${hotel ? escapeHtml(hotel.note) : "請預留報到與安檢時間"}</span>
-            </div>
-          </section>
-        </article>
-      `;
-    })
-    .join("");
+    const stopRows = rows.map(row => `<tr class="print-stop${row.optional ? " print-optional" : ""}${row.meal ? " print-meal" : ""}">
+      <td class="print-time">${row.optional ? "<small>彈性</small><br>" : ""}${escapeHtml(row.time?.replace("–", "– ") || "待估")}</td>
+      <td class="print-stop-copy">
+        <h3>${escapeHtml(row.name)}</h3>
+        ${row.transport ? `<p class="print-row-note"><strong>${escapeHtml(row.transport)}</strong></p>` : ""}
+        <p class="print-row-note">${row.id === "hakodate-station-airport-bus" ? escapeHtml(dayTenBusCashNote) : row.id === "hakodate-airport" ? "國內線側下車後到國際線 1F。市區免稅品先辦海關確認，再託運。" : escapeHtml(concisePrintNote(row.note))}
+          ${row.navigation?.url ? `<a class="print-row-links" href="${escapeHtml(row.navigation.url)}">${escapeHtml(row.navigation.label.startsWith("走到") ? row.navigation.label : "地圖")} ↗</a>` : ""}
+        </p>
+      </td>
+    </tr>`).join("");
+    return `<article class="print-day" id="pdf-day-${day}">
+      <table class="print-timeline">
+        <thead><tr><th colspan="2"><div class="print-day-head"><p>Day ${day} · ${escapeHtml(date)} · ${escapeHtml(weekday)} <a class="print-back" href="#pdf-index">回索引 ↑</a></p><h2>${escapeHtml(title)}</h2></div></th></tr></thead>
+        <tbody>
+          ${critical}${flight}${starts}${fallback}
+          ${stopRows || contextRow("<p>尚未安排景點</p>")}
+        </tbody>
+      </table>
+    </article>`;
+  }).join("");
 
   dom.printReport.innerHTML = `
-    <header class="print-cover">
-      <div class="print-cover-top">
-        <span class="print-kicker">HOKKAIDO WINTER TRIP</span>
-        <span>12/23 - 1/1</span>
-      </div>
+    <header class="print-index" id="pdf-index">
+      <p class="print-trip-meta">2026/12/23 - 2027/1/1 · 4 人</p>
       <h1>北海道冬季行程</h1>
-      <p>從新千歲機場入境，旭川 1 天；札幌 6 天；洞爺湖 1 天，函館 2 天。</p>
-
-      <div class="print-stats">
-        <div><span>行程</span><strong>10 天</strong></div>
-        <div><span>人數</span><strong>4 人</strong></div>
-        <div><span>交通</span><strong>自駕→函館還車→搭車</strong></div>
-        <div><span>車型</span><strong>${escapeHtml(fixedCarModel)}</strong></div>
-      </div>
-
-      <div class="print-route">
-        <span>新千歲</span><b>→</b><span>旭川／富良野</span><b>→</b><span>札幌／小樽</span><b>→</b><span>洞爺湖</span><b>→</b><span>函館</span>
-      </div>
-
-      <section class="print-flights">
-        <h2>航班資訊</h2>
-        <p>起飛與抵達時間均為當地時間</p>
-        <div class="flight-grid">${flightCardsHtml()}</div>
+      <section class="print-flights"><h2>航班 <small>起降皆為當地時間</small></h2>
+        <div class="print-flight-grid">${flights.map(flightHtml).join("")}</div>
       </section>
-
-      <section class="print-hotels">
-        <h2>住宿安排</h2>
-        <div>${accommodationCards}</div>
-      </section>
-
-      <footer>行程快照產生於 ${escapeHtml(generatedAt)}</footer>
+      <h2>旅程索引</h2>
+      <nav class="print-index-grid" aria-label="旅程索引">
+        ${days.map(({ day, date, title }) => `<a href="#pdf-day-${day}"><small>D${day} · ${escapeHtml(date)}</small><strong>${escapeHtml(title)} ›</strong></a>`).join("")}
+      </nav>
+      <p class="print-offline-note">行程為日本時間估計，地圖連結需網路。<br>快照 ${escapeHtml(generatedAt)}（台灣時間）</p>
     </header>
     ${dayPages}
   `;
@@ -6578,6 +6674,10 @@ function bindGlobalEvents() {
   dom.savePlanBtn?.addEventListener("click", persistState);
   dom.retryLocalSaveBtn?.addEventListener("click", persistState);
   dom.printPlanBtn?.addEventListener("click", printPlanAsPdf);
+  document.getElementById("print-travel-plan")?.addEventListener("click", () => {
+    document.getElementById("planner-menu")?.removeAttribute("open");
+    printPlanAsPdf();
+  });
   window.addEventListener("beforeprint", renderPrintReport);
   dom.connectSyncBtn?.addEventListener("click", () => connectCloudSync(dom.syncCodeInput?.value));
   dom.syncCodeInput?.addEventListener("keydown", (event) => {

@@ -165,13 +165,14 @@
     return travelTools.spot(day, spotById(id), stationRouteActive(day));
   }
 
-  function travelTiming(id) {
-    if (stationRouteActive() && id === "hakodate-station-airport-bus") return dayTenTimingDraft[id];
-    if (state.selectedDay === 8 && id === dayEightHotelId && isDayTimingDraftApplicable(8)) {
+  function travelTiming(id, day = state.selectedDay) {
+    const station = stationRouteActive(day);
+    if (station && id === "hakodate-station-airport-bus") return dayTenTimingDraft[id];
+    if (day === 8 && id === dayEightHotelId && isDayTimingDraftApplicable(8)) {
       const [time, , note] = getDailyTimingDraft(8).rows.find(row => row[3]?.includes(id));
       return { time, note };
     }
-    return travelTools.timing(state.selectedDay, id, stationRouteActive()) || getTimingDraftForStop(state.selectedDay, id);
+    return travelTools.timing(day, id, station) || getTimingDraftForStop(day, id);
   }
 
   function airportBusQuickInfoHtml(ids) {
@@ -229,8 +230,8 @@
     return saved;
   }
 
-  function statusFor(id) {
-    return progress()[state.selectedDay]?.[id] || "pending";
+  function statusFor(id, day = state.selectedDay) {
+    return progress(day)[day]?.[id] || "pending";
   }
 
   function nextMealChoice(ids, nextIndex) {
@@ -260,7 +261,7 @@
     return timing ? `${timing.time}${timing.optional ? "" : " · 預估"}` : `${durationText(spot)} · 時段待估`;
   }
 
-  function summaryText(spot) {
+  function summaryText(spot, day = state.selectedDay) {
     const summaries = {
       "new-chitose-airport": "BR166 11:00 抵達，先入境、領行李，再留約 1 小時逛機場；13:15 左右前往租車櫃台。",
       "nippon-rentacar-new-chitose": "到國內線 1F「到着口3」附近的 NIPPON 櫃台報到，搭接駁車到營業所取車。",
@@ -275,15 +276,15 @@
       motomachi: "10:15 前退房寄行李；函館駅前搭 2 往谷地頭／5 往函館どつく前→十字街下車。11:45 折返，搭往湯の川→函館駅前。",
       "hakodate-airport": "14:10 前後到國際線 1F 為目標；JX861 18:00 起飛，星宇櫃檯一般 15:30 開始、17:00 截止報到。"
     };
-    const timing = travelTiming(spot.id);
-    if (stationRouteActive() && timing) return timing.note;
+    const timing = travelTiming(spot.id, day);
+    if (stationRouteActive(day) && timing) return timing.note;
     if (timing && summaries[spot.id]) return summaries[spot.id];
     if (timing?.note) return timing.note;
     return spot.best || spot.desc;
   }
 
-  function navigationFor(id) {
-    if (state.selectedDay === 8 && isDayTimingDraftApplicable(8)) {
+  function navigationFor(id, day = state.selectedDay) {
+    if (day === 8 && isDayTimingDraftApplicable(8)) {
       const stage = {
         "d8-luggage-drop": { targetId: dayEightHotelId, mode: "driving", label: "開車到飯店寄行李" },
         "d8-car-return": { destination: "ニッポンレンタカー 函館駅前営業所 函館市若松町22番5号", mode: "driving", label: "NIPPON 門市導航" },
@@ -296,24 +297,23 @@
           label: stage.label, showPlannedRoute: false };
       }
     }
-    if (id === "hokkaido-shikisai-hakodate" && stationRouteActive()) {
+    if (id === "hokkaido-shikisai-hakodate" && stationRouteActive(day)) {
       const destination = "JR函館駅 正面入口 函館市若松町12-13";
       return { url: daySixStepUrl({ destination, mode: "walking" }), label: "步行導航", mode: "walking" };
     }
-    const { day, index, skipNakajimaPark, previous } = journeyTransportContext(id);
+    const { index, skipNakajimaPark, previous } = journeyTransportContext(id, day);
     const nav = getStopNavigation(day, index, spotById(id), skipNakajimaPark, previous);
     return { ...nav, url: nav.boardingUrl || nav.url, label: nav.boardingLabel || (nav.label === "地圖" ? "開啟地圖" : nav.label),
       showPlannedRoute: day === 8 && id === dayEightHotelId && previous ? false : nav.showPlannedRoute };
   }
 
-  function journeyTransportContext(id) {
-    const day = state.selectedDay;
+  function journeyTransportContext(id, day = state.selectedDay) {
     const stops = state.plan[day] || [];
     const index = stops.indexOf(id);
-    const skipNakajimaPark = day === 5 && statusFor("nakajima-park") === "skipped";
+    const skipNakajimaPark = day === 5 && statusFor("nakajima-park", day) === "skipped";
     let previous;
     if (day === 8 && isDayTimingDraftApplicable(8)) {
-      if (id === "goryokaku-tower" && stops[index - 1] === "goryokaku" && statusFor("goryokaku") !== "done") {
+      if (id === "goryokaku-tower" && stops[index - 1] === "goryokaku" && statusFor("goryokaku", day) !== "done") {
         previous = "lucky-pierrot-hakodate-station";
       }
       if (id === dayEightHotelId) previous = "hakodate-shunka-sushi";
@@ -1080,6 +1080,33 @@
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) { pausePlayback(); paintPlayback(); }
   });
-  window.HOKKAIDO_JOURNEY = { render: renderJourney };
+  function printableDay(day) {
+    const station = stationRouteActive(day);
+    const applicable = station || isDayTimingDraftApplicable(day);
+    const ids = travelIds(day);
+    const main = [];
+    const optional = [];
+    ids.forEach(id => {
+      const spot = travelSpot(id, day);
+      if (!spot) return;
+      const timing = travelTiming(id, day);
+      const context = journeyTransportContext(id, day);
+      const guide = getStopTransport(day, context.index, id, context.skipNakajimaPark, context.previous);
+      const isOptionalStop = isOptional(id, day);
+      const navigation = navigationFor(id, day);
+      (isOptionalStop ? optional : main).push({
+        id, name: spot.name, time: timing?.time,
+        note: timing ? summaryText(spot, day) : spot.best,
+        transport: guide?.summary,
+        navigation,
+        optional: isOptionalStop
+      });
+    });
+    const choices = (mealChoicesByDay[day] || []).filter(choice =>
+      !ids.some(id => choice.options.includes(id)) && choice.insertionIndex(main.map(stop => stop.id), day) >= 0);
+    return { main, optional, choices, applicable, station };
+  }
+
+  window.HOKKAIDO_JOURNEY = { render: renderJourney, printableDay };
   renderJourney();
 })();

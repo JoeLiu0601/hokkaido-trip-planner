@@ -63,14 +63,6 @@ body {
 .day-departure > a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; flex-shrink: 0; }
 .day-option-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .day-option-actions a { display: inline-flex; align-items: center; min-height: 44px; white-space: normal; }
-@media print {
-  .print-report .day-departure { background: #fff; color: #24343e; border-color: #b6c2c6; padding: 10px; }
-  .print-report .day-departure h3,
-  .print-report .day-departure p,
-  .print-report .day-departure p strong { color: #24343e; }
-  .print-report .day-departure > a { color: #24343e; background: #fff; }
-}
-
 .day-timing-draft {
   margin-bottom: 16px;
   padding: 14px;
@@ -2204,381 +2196,271 @@ body.undo-toast-visible .shell {
 
 @media print {
   @page {
-    size: A4;
-    margin: 0;
+    size: 120mm 220mm;
+    margin: 7mm;
   }
 
   html,
   body {
     margin: 0;
-    background: #ffffff !important;
-    color: #172238 !important;
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
+    background: #fff !important;
+    color: #183044 !important;
   }
 
-  body > .shell {
-    display: none !important;
-  }
-
+  body > .shell,
   .undo-toast {
     display: none !important;
   }
 
   .print-report {
+    --pdf-ink: #183044;
+    --pdf-muted: #3f566a;
+    --pdf-blue: #175979;
+    --pdf-line: #cbdbe4;
+    --pdf-snow: #edf5f9;
+    --pdf-warm: #fff5db;
+    --pdf-gold: #80541b;
     display: block !important;
-    font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
-    color: #172238;
-    background: #ffffff;
+    color: var(--pdf-ink);
+    background: #fff;
+    font: 11pt/1.38 "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    overflow-wrap: anywhere;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 
-  .print-cover,
-  .print-day {
-    position: relative;
-    width: 210mm;
-    min-height: 297mm;
-    box-sizing: border-box;
-    padding: 16mm;
-    overflow: hidden;
-    break-after: page;
-    page-break-after: always;
+  .print-report :is(h1, h2, h3, p, ul, ol) {
+    margin: 0;
   }
 
-  .print-day:last-child {
-    break-after: auto;
-    page-break-after: auto;
+  .print-report a {
+    color: var(--pdf-blue);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 1.5pt;
   }
 
-  .print-cover {
-    display: flex;
-    flex-direction: column;
-    background:
-      radial-gradient(circle at 88% 10%, rgba(82, 137, 196, 0.2), transparent 27%),
-      linear-gradient(145deg, #eef6ff 0%, #ffffff 48%, #eef8f3 100%);
+  .print-index {
+    padding-top: 4mm;
+    border-top: 2mm solid var(--pdf-blue);
   }
 
-  .print-cover-top,
-  .print-day-head,
-  .print-day-footer,
-  .print-meal {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-  }
-
-  .print-cover-top {
-    align-items: center;
-    color: #46627e;
+  .print-trip-meta,
+  .print-day-head p {
+    color: var(--pdf-blue);
     font-size: 10pt;
     font-weight: 700;
-    letter-spacing: 0.08em;
+    font-variant-numeric: tabular-nums;
   }
 
-  .print-kicker {
-    color: #176a8a;
-    letter-spacing: 0.16em;
-  }
-
-  .print-cover h1 {
-    max-width: 150mm;
-    margin: 22mm 0 5mm;
-    color: #102238;
-    font-size: 34pt;
-    line-height: 1.12;
-  }
-
-  .print-cover > p {
-    max-width: 150mm;
-    margin: 0;
-    color: #50677f;
-    font-size: 13pt;
-    line-height: 1.75;
-  }
-
-  .print-stats {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 4mm;
-    margin-top: 11mm;
-  }
-
-  .print-stats > div,
-  .print-hotel,
-  .print-day-footer > div {
-    border: 1px solid #d9e5ef;
-    border-radius: 4mm;
-    background: rgba(255, 255, 255, 0.82);
-  }
-
-  .print-stats > div {
-    display: grid;
-    gap: 2mm;
-    padding: 5mm;
-  }
-
-  .print-stats span,
-  .print-hotel span,
-  .print-hotel small,
-  .print-night span {
-    color: #6c7f92;
-    font-size: 8.5pt;
-  }
-
-  .print-stats strong {
-    color: #17314e;
-    font-size: 14pt;
-  }
-
-  .print-route {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 3mm;
-    margin-top: 8mm;
-    padding: 5mm;
-    border-radius: 4mm;
-    background: #17314e;
-    color: #ffffff;
-    font-size: 9pt;
-    font-weight: 700;
-  }
-
-  .print-route b {
-    color: #80d4ea;
+  .print-index h1 {
+    margin-top: 1.4mm;
+    font-size: 24pt;
+    line-height: 1.2;
   }
 
   .print-flights {
-    margin-top: 8mm;
+    margin-top: 5mm;
+    break-inside: avoid;
   }
+
+  .print-index > h2 { margin-top: 4mm; font-size: 13pt; }
 
   .print-flights h2 {
-    margin: 0;
-    color: #17314e;
-    font-size: 15pt;
+    margin-bottom: 2mm;
+    font-size: 12.5pt;
+    line-height: 1.25;
   }
 
-  .print-flights > p {
-    margin: 1mm 0 3mm;
-    color: #6c7f92;
-    font-size: 7.5pt;
-  }
-
-  .print-flights .flight-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 3mm;
-  }
-
-  .print-flights .flight-card {
-    padding: 3mm;
-    border-color: #d9e5ef;
-    border-radius: 3mm;
-    background: rgba(255, 255, 255, 0.82);
-  }
-
-  .print-flights .flight-direction,
-  .print-flights .flight-card-head strong {
-    color: #17314e;
-    font-size: 8pt;
-  }
-
-  .print-flights .flight-date {
-    margin-top: 1mm;
-    color: #6c7f92;
-    font-size: 7.5pt;
-  }
-
-  .print-flights .flight-route {
+  .print-flight-grid {
+    display: grid;
     gap: 2mm;
-    margin: 2mm 0;
   }
 
-  .print-flights .flight-point time {
-    color: #122b44;
-    font-size: 13pt;
-  }
-
-  .print-flights .flight-point strong,
-  .print-flights .flight-arrow {
-    color: #176a8a;
-    font-size: 8pt;
-  }
-
-  .print-flights .flight-point span {
-    color: #65788b;
-    font-size: 7pt;
-  }
-
-  .print-flights .flight-meta {
-    gap: 1mm;
-  }
-
-  .print-flights .flight-meta span {
-    padding: 1mm 2mm;
-    border-color: #d9e5ef;
-    color: #3c556c;
-    font-size: 6.5pt;
-  }
-
-  .print-hotels {
-    margin-top: 8mm;
-  }
-
-  .print-hotels h2 {
-    margin: 0 0 5mm;
-    color: #17314e;
-    font-size: 15pt;
-  }
-
-  .print-hotels > div {
+  .print-flight {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4mm;
+    gap: .6mm;
+    padding: 1.7mm 2.8mm;
+    border: 1px solid var(--pdf-line);
+    border-radius: 2mm;
+    background: var(--pdf-snow);
+    break-inside: avoid;
   }
 
-  .print-hotel {
-    display: grid;
-    gap: 1.5mm;
-    padding: 4mm;
-  }
-
-  .print-hotel strong {
-    color: #203750;
+  .print-flight span,
+  .print-flight small {
+    color: var(--pdf-muted);
     font-size: 9.5pt;
   }
 
-  .print-cover footer {
-    margin-top: auto;
-    color: #73879a;
-    font-size: 8.5pt;
+  .print-flight strong {
+    color: var(--pdf-ink);
+    font-size: 12.5pt;
+    font-variant-numeric: tabular-nums;
   }
 
-  .print-day {
-    background: #ffffff;
-  }
-
-  .print-day::before {
-    content: "";
-    position: absolute;
-    inset: 0 0 auto;
-    height: 5mm;
-    background: linear-gradient(90deg, #1d6689, #77c8d9, #83ba9e);
-  }
-
-  .print-day-head {
-    align-items: flex-end;
-    padding: 4mm 0 6mm;
-    border-bottom: 2px solid #d8e5ef;
-  }
-
-  .print-day-head span {
-    color: #1d6689;
-    font-size: 9pt;
-    font-weight: 800;
-    letter-spacing: 0.14em;
-  }
-
-  .print-day-head h2 {
-    margin: 2mm 0 0;
-    color: #122b44;
-    font-size: 22pt;
-  }
-
-  .print-day-head > p {
-    margin: 0 0 1mm;
-    color: #61768b;
-    font-size: 10pt;
-  }
-
-  .print-stop-list {
+  .print-index-grid {
     display: grid;
-    gap: 2.5mm;
-    margin: 6mm 0;
-    padding: 0;
-    list-style: none;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2mm;
+    margin-top: 4mm;
   }
 
-  .print-stop {
+  .print-index-grid a {
     display: grid;
-    grid-template-columns: 9mm 1fr auto;
-    gap: 4mm;
-    align-items: center;
-    padding: 3mm 0;
-    border-bottom: 1px solid #e4ebf1;
+    align-content: start;
+    gap: .5mm;
+    padding: 1.2mm 2.4mm;
+    border: 1px solid var(--pdf-line);
+    border-radius: 2mm;
     break-inside: avoid;
-  }
-
-  .print-stop-number {
-    display: grid;
-    width: 8mm;
-    height: 8mm;
-    place-items: center;
-    border-radius: 50%;
-    background: #e5f3f8;
-    color: #176a8a;
-    font-size: 9pt;
-    font-weight: 800;
-  }
-
-  .print-stop-copy h3 {
-    margin: 0;
-    color: #172f47;
-    font-size: 11pt;
-  }
-
-  .print-stop-copy p,
-  .print-stop-copy small {
-    display: block;
-    margin: 1mm 0 0;
-    color: #65788b;
-    font-size: 8pt;
-    line-height: 1.35;
-  }
-
-  .print-stop a {
-    padding: 2mm 3mm;
-    border: 1px solid #bdd8e4;
-    border-radius: 3mm;
-    color: #176a8a;
-    font-size: 8pt;
-    font-weight: 700;
     text-decoration: none;
   }
 
-  .print-empty {
-    padding: 8mm;
-    border-radius: 4mm;
-    background: #f4f7fa;
-    color: #6d7f90;
-    text-align: center;
+  .print-index-grid small {
+    color: var(--pdf-blue);
+    font-size: 9pt;
+    font-variant-numeric: tabular-nums;
   }
 
-  .print-day-footer {
-    display: grid;
-    grid-template-columns: 1.35fr 1fr;
-    margin-top: 6mm;
+  .print-index-grid strong {
+    color: var(--pdf-ink);
+    font-size: 11pt;
+  }
+
+  .print-report .print-offline-note {
+    margin-top: 3mm;
+    padding-top: 2mm;
+    border-top: 1px solid var(--pdf-line);
+    color: var(--pdf-muted);
+    font-size: 9.5pt;
+  }
+
+  .print-day {
+    break-before: page;
+  }
+
+  .print-timeline {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    color: inherit;
+    font: inherit;
+  }
+
+  .print-timeline thead {
+    display: table-header-group;
+  }
+
+  .print-timeline th {
+    padding: 0;
+    text-align: start;
+  }
+
+  .print-timeline td {
+    vertical-align: top;
+  }
+
+  .print-timeline tr {
     break-inside: avoid;
   }
 
-  .print-day-footer > div {
-    padding: 4mm;
+  .print-day-head {
+    margin: 0 0 2.5mm;
+    padding: 2.4mm 3mm 2.8mm;
+    border-top: 1.5mm solid var(--pdf-blue);
+    border-bottom: 1px solid var(--pdf-line);
+    background: var(--pdf-snow);
   }
 
-  .print-night:only-child { grid-column: 1 / -1; }
+  .print-day-head h2 {
+    margin-top: .8mm;
+    color: var(--pdf-ink);
+    font-size: 18pt;
+    line-height: 1.22;
+  }
 
-  .print-day-footer h3 {
-    margin: 0 0 3mm;
-    color: #1f3a53;
+  .print-context-row td {
+    padding: 0 0 2mm;
+  }
+
+  .print-important,
+  .print-departure {
+    padding: 2.2mm 2.8mm;
+    border: 1px solid var(--pdf-line);
+    border-radius: 2mm;
+    background: var(--pdf-snow);
+    color: var(--pdf-ink);
+  }
+
+  .print-important {
+    border-color: #dec897;
+    border-inline-start: 1.2mm solid var(--pdf-gold);
+    background: var(--pdf-warm);
+  }
+
+  .print-important strong,
+  .print-departure strong {
+    font-size: 11pt;
+  }
+
+  .print-important p,
+  .print-departure p {
+    margin-top: .75mm;
+    color: var(--pdf-muted);
+    font-size: 10.5pt;
+  }
+
+  .print-important :is(ol, ul),
+  .print-departure :is(ol, ul) {
+    margin-top: 1mm;
+    padding-inline-start: 4mm;
+  }
+
+  .print-stop td {
+    padding: 1.5mm 0;
+    border-bottom: 1px solid var(--pdf-line);
+  }
+
+  .print-stop .print-time {
+    width: 24%;
+    padding-inline-end: 2.2mm;
+    color: var(--pdf-blue);
     font-size: 10pt;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
   }
 
-  .print-night {
-    display: grid;
-    align-content: start;
-    gap: 2mm;
+  .print-stop-copy h3 {
+    color: var(--pdf-ink);
+    font-size: 12.5pt;
+    line-height: 1.3;
   }
 
-  .print-night strong {
-    color: #203750;
+  .print-stop-copy .print-row-note {
+    margin-top: .6mm;
+    color: var(--pdf-muted);
+    font-size: 11pt;
+    line-height: 1.38;
+  }
+
+  .print-stop-copy .print-row-links {
+    margin-inline-start: 1mm;
+    color: var(--pdf-blue);
+    font-size: 9.5pt;
+    line-height: 1.4;
+  }
+
+  .print-optional .print-time {
+    color: var(--pdf-muted);
+  }
+
+  .print-meal .print-time {
+    color: var(--pdf-gold);
+  }
+
+  .print-back {
+    float: inline-end;
     font-size: 9.5pt;
   }
 }
