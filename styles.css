@@ -2197,6 +2197,7 @@ body.undo-toast-visible .shell {
 @media print {
   @page {
     size: 120mm 220mm;
+    background: #fff;
     margin: 7mm;
   }
 
