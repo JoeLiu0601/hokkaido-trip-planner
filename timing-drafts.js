@@ -362,7 +362,44 @@ function buildDaySevenTimingDraft(stops) {
 }
 
 function getDaySixBaseTimingDraft(stops) {
-  const city = dailyTimingDrafts[6];
+  const original = dailyTimingDrafts[6];
+  const earlyLunch = stops[0] === "toriton-kita8";
+  const stationShopping = sapporoStationShoppingIds.filter(id => stops.includes(id));
+  const city = earlyLunch ? {
+    ...original,
+    intro: "09:50 從 APA 出發，先到 Toriton 候位。吃完步行串接啤酒博物館與 Ario，下午再逛札幌站和地下街。",
+    route: `APA → 東豐線（豊水すすきの → 東区役所前） → Toriton → 啤酒博物館 → Ario → JR（苗穗 → 札幌）${stationShopping.length ? " → 札幌站購物" : ""} → チ・カ・ホ → Pole Town／3COINS → 拉麵悠 → 步行回 APA`,
+    stopGroups: [
+      ["toriton-kita8"], ["sapporo-beer-museum"], ["ario-sapporo", "rokkatei-ario-sapporo"],
+      ...sapporoStationShoppingIds.map(id => [id]), ...original.stopGroups.slice(3)
+    ],
+    rows: [
+      ["09:50–10:45", "東豐線：APA → Toriton", "步行到豊水すすきの H09 的 2 號入口，搭 10:22 往栄町（備用 10:29），東区役所前 H05 下車，從 4 號出口步行到店。"],
+      ["10:45–12:30", "Toriton 迴轉壽司・候位及午餐", "目標 10:45 到店，11:00 開門，依現場指示候位。若排太久，先縮短 Stellar Place，保留 Ario 的 Workman 與大丸 8F 寶可夢中心。", ["toriton-kita8"], "含候位及用餐約 105 分鐘"],
+      ["12:30–12:55", "步行：Toriton → 啤酒博物館", "這段先留 25 分鐘，含雪地步行餘裕。"],
+      ["12:55–13:30", "札幌啤酒博物館・自行參觀", "12/28 是週一，安排自行參觀。若遇臨時休館或午餐排太久，可改看紅磚外觀後直接去 Ario。", ["sapporo-beer-museum"], "約 35 分鐘"],
+      ["13:30–14:15", "Ario 札幌・Workman", "從博物館走到隔壁 Ario，先上 2F 逛 Workman。", ["ario-sapporo", "rokkatei-ario-sapporo"], "含步行約 45 分鐘"],
+      ["14:15–14:55", "JR：苗穗 → 札幌", "從 Ario 走連絡通道到 JR 苗穗站北口，搭往札幌、小樽方向的列車，下一站札幌下車。已留走路、候車與進站時間。"],
+      ...(stationShopping.some(id => id !== "stellar-place") ? [
+        ["14:55–16:00", "大丸札幌・8F 寶可夢中心", "同一棟一起逛，先去 8F 寶可夢中心，再逛大丸樓層或 B1 食品街。", ["daimaru-sapporo", "pokemon-center-sapporo"], "約 65 分鐘"]
+      ] : []),
+      ...(stops.includes("stellar-place") ? [
+        ["16:00–16:10", "Stellar Place 短逛", "與大丸同在札幌站，午餐候位延誤時可略過。", ["stellar-place"], "約 10 分鐘"]
+      ] : []),
+      ["16:10–16:30", "地下步行：札幌站 → 大通", "走チ・カ・ホ到大通，接往薄野方向的 Pole Town，沿站內指標走。"],
+      ...original.rows.slice(7)
+    ],
+    notes: ["Toriton 座位採現場候位，10:45 到店是出發目標，用餐時間依現場排隊調整。", original.notes[2]],
+    sources: [
+      original.sources[0], ["札幌地下鐵年末班表公告", "https://www.city.sapporo.jp/st/s110/241679.html"],
+      ["Toriton 北8条光星店", "https://toriton-kita1.jp/shop/kita8/"],
+      ["Toriton 年末營業公告", "https://toriton-kita1.jp/archives/2931"],
+      ["啤酒博物館參觀資訊", "https://www.sapporo.travel/spot/facility/sapporo_beer_garden/"],
+      ["Ario／苗穗站交通", "https://sapporo.ario.jp/information/access/"],
+      ["札幌站到大通地下通道", "https://www.city.sapporo.jp/s362/22277.html"],
+      ...original.sources.slice(-2)
+    ]
+  } : original;
   let base = city;
   if (stops.includes("sapporo-pole-town")) {
     const firstShop = city.rows.findIndex(row => row[3]?.includes("kinotoya-bake-pole-town"));
@@ -381,7 +418,7 @@ function getDaySixBaseTimingDraft(stops) {
       sources: [...city.sources, ["札幌地下街官方地圖", "https://sapporo-chikagai.jp/company/chikagai/index.html"]]
     };
   }
-  if (!sapporoStationShoppingIds.some(id => stops.includes(id))) return base;
+  if (earlyLunch || !stationShopping.length) return base;
   const shoppingRows = [
     ["10:20–10:40", "大丸札幌短逛", "從 JR 札幌站入口進大丸，挑想看的櫃位或地下食品街。", ["daimaru-sapporo"], "約 20 分鐘"],
     ["10:40–11:20", "寶可夢中心札幌・大丸 8F", "搭電梯或手扶梯去同棟 8F。想多逛或候位久，可以縮短 Stellar Place。", ["pokemon-center-sapporo"], "約 40 分鐘"],

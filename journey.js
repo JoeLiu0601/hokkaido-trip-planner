@@ -94,9 +94,10 @@
       dayNavContext = context;
       const active = dayTabs.querySelector(".day-tab.active");
       if (active) {
-        const right = active.offsetLeft + active.offsetWidth;
-        if (active.offsetLeft < dayTabs.scrollLeft) dayTabs.scrollLeft = Math.max(0, active.offsetLeft - 4);
-        else if (right > dayTabs.scrollLeft + dayTabs.clientWidth) dayTabs.scrollLeft = right - dayTabs.clientWidth + 4;
+        const strip = dayTabs.getBoundingClientRect();
+        const tab = active.getBoundingClientRect();
+        if (tab.left < strip.left) dayTabs.scrollLeft += tab.left - strip.left - 4;
+        else if (tab.right > strip.right) dayTabs.scrollLeft += tab.right - strip.right + 4;
       }
     }
     updateDayArrows();
@@ -342,7 +343,7 @@
   }
 
   function playbackOrigin(ids) {
-    const baseDeparture = dayDepartures[state.selectedDay];
+    const baseDeparture = getDayDeparture(state.selectedDay);
     const departure = stationRouteActive() && baseDeparture ? { ...baseDeparture, note: "先吃早餐，09:15 開始整理，10:00 前退房後帶著全部行李步行到函館站，採買、用餐與休息；13:10 前到站前巴士乘車處。" } : baseDeparture;
     if (!departure || !ids.length) return null;
     return { id: `day-${state.selectedDay}-departure`, name: departure.name,
@@ -461,10 +462,10 @@
     const logistics = stationRouteActive() && id === "lagent-hakodate-ekimae" ? null : getSpotLogistics(id);
     const planIndex = (state.plan[state.selectedDay] || []).indexOf(id);
     const transportGuide = journeyTransportHtml(id);
-    return `<div class="winter-focus-top"><span class="winter-focus-eyebrow">${preview ? "正在預覽這一站" : "接下來去哪裡"}</span><span>${escapeHtml(timingText(spot))}</span></div>
+    return `<div class="winter-focus-top"><span class="winter-focus-eyebrow">${preview ? "預覽站點" : "下一站"}</span><span>${escapeHtml(timingText(spot))}</span></div>
       <h3 id="journey-next-title" tabindex="-1">${escapeHtml(spot.name)}</h3><p class="winter-focus-summary">${escapeHtml(summaryText(spot))}</p>
 
-      <div class="winter-focus-actions">${nav.beforeUrl ? `<a href="${escapeHtml(nav.beforeUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(nav.beforeLabel)}</a>` : ""}<a href="${escapeHtml(nav.url)}" target="_blank" rel="noopener noreferrer">↗ ${nav.label}</a><button type="button" data-winter-info aria-expanded="false" aria-controls="winter-focus-info">查看詳情 ⌄</button></div>
+      <div class="winter-focus-actions${nav.beforeUrl ? ' has-boarding' : ''}">${nav.beforeUrl ? `<a href="${escapeHtml(nav.beforeUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(nav.beforeLabel)}</a>` : ""}<a href="${escapeHtml(nav.url)}" target="_blank" rel="noopener noreferrer">↗ ${nav.label}</a><button type="button" data-winter-info aria-expanded="false" aria-controls="winter-focus-info">查看詳情 ⌄</button></div>
       ${transportGuide}
       ${dayTenMorningBackupHtml(state.selectedDay, id)}
       ${state.selectedDay === 10 && id === "hakodate-station-airport-bus" ? airportBusTimetableHtml() : ""}
@@ -569,11 +570,11 @@
     const shortNames = {
       "apa-sapporo-susukino-ekinishi": "APA 入住", "lagent-hakodate-ekimae": "函館入住",
       "toya-kohan-tei": "洞爺湖入住", "hakodate-station-airport-bus": "機場巴士",
-      "sapporo-beer-museum": "啤酒博物館", "muroran-hakucho-bridge-view": "白鳥大橋",
+      "sapporo-beer-museum": "啤酒博物館", "toriton-kita8": "Toriton 壽司", "muroran-hakucho-bridge-view": "白鳥大橋",
       "lucky-pierrot-goryokaku": "小丑漢堡", "shiroi-koibito-park": "白色戀人公園",
       "kamifurano-mansaku": "まん作蕎麥麵", "otaru-new-sanko": "ニュー三幸", "otaru-gunjo-sui": "群青・翠",
       "sapporo-fushimi-inari": "札幌伏見稻荷",
-      "pokemon-center-sapporo": "寶可夢中心", "cocono-susukino": "COCONO", "stellar-place": "Stellar Place",
+      "daimaru-sapporo": "大丸／寶可夢", "pokemon-center-sapporo": "寶可夢中心", "cocono-susukino": "COCONO", "stellar-place": "Stellar Place",
       "tanukikoji-shopping-street": "狸小路", "lucky-pierrot-hakodate-station": "站前小丑漢堡",
       "hakodate-shunka-sushi": "旬花迴轉壽司", "hokkaido-shikisai-hakodate": "函館站採買",
       "d8-luggage-drop": "飯店寄行李", "d8-car-return": "加油還車",
@@ -629,7 +630,7 @@
           <summary data-preview-stop="${id}" data-preview-from="timeline">
             <span class="journey-stop-time">${escapeHtml(timingText(spot))}</span>
             <strong>${escapeHtml(spot.name)}</strong>
-            <span class="journey-stop-status">${status === "done" ? "已完成" : status === "skipped" ? "已略過" : id === nextId ? "下一站" : isOptional(id) ? "有空再去" : "待出發"}</span>
+            ${status === "pending" && id !== nextId && !isOptional(id) ? "" : `<span class="journey-stop-status">${status === "done" ? "已完成" : status === "skipped" ? "已略過" : id === nextId ? "下一站" : "有空再去"}</span>`}
           </summary>
           <div class="journey-stop-details">
             ${id === "morning-market" || !spot.desc ? "" : `<p>${escapeHtml(spot.desc)}</p>`}
@@ -670,7 +671,7 @@
       const route = places.filter(spot => !["入住飯店", "取車"].includes(spot.type));
       const pool = route.length ? route : places;
       if (pool.length <= 3) return pool;
-      const featured = new Set(["otaru-tenguyama", "otaru-canal", "moiwa-yama", "goryokaku-tower", "hakodate-mt", "pokemon-center-sapporo", "ningle-terrace", "shiroi-koibito-park"]);
+      const featured = new Set(["otaru-tenguyama", "otaru-canal", "moiwa-yama", "goryokaku-tower", "hakodate-mt", "daimaru-sapporo", "pokemon-center-sapporo", "ningle-terrace", "shiroi-koibito-park"]);
       const chosen = new Set([pool[0].id]);
       pool.filter(spot => featured.has(spot.id)).slice(0, 2).forEach(spot => chosen.add(spot.id));
       if (chosen.size < 3) chosen.add(pool[pool.length - 1].id);
@@ -680,7 +681,7 @@
     const shortNames = {
       "sapporo-beer-museum": "啤酒博物館", "toriton-kita8": "Toriton 壽司", "ramen-haruka": "拉麵悠",
       "otaru-tenguyama": "天狗山", "otaru-canal": "小樽運河", "hokkaido-shrine": "北海道神宮",
-      "shiroi-koibito-park": "白色戀人公園", "moiwa-yama": "藻岩山夜景", "pokemon-center-sapporo": "寶可夢中心",
+      "shiroi-koibito-park": "白色戀人公園", "moiwa-yama": "藻岩山夜景", "daimaru-sapporo": "大丸／寶可夢", "pokemon-center-sapporo": "寶可夢中心",
       "goryokaku-tower": "五稜郭塔", "lucky-pierrot-goryokaku": "小丑漢堡", "hakodate-mt": "函館山",
       "hakodate-station-airport-bus": "機場巴士", "new-chitose-airport": "新千歲機場", "hakodate-airport": "函館機場",
       "aeon-mall-asahikawa-ekimae": "站前 AEON", "asahikawa-heiwa-dori": "平和通買物公園"
@@ -724,7 +725,7 @@
         <p class="journey-map-note">城市位置為插畫示意；日期依目前行程顯示。點選城市可查看相關行程。</p>
       </section>`;
     host.innerHTML = `
-      <header class="winter-heading winter-overview-heading"><div><p>HOKKAIDO WINTER WALK</p><h2 id="journey-overview-title" tabindex="-1">北海道十日總覽</h2><span>12/23 — 1/1 · 選一天，查看路線與導航</span></div></header>
+      <header class="winter-heading winter-overview-heading"><div><h2 id="journey-overview-title" tabindex="-1">北海道十日總覽</h2><span>12/23–1/1</span></div></header>
       ${window.HOKKAIDO_DEPARTURE_PREP?.html() || ""}
       <div class="journey-overview-days formal-overview-days">${days.map(day => {
         const scene = scenes.days[day.day - 1];
@@ -787,9 +788,9 @@
 
     const scene = scenes.days[state.selectedDay - 1];
     const areas = [...new Set(ids.map(id => travelSpot(id).area).filter(Boolean))];
-    const weekday = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"][new Date(Date.UTC(2026, 11, 22 + state.selectedDay)).getUTCDay()];
+    const weekday = ["週日", "週一", "週二", "週三", "週四", "週五", "週六"][new Date(Date.UTC(2026, 11, 22 + state.selectedDay)).getUTCDay()];
     host.innerHTML = `
-      <header class="winter-heading"><div><p>HOKKAIDO WINTER WALK</p><h2 id="journey-title" tabindex="-1">Day ${state.selectedDay} · ${scene.title}</h2><span>${escapeHtml(areas.join(" → ") || "今天的路線，等你來安排")}</span></div><div class="winter-date"><strong>${tripDates[state.selectedDay - 1].replace("/", ".")}</strong><span>${weekday} · 日本時間</span></div></header>
+      <header class="winter-heading"><div><h2 id="journey-title" tabindex="-1">Day ${state.selectedDay} · ${scene.title}</h2><span>${escapeHtml(areas.join(" → ") || "尚未安排路線")}</span></div><div class="winter-date"><strong>${tripDates[state.selectedDay - 1].replace("/", ".")}</strong><span>${weekday} · 日本時間</span></div></header>
       ${airportBusQuickInfoHtml(ids)}
       ${dayFlightHtml(state.selectedDay, "journey")}
       ${routeChoiceHtml()}
@@ -797,11 +798,14 @@
       <section class="journey-next-card winter-focus-card" aria-labelledby="journey-next-title"></section>
       <div class="journey-feedback" role="status" aria-live="polite" ${feedback ? "" : "hidden"}><span>${escapeHtml(feedback)}</span>${undoProgress ? `<button type="button" class="small-button" data-journey-undo>復原剛才操作</button>` : ""}</div>
       ${dayDepartures[state.selectedDay] ? `<details class="formal-departure"><summary>出發：${escapeHtml(dayDepartures[state.selectedDay].name)}</summary>${stationRouteActive() ? `<p>${escapeHtml(playback.origin.departure.note)}</p>` : dayDepartureHtml(state.selectedDay)}</details>` : ""}
-      <div class="winter-day-progress"><span>已完成 ${doneCount} / ${mainIds.length} 站${skippedCount ? ` · 略過 ${skippedCount}` : ""}</span><span>共 ${mainIds.length} 站</span></div>
-      <p class="travel-scope-note">行程可共編同步；完成／略過進度只存這支手機。</p>
+      ${mainIds.length ? `<div class="winter-day-progress">
+        <span><strong>已完成 ${doneCount} / ${mainIds.length} 站</strong>${skippedCount ? ` · 略過 ${skippedCount}` : ""}</span>
+        <progress aria-label="今日完成站數" value="${doneCount}" max="${mainIds.length}"></progress>
+        <small>進度只存這台裝置</small>
+      </div>` : ""}
       ${timingNoticeHtml()}
-      ${mainIds.length ? `<section class="journey-timeline-section"><h3>今天這樣走 <span>依序前往 · 時間為預估</span></h3><ol class="journey-timeline">${timelineHtml(mainIds, nextId)}</ol></section>` : ""}
-      ${mainIds.length ? `<details class="winter-route-details"><summary>路線地圖與播放 <span>點開查看</span></summary>${mapHtml(mainIds, nextId)}</details>` : ""}
+      ${mainIds.length ? `<section class="journey-timeline-section"><h3>今天這樣走</h3><ol class="journey-timeline">${timelineHtml(mainIds, nextId)}</ol></section>` : ""}
+      ${mainIds.length ? `<details class="winter-route-details"><summary>路線地圖與播放</summary>${mapHtml(mainIds, nextId)}</details>` : ""}
       ${optionalIds.length ? `<details class="journey-optional"><summary>有空再去 <span>${optionalIds.length} 個彈性選項</span></summary><p>隨體力與天候安排，晚到就留給下次。</p><ol class="journey-timeline">${optionalIds.map((id, index) => stopHtml(id, index, null)).join("")}</ol></details>` : ""}
       <p class="winter-footnote">時間為預估，依天候與現場情況調整。</p>`;
 

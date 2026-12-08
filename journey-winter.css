@@ -27,14 +27,14 @@ body.winter-view-active {
 .winter-view-active .day-tab > span { display: none; }
 .winter-view-active .local-save-bar { display: none; }
 .winter-view-active .local-save-bar:has(#retry-local-save-btn:not([hidden])) { display: flex; }
-.winter-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 12px 0; }
-.winter-heading p { margin: 0 0 6px; font-size: .62rem; font-weight: 700; letter-spacing: .16em; color: #8c9ea0; }
-.winter-heading h2 { margin: 0 0 6px; font-size: 1.55rem; font-weight: 800; letter-spacing: .02em; scroll-margin-top: 125px; }
+.winter-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 20px 0 14px; }
+.winter-heading > div:first-child { min-width: 0; }
+.winter-heading h2 { margin: 0 0 4px; color: var(--text); font-size: clamp(1.35rem, 4.2vw, 1.9rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.35; overflow-wrap: anywhere; scroll-margin-top: 125px; }
 .winter-heading h2:focus { outline: none; }
 .winter-heading > div > span { font-size: .75rem; color: var(--muted); line-height: 1.7; }
-.winter-date { flex-shrink: 0; padding-left: 15px; border-left: 1px solid #deded3; text-align: right; }
-.winter-date strong { display: block; color: #5b8793; font-size: 1.6rem; font-weight: 500; letter-spacing: -.04em; }
-.winter-date span { display: block; margin-top: 5px; font-size: .55rem; color: var(--muted); }
+.winter-date { flex-shrink: 0; padding: 8px 10px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface); text-align: center; font-variant-numeric: tabular-nums; }
+.winter-date strong { display: block; color: var(--accent-2); font-size: 1.3rem; font-weight: 800; line-height: 1.15; }
+.winter-date span { display: block; margin-top: 4px; font-size: .68rem; color: var(--muted); }
 .winter-map-shell { margin-top: 0; border: 1px solid #d9ded5; border-radius: 20px; background: #fffdf8; box-shadow: 0 5px 20px #53666c07; }
 .winter-map-topline { display: flex; justify-content: space-between; gap: 10px; padding: 9px 13px; border-bottom: 1px solid #e7e8df; color: #607f87; font-size: .73rem; font-weight: 600; }
 .winter-map-topline > span:last-child { color: var(--muted); font-size: .6rem; align-self: center; }
@@ -73,7 +73,9 @@ body.winter-view-active {
 .winter-focus-card h3:focus { outline: none; }
 .winter-overview-heading h2 { scroll-margin-top: 100px; }
 .winter-focus-summary { margin: 0 0 14px; color: var(--muted); font-size: .8rem; line-height: 1.8; }
-.winter-focus-actions { display: grid; grid-template-columns: 1.2fr 1fr; gap: 8px; }
+.winter-focus-actions { display: grid; grid-template-columns: minmax(0,1.35fr) minmax(0,1fr); gap: 7px; }
+.winter-focus-actions.has-boarding { grid-template-columns: minmax(0,1.2fr) minmax(0,1fr) minmax(0,.85fr); }
+.winter-focus-actions > :only-child { grid-column: 1 / -1; }
 .winter-focus-actions > * { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px; border: 1px solid #dce4dc; border-radius: 11px; background: #f5f7f1; color: #526f78; text-decoration: none; font: inherit; font-size: .78rem; font-weight: 600; cursor: pointer; }
 .winter-focus-actions > a { color: #78683f; border-color: #e8d7a3; background: #f7e4b3; }
 .winter-focus-info[hidden] { display: none; }
@@ -88,7 +90,13 @@ body.winter-view-active {
 .winter-pals-row button { display: inline-flex; flex: 1; min-width: 0; gap: 6px; align-items: center; justify-content: center; min-height: 44px; padding: 5px 8px; border: 1px solid #e3e5d9; border-radius: 11px; color: var(--muted); background: transparent; font: inherit; font-size: .72rem; cursor: pointer; }
 .winter-pals-row button[aria-pressed=true] { background: #f4f2e7; border-color: #dbddcb; color: #61736c; }
 .winter-pals-row img { object-fit: contain; }
-.winter-day-progress { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 7px; margin: 20px 0 8px; color: var(--muted); font-size: .68rem; }
+.winter-day-progress { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: baseline; gap: 7px 10px; margin: 16px 0 8px; color: var(--muted); font-size: .78rem; }
+.winter-day-progress strong { color: var(--text); font-variant-numeric: tabular-nums; }
+.winter-day-progress small { grid-area: 1 / 2; font-size: .72rem; }
+.winter-day-progress progress { grid-column: 1 / -1; width: 100%; height: 6px; appearance: none; overflow: hidden; border: 0; border-radius: 999px; background: var(--surface); color: var(--accent-2); }
+.winter-day-progress progress::-webkit-progress-bar { background: var(--surface); }
+.winter-day-progress progress::-webkit-progress-value { border-radius: 999px; background: var(--accent-2); }
+.winter-day-progress progress::-moz-progress-bar { border-radius: 999px; background: var(--accent-2); }
 .winter-view-active .journey-timeline-section { margin-top: 20px; }
 .winter-view-active .journey-timeline-section > h3 { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 18px; color: #627b81; font-size: .95rem; }
 .winter-view-active .journey-timeline-section > h3 > span { color: var(--muted); font-size: .65rem; font-weight: 400; }
@@ -159,12 +167,7 @@ body.winter-view-active {
   .winter-view-active .day-navigation { top: env(safe-area-inset-top,0px); padding: 0 0 7px; }
   .winter-view-active .day-tabs { padding-top: 6px; margin: 0; }
   .winter-heading { margin: 10px 2px 12px; }
-  .winter-heading h2 { font-size: 1.3rem; }
-  .winter-heading p { font-size: .52rem; }
   .winter-heading > div > span { font-size: .71rem; }
-  .winter-date { padding-left: 9px; }
-  .winter-date strong { font-size: 1.4rem; }
-  .winter-date span { font-size: .55rem; }
   .winter-focus-card { padding: 15px; }
   .winter-pals-row { gap: 5px; }
   .winter-pals-row button { padding-inline: 4px; font-size: .68rem; }
@@ -176,6 +179,7 @@ body.winter-view-active {
   --text: #293f49; --muted: #4d626a; --line: #c5d2ce;
   --paper: #fffdf7; --surface: #edf2ec; --input-surface: #f4f6ef;
   --warm-surface: #f3dfa8; --warm-text: #624b21;
+  --trip-ice: #e6f0f1; --trip-action: #255968; --trip-action-ink: #fff;
 }
 body.winter-view-active[data-planner-theme="dark"] {
   color-scheme: dark;
@@ -184,17 +188,14 @@ body.winter-view-active[data-planner-theme="dark"] {
   --accent: #f2d399; --accent-2: #a8dcee; --accent-3: #a4d9bc;
   --paper: #203540; --surface: #29434e; --input-surface: #172d38;
   --warm-surface: #e9cb8d; --warm-text: #f2d399;
+  --trip-ice: #284651; --trip-action: #b2dde7; --trip-action-ink: #142e38;
   background: radial-gradient(circle at 10% 12%, #254450 0, transparent 45%), #14252e;
 }
 .winter-view-active .winter-nav-bar { gap: 6px; }
 .winter-view-active .winter-nav-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: center; font-size: .88rem; color: var(--text); }
 .winter-view-active .winter-nav-bar button { font-size: .78rem; }
 .winter-view-active .day-navigation { background: var(--bg); }
-.winter-view-active .winter-heading p { color: var(--muted); font-size: .68rem; letter-spacing: .1em; }
 .winter-view-active .winter-heading > div > span { font-size: .82rem; }
-.winter-view-active .winter-date strong { color: var(--accent-2); }
-.winter-view-active .winter-date span { font-size: .68rem; }
-.winter-view-active .winter-date { border-color: var(--line); }
 .winter-view-active .day-tab { background: var(--paper); border-color: var(--line); }
 .winter-view-active .day-tab strong { color: var(--text); }
 .winter-view-active .day-tab.active { background: var(--warm-surface); border-color: #c8a868; }
@@ -202,12 +203,13 @@ body.winter-view-active[data-planner-theme="dark"] {
 .winter-view-active .winter-focus-card,.winter-view-active .winter-map-shell,
 .winter-view-active .journey-stop > details,.winter-view-active .journey-overview-card,
 .winter-view-active .flight-panel,.winter-view-active .toolbar { background: var(--paper); border-color: var(--line); }
-.winter-view-active .winter-focus-card h3 { color: var(--text); font-size: 1.2rem; }
-.winter-view-active .winter-focus-eyebrow { color: var(--warm-text); font-size: .78rem; }
-.winter-view-active .winter-focus-top > span:last-child { color: var(--muted); font-size: .78rem; }
+.winter-view-active .winter-focus-card { background: linear-gradient(145deg,var(--trip-ice),var(--paper) 82%); box-shadow: 0 8px 24px rgba(7,31,42,.1); }
+.winter-view-active .winter-focus-card h3 { margin-block: 7px; color: var(--text); font-size: clamp(1.16rem,3.4vw,1.55rem); line-height: 1.38; }
+.winter-view-active .winter-focus-eyebrow { color: var(--accent-2); font-size: .82rem; }
+.winter-view-active .winter-focus-top > span:last-child { padding: 4px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--accent-2); font-size: .78rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 .winter-view-active .winter-focus-summary,.winter-view-active .winter-focus-info p { color: var(--muted); font-size: .9rem; }
-.winter-view-active .winter-focus-actions > * { background: var(--surface); border-color: var(--line); color: var(--text); font-size: .85rem; }
-.winter-view-active .winter-focus-actions > a { background: var(--warm-surface); color: #423619; border-color: #c8a868; }
+.winter-view-active .winter-focus-actions > * { min-width: 0; background: var(--paper); border-color: var(--line); color: var(--text); font-size: .85rem; line-height: 1.4; text-align: center; overflow-wrap: anywhere; }
+.winter-view-active .winter-focus-actions > a:first-child { background: var(--trip-action); border-color: var(--trip-action); color: var(--trip-action-ink); }
 .winter-view-active .winter-return,.winter-view-active .winter-progress-tools { color: var(--muted); font-size: .8rem; }
 .winter-view-active .winter-progress-tools button { background: var(--surface); color: var(--accent-3); border-color: var(--line); }
 .winter-view-active .winter-focus-info { border-color: var(--line); }
@@ -261,7 +263,7 @@ body.winter-view-active[data-planner-theme="dark"] {
 .winter-view-active .winter-nav-bar button { padding-inline: 8px; border-radius: 10px; color: var(--text); }
 .winter-view-active .winter-nav-title { font-weight: 700; letter-spacing: .02em; }
 .winter-view-active .day-tabs-controls { gap: 8px; }
-.winter-view-active .day-tabs { gap: 8px; padding: 0; scroll-padding-inline: 2px; scroll-behavior: auto; }
+.winter-view-active .day-tabs { gap: 8px; padding: 0; scroll-padding-inline: 2px; scroll-behavior: auto; scroll-snap-type: none; }
 .winter-view-active .day-tab { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 76px; min-height: 48px; padding: 6px 10px; border-color: transparent; border-radius: 12px; background: var(--surface); }
 .winter-view-active .day-tab strong { font-size: .8rem; line-height: 1.2; }
 .winter-view-active .day-tab-date { display: block; color: var(--muted); font-size: .75rem; line-height: 1.2; }
@@ -331,32 +333,50 @@ body.winter-view-active[data-planner-theme="dark"] {
 .winter-view-active .planner-menu-panel button,.planner-menu-panel a { display: flex; align-items: center; width: 100%; min-height: 48px; padding: 10px 12px; color: var(--text); background: transparent; border: 0; border-radius: 8px; text-align: left; font: inherit; font-size: .88rem; text-decoration: none; cursor: pointer; }
 .planner-menu-panel a:hover,.winter-view-active .planner-menu-panel button:hover { background: var(--surface); }
 .planner-menu summary:focus-visible,.planner-menu-panel a:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
-.winter-view-active .formal-overview-days { grid-template-columns: 1fr; gap: 8px; margin-top: 14px; }
+.winter-view-active .formal-overview-days { grid-template-columns: 1fr; gap: 8px; margin-top: 12px; }
+@media (min-width:700px) { .winter-view-active .formal-overview-days { grid-template-columns: repeat(2, minmax(0,1fr)); } }
 .winter-view-active .formal-overview-days .journey-overview-card { display: grid; grid-template-columns: 54px minmax(0,1fr) 16px; align-items: center; gap: 12px; padding: 14px; border-color: var(--line); background: var(--paper); min-height: 92px; border-radius: 16px; }
-.winter-view-active .formal-overview-days .journey-overview-card.is-selected { border-color: var(--accent); }
-.formal-day-badge { display: grid; gap: 4px; text-align: center; border-radius: 12px; background: var(--surface); padding: 10px 4px; }
+.winter-view-active .formal-overview-days .journey-overview-card.is-selected { border-color: var(--accent); background: var(--surface); }
+.winter-view-active .formal-overview-days .journey-overview-card.is-selected .formal-day-badge { background: var(--warm-surface); }
+.formal-overview-days .journey-overview-card.is-selected .formal-day-badge > * { color: #423619; }
+.formal-day-badge { display: grid; gap: 4px; text-align: center; border-radius: 10px; background: var(--trip-ice); padding: 9px 4px; font-variant-numeric: tabular-nums; }
 .formal-day-badge strong { font-size: 1.08rem; color: var(--text); }
 .formal-day-badge > span { font-size: .74rem; color: var(--muted); }
 .formal-day-summary { display: grid; gap: 6px; min-width: 0; }
-.formal-day-summary > strong { color: var(--text); font-size: .98rem; }
+.formal-day-summary > strong { color: var(--text); font-size: 1rem; line-height: 1.4; overflow-wrap: anywhere; }
 .formal-day-summary > span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: var(--muted); font-size: .78rem; line-height: 1.6; }
 .formal-day-arrow { font-size: 1.4rem; color: var(--muted); }
 .formal-overview-map,.formal-departure { border: 1px solid var(--line); border-radius: 14px; margin: 16px 0; background: var(--paper); }
 .formal-overview-map > summary,.formal-departure > summary { min-height: 48px; padding: 14px; color: var(--text); font-weight: 600; font-size: .85rem; cursor: pointer; overflow-wrap: anywhere; }
 .formal-overview-map .journey-overview-map { margin: 0 10px 10px; }
 .formal-departure .day-departure { margin: 0 12px 12px; }
-.formal-stop-actions { display: flex; gap: 8px; margin-top: 16px; }
+.formal-stop-actions { display: flex; gap: 8px; margin-top: 12px; }
 .formal-stop-actions button { min-height: 46px; border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; font: inherit; font-size: .83rem; cursor: pointer; color: var(--text); background: var(--surface); }
-.formal-stop-actions button:first-child { flex: 1; color: #302710; background: #f2d699; border-color: #c7a868; font-weight: 700; }
+.formal-stop-actions button:first-child { flex: 1; color: var(--text); background: var(--paper); font-weight: 700; }
 .winter-focus-card .winter-focus-summary { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.winter-view-active .journey-timeline-section > h3 { font-size: 1rem; }
-.winter-view-active .journey-timeline-section > h3 > span { font-size: .72rem; }
+.winter-view-active .journey-timeline-section > h3 { margin-bottom: 12px; font-size: 1.05rem; }
+.winter-view-active .journey-stop > details > summary {
+  display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 3px 6px;
+  min-height: 64px; padding: 8px 32px 8px 12px;
+}
+.winter-view-active .journey-stop summary > strong { grid-column: 1 / -1; grid-row: 2; margin: 0; font-size: .92rem; line-height: 1.45; }
+.winter-view-active .journey-stop-time { padding-right: 0; font-variant-numeric: tabular-nums; }
+.winter-view-active .journey-stop-status { font-weight: 700; white-space: nowrap; }
+.winter-view-active .journey-stop.is-next .journey-stop-status { color: var(--warm-text); }
+.winter-view-active .journey-stop.is-skipped summary { opacity: 1; }
+.winter-view-active .journey-stop.is-skipped summary > strong { color: var(--muted); }
+.winter-view-active .journey-stop > details > summary::after { top: 50%; transform: translateY(-50%); }
 .winter-view-active .winter-route-details { border: 1px solid var(--line); border-radius: 14px; background: var(--paper); margin: 16px 0; padding: 0 12px; }
 .winter-view-active .winter-route-details > summary { font-size: .85rem; }
 @media (max-width: 640px) {
   .winter-view-active .winter-nav-title { font-size: .83rem; }
   .winter-view-active .formal-overview-days .journey-overview-card { grid-template-columns: 48px minmax(0,1fr) 12px; gap: 10px; padding: 12px; }
   .formal-stop-actions button { padding-inline: 10px; }
+  .winter-focus-actions.has-boarding { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .winter-focus-actions.has-boarding > a:first-child { grid-column: 1 / -1; }
+  .winter-view-active .journey-stop { padding-left: 32px; padding-bottom: 9px; }
+  .winter-view-active .journey-stop-dot { width: 23px; height: 23px; }
+  .winter-view-active .journey-stop:not(:last-child)::before { left: 11px; }
 }
 
 .inline-lunch-options > summary { min-height: 48px; display: flex; align-items: center; font-size: .86rem; }
@@ -401,7 +421,7 @@ body.winter-view-active[data-planner-theme="dark"] {
 .travel-route-picker > div { display: flex; gap: 8px; }
 .travel-route-picker button { flex: 1; min-height: 44px; padding: 10px; border: 1px solid var(--line); border-radius: 12px; color: var(--text); background: var(--surface); font: inherit; cursor: pointer; }
 .travel-route-picker button[aria-pressed="true"] { background: var(--warm-surface); color: #423619; border-color: #c8a868; }
-.travel-route-picker p,.travel-scope-note { font-size: .78rem; color: var(--muted); line-height: 1.7; overflow-wrap: anywhere; }
+.travel-route-picker p { font-size: .78rem; color: var(--muted); line-height: 1.7; overflow-wrap: anywhere; }
 .travel-timing-notice { padding: 12px; border: 1px solid var(--line); border-left: 4px solid #c49a45; border-radius: 10px; background: var(--surface); color: var(--text); font-size: .83rem; line-height: 1.7; }
 
 /* D6: the next action walks to the boarding station; train and exit steps stay together. */
@@ -419,7 +439,12 @@ body.winter-view-active[data-planner-theme="dark"] {
 .day-six-timetable dt { font-weight: 700; }
 .day-six-timetable dd { margin: 0; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
 
-/* Keep navigation on the first phone screen; retain the full cover on overview. */
+/* Compact travel cover and shared controls. */
+@media (hover:hover) {
+  .winter-view-active .formal-overview-days .journey-overview-card:hover { border-color: var(--accent-2); background: var(--trip-ice); }
+  .winter-view-active .winter-focus-actions > :not(:first-child):hover,
+  .winter-view-active .journey-stop > details > summary:hover { background: var(--surface); }
+}
 .journey-feedback:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
 .journey-feedback [data-journey-undo] { min-height: 44px; padding: 8px 12px; text-decoration: underline; color: var(--text); }
 @media (max-width:640px) {

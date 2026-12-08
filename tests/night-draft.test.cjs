@@ -65,10 +65,11 @@ test('D4 retains the night ropeway and D5 visits Shiroi Koibito Park and returns
   assert.equal(row[0], '16:00–18:00');
   assert.match(d5.at(-4)[1], /宮の沢 → 大通 → 薄野/);
   assert.equal(d5.at(-1)[0], '21:00–22:00');
-  assert.deepEqual(Array.from(plan[6]).slice(0,3), ['daimaru-sapporo','pokemon-center-sapporo','stellar-place']);
+  assert.deepEqual(Array.from(plan[6]).slice(0,5), ['toriton-kita8','sapporo-beer-museum','ario-sapporo','daimaru-sapporo','stellar-place']);
+  assert.ok(!plan[6].includes('pokemon-center-sapporo'), 'Daimaru includes Pokemon Center without a second stop');
   const d6 = runtime.buildDaySixTimingDraft(plan[6]).rows;
-  assert.equal(d6.find(row => row[3]?.includes('pokemon-center-sapporo'))[0], '10:40–11:20');
-  assert.equal(d6.find(row => row[3]?.includes('toriton-kita8'))[0], '14:00–15:30');
+  assert.equal(d6.find(row => row[3]?.includes('daimaru-sapporo'))[0], '14:55–16:00');
+  assert.equal(d6.find(row => row[3]?.includes('toriton-kita8'))[0], '10:45–12:30');
 });
 
 test('D5 meeting migration moves only the requested park and is applied once', () => {

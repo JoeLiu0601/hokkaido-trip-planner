@@ -106,7 +106,8 @@ test('D2–D10 prepend the configured departure only to playback, retaining itin
   for (let day = 2; day <= 10; day++) {
     const ids = state.plan[day];
     const playback = r.start(day, ids);
-    assert.equal(playback.origin.departure, r.dayDepartures[day]);
+    assert.equal(playback.origin.departure.hotel, r.dayDepartures[day].hotel);
+    assert.equal(playback.origin.departure.time, day === 6 ? '09:50' : r.dayDepartures[day].time);
     assert.equal(playback.stops[0].origin, true);
     assert.deepEqual(Array.from(playback.stops.slice(1), stop => stop.id), Array.from(ids));
     assert.equal(r.nextPlaybackStop().id, ids[0]);
