@@ -52,6 +52,7 @@
   let animationFrame = null;
   let previousFrameTime = null;
   let focusedCardKey = "";
+  let inspectMapStop = false;
   const travelTools = window.HOKKAIDO_TRAVEL_TOOLS;
   const viewKey = "hokkaido-planner-view";
   const progressCache = new Map();
@@ -421,8 +422,8 @@
     if (playback?.winter) return winterStops[playback.stops[index]?.id];
     const row = Math.floor(index / 2);
     const column = row % 2 ? 1 - index % 2 : index % 2;
-    const y = 154 + row * 118;
-    return { x: column ? 286 : 94, y, lx: column ? 202 : 10, ly: y + 17, width: 168 };
+    const y = 110 + row * 95;
+    return { x: column ? 286 : 94, y, lx: column ? 202 : 10, ly: y + 22, width: 168 };
   }
 
   function routeGeometry(ids) {
@@ -443,7 +444,7 @@
     return { points, segments, path: points.length ? `M ${points[0].x} ${points[0].y} ${segments.map((segment) => segment.curve).join(" ")}` : "" };
   }
 
-  function winterFocusCardHtml(id) {
+  function winterFocusCardHtml(id, preview = false) {
     if (id && id === playback?.origin?.id) {
       const origin = playback.origin;
       return `<div class="winter-focus-top"><span class="winter-focus-eyebrow">今天從這裡出發</span><span>${escapeHtml(origin.departure.time)} · 日本時間</span></div>
@@ -457,7 +458,6 @@
       const hasMainStops = Boolean(playback?.stops.length);
       return `<p class="winter-focus-eyebrow">${hasMainStops ? "今天的主要安排已結束" : "今天還沒有主要行程"}</p><h3 id="journey-next-title" tabindex="-1">${hasMainStops ? (state.selectedDay === 10 ? "把回憶帶回家，旅途平安" : "慢慢休息，明天再出發") : "先挑幾個想去的地方"}</h3><p>${hasMainStops ? "可以回顧今天走過的地方，也可以隨體力看看彈性選項。" : "從右上角「更多」選擇編輯行程，加入想去的景點。"}</p>`;
     }
-    const preview = previewPosition !== null;
     const nav = navigationFor(id);
     const logistics = stationRouteActive() && id === "lagent-hakodate-ekimae" ? null : getSpotLogistics(id);
     const planIndex = (state.plan[state.selectedDay] || []).indexOf(id);
@@ -481,8 +481,8 @@
     animationFrame = null;
   }
 
-  function focusCardHtml(id) {
-    return winterFocusCardHtml(id);
+  function focusCardHtml(id, preview = false) {
+    return winterFocusCardHtml(id, preview);
   }
 
   function pendingMealCardHtml(meal) {
@@ -499,12 +499,12 @@
     const position = playbackPosition();
     if (!position) return;
     const actualNext = nextPlaybackStop()?.id;
-    const meal = previewPosition === null ? pendingMeal : null;
-    const cardId = previewPosition === null ? meal?.id || actualNext : position.id;
-    const cardKey = `${cardId}|${previewPosition === null}`;
+    const meal = inspectMapStop ? null : pendingMeal;
+    const cardId = inspectMapStop ? position.id : meal?.id || actualNext;
+    const cardKey = `${cardId}|${inspectMapStop}`;
     if (focusedCardKey !== cardKey) {
       focusedCardKey = cardKey;
-      host.querySelector(".journey-next-card").innerHTML = meal ? pendingMealCardHtml(meal) : focusCardHtml(cardId);
+      host.querySelector(".journey-next-card").innerHTML = meal ? pendingMealCardHtml(meal) : focusCardHtml(cardId, inspectMapStop);
     }
     const from = activeMapPoint(position.from);
     const to = activeMapPoint(position.to);
@@ -515,7 +515,13 @@
     const location = segment ? segment.getPointAtLength(lengths[position.from] * fraction) : { x: from.x + (to.x - from.x) * fraction, y: from.y + (to.y - from.y) * fraction };
     host.querySelector("[data-pals-marker]")?.setAttribute("transform", companionGroupTransform(location.x, location.y));
     host.classList.toggle("is-playing", playing);
-    host.querySelectorAll("[data-map-stop]").forEach((node) => node.classList.toggle("is-preview", node.dataset.mapStop === position.id));
+    host.querySelectorAll("[data-map-stop]").forEach(node => {
+      const selected = node.dataset.mapStop === position.id;
+      node.classList.toggle("is-preview", selected);
+      node.parentElement.setAttribute("aria-pressed", String(selected));
+    });
+    const resetButton = host.querySelector("[data-map-reset]");
+    if (resetButton) resetButton.disabled = previewPosition === null;
     const label = host.querySelector("[data-player-time]");
     if (label) label.textContent = position.label;
     const caption = host.querySelector("[data-player-caption]");
@@ -535,7 +541,10 @@
     const playButton = host.querySelector("[data-player-toggle]");
     if (playButton) { playButton.textContent = playing ? "Ⅱ" : "▶"; playButton.setAttribute("aria-label", playing ? "暫停行程播放" : "播放行程"); playButton.setAttribute("aria-pressed", String(playing)); }
     const speed = host.querySelector("[data-player-speed]");
-    if (speed) speed.textContent = `×${speeds[speedIndex]}`;
+    if (speed) {
+      speed.textContent = `×${speeds[speedIndex]}`;
+      speed.setAttribute("aria-label", `播放速度 ${speeds[speedIndex]} 倍，點按切換`);
+    }
   }
 
   function animatePlayback(timestamp) {
@@ -553,6 +562,7 @@
     const stop = playback?.stops.find((item) => item.id === id);
     if (!stop) return;
     pausePlayback();
+    inspectMapStop = false;
     previewPosition = stop.start;
     paintPlayback();
   }
@@ -575,15 +585,29 @@
       "kamifurano-mansaku": "まん作蕎麥麵", "otaru-new-sanko": "ニュー三幸", "otaru-gunjo-sui": "群青・翠",
       "sapporo-fushimi-inari": "札幌伏見稻荷",
       "daimaru-sapporo": "大丸／寶可夢", "pokemon-center-sapporo": "寶可夢中心", "cocono-susukino": "COCONO", "stellar-place": "Stellar Place",
-      "tanukikoji-shopping-street": "狸小路", "lucky-pierrot-hakodate-station": "站前小丑漢堡",
+      "sapporo-pole-town": "Pole Town", "kinotoya-bake-pole-town": "KINOTOYA", "3coins-pole-town": "3COINS",
+      "ramen-haruka": "拉麵悠", "tanukikoji-shopping-street": "狸小路", "lucky-pierrot-hakodate-station": "站前小丑漢堡",
       "hakodate-shunka-sushi": "旬花迴轉壽司", "hokkaido-shikisai-hakodate": "函館站採買",
       "d8-luggage-drop": "飯店寄行李", "d8-car-return": "加油還車",
       "hakodate-gokoku-shrine": "護國神社初詣"
     };
     return `<section class="journey-map-shell winter-map-shell" aria-label="Day ${state.selectedDay} 插畫路線與播放">
-      <div class="winter-map-topline"><span>${escapeHtml(areas.join(" → ") || scenes.days[state.selectedDay - 1].place)}</span><span>${playback.timed ? "日本時間 · 預估" : "依行程順序播放"}</span></div>
-      <svg viewBox="0 0 380 ${height}" class="journey-map journey-winter-map" role="group" aria-label="北海道主題插畫，路線依行程順序，位置非實際地圖；點景點可預覽">
-        ${background}
+      <div class="winter-map-topline"><span>${escapeHtml(areas.join(" → ") || scenes.days[state.selectedDay - 1].place)}</span><span>路線示意</span></div>
+      <div class="journey-playback" id="journey-playback">
+        <div class="journey-playback-caption"><strong data-player-time></strong><span data-player-caption></span></div>
+        <div class="journey-playback-controls">
+          <button type="button" data-player-toggle aria-label="播放行程" aria-pressed="false">▶</button>
+          <input type="range" data-player-slider aria-label="行程播放進度" min="${playback.min}" max="${playback.max}" step="0.1" value="${playback.min}" />
+          <button type="button" data-player-speed aria-label="播放速度 1 倍，點按切換">×1</button>
+        </div>
+        <div class="winter-map-actions">
+          <button type="button" data-player-details>查看站點詳情</button>
+          <button type="button" data-player-return data-map-reset disabled>回到實際進度</button>
+        </div>
+      </div>
+      <div class="winter-map-legend"><span class="winter-map-key is-current">預覽位置</span><span class="winter-map-key is-next">下一站</span><span class="winter-map-key is-done">已完成</span></div>
+      <svg viewBox="0 0 380 ${height}" class="journey-map journey-winter-map" role="group" aria-label="北海道主題插畫路線示意，點站點可預覽">
+        <g class="winter-map-landscape">${background}</g>
         <path class="winter-road-base" d="${path}" />
         <path class="journey-map-road" d="${path}" /><path class="journey-map-trail" d="${path}" pathLength="100" stroke-dasharray="0 100" />
         ${segments.map((segment, index) => `<path d="${segment.d}" data-route-segment="${index}" fill="none" stroke="none" />`).join("")}
@@ -598,11 +622,13 @@
           const chars = Array.from(cleanName);
           const useShortName = !origin && Boolean(shortNames[point.id]);
           const name = playback.winter || useShortName || chars.length <= 10 ? cleanName : `${chars.slice(0, 9).join("")}…`;
-          return `<a href="#journey-next-title" role="button" data-preview-stop="${point.id}" aria-label="預覽${escapeHtml(spot.name)}">
-            ${!playback.winter ? scenes.icon(origin ? "city" : scenes.spotIcon(spot), point.x, point.y - 27, .48) : ""}
-            <rect class="journey-map-hit-area" x="${point.x - 32}" y="${point.y - 32}" width="64" height="64" rx="22" />
-            <g data-map-stop="${point.id}" class="journey-map-stop winter-stop ${point.id === nextId ? "is-next" : ""} is-${status}">
-              <circle cx="${point.x}" cy="${point.y}" r="12" /><text x="${point.x}" y="${point.y + 4}" text-anchor="middle" class="winter-stop-number">${origin ? "起" : status === "done" ? "✓" : status === "skipped" ? "↷" : stopNumber}</text>
+          const isNext = point.id === nextId;
+          return `<a href="#journey-playback" role="button" data-preview-stop="${point.id}" aria-label="預覽${escapeHtml(spot.name)}${isNext ? "，下一站" : ""}" aria-pressed="false">
+            ${!playback.winter ? scenes.icon(origin ? "city" : scenes.spotIcon(spot), point.x, point.y - 24, .42) : ""}
+            <rect class="journey-map-hit-area" x="${point.x - 32}" y="${point.y - 30}" width="64" height="64" rx="22" />
+            <g data-map-stop="${point.id}" class="journey-map-stop winter-stop ${isNext ? "is-next" : ""} is-${status}">
+              <circle class="winter-stop-halo" cx="${point.x}" cy="${point.y}" r="19" />
+              <circle class="winter-stop-pin" cx="${point.x}" cy="${point.y}" r="13" /><text x="${point.x}" y="${point.y + 4}" text-anchor="middle" class="winter-stop-number">${origin ? "起" : status === "done" ? "✓" : status === "skipped" ? "↷" : stopNumber}</text>
               <rect x="${point.lx}" y="${point.ly}" width="${point.width}" height="${playback.winter ? 28 : 41}" rx="12" />
               <text x="${point.lx + point.width / 2}" y="${point.ly + 18}" text-anchor="middle" class="winter-stop-label${playback.winter ? " is-day-one" : ""}">${playback.winter && clock ? `${clock} ` : ""}${escapeHtml(name)}</text>
               ${!playback.winter ? `<text x="${point.lx + point.width / 2}" y="${point.ly + 33}" text-anchor="middle" class="winter-stop-time">${origin ? (clock ? `${clock} 出發` : "出發點") : clock || `第 ${stopNumber} 站`}</text>` : ""}
@@ -610,10 +636,7 @@
         }).join("")}
         ${!playback.winter ? mapCompanionsHtml() : ""}
       </svg>
-      <div class="journey-playback" id="journey-playback"><div class="journey-playback-caption"><strong data-player-time></strong><span data-player-caption></span></div>
-        <div class="journey-playback-controls"><button type="button" data-player-toggle aria-label="播放行程" aria-pressed="false">▶</button><input type="range" data-player-slider aria-label="行程播放進度" min="${playback.min}" max="${playback.max}" step="0.1" value="${playback.min}" /><button type="button" data-player-speed aria-label="切換播放速度">×1</button></div>
-        <p class="winter-player-note">點站點即可預覽 · 路線示意，非實際導航地圖</p>
-      </div></section>`;
+    </section>`;
   }
 
   function stopHtml(id, index, nextId) {
@@ -775,6 +798,7 @@
     if (newPlaybackContext !== playbackContext) {
       pausePlayback();
       previewPosition = null;
+      inspectMapStop = false;
       playbackContext = newPlaybackContext;
     }
     playback = nextPlayback;
@@ -802,10 +826,11 @@
         <span><strong>已完成 ${doneCount} / ${mainIds.length} 站</strong>${skippedCount ? ` · 略過 ${skippedCount}` : ""}</span>
         <progress aria-label="今日完成站數" value="${doneCount}" max="${mainIds.length}"></progress>
         <small>進度只存這台裝置</small>
+        <a class="winter-route-shortcut" href="#day-route-map" data-open-route-map>路線地圖 <span aria-hidden="true">↓</span></a>
       </div>` : ""}
       ${timingNoticeHtml()}
       ${mainIds.length ? `<section class="journey-timeline-section"><h3>今天這樣走</h3><ol class="journey-timeline">${timelineHtml(mainIds, nextId)}</ol></section>` : ""}
-      ${mainIds.length ? `<details class="winter-route-details"><summary>路線地圖與播放</summary>${mapHtml(mainIds, nextId)}</details>` : ""}
+      ${mainIds.length ? `<details class="winter-route-details" id="day-route-map"><summary>路線地圖與播放</summary>${mapHtml(mainIds, nextId)}</details>` : ""}
       ${optionalIds.length ? `<details class="journey-optional"><summary>有空再去 <span>${optionalIds.length} 個彈性選項</span></summary><p>隨體力與天候安排，晚到就留給下次。</p><ol class="journey-timeline">${optionalIds.map((id, index) => stopHtml(id, index, null)).join("")}</ol></details>` : ""}
       <p class="winter-footnote">時間為預估，依天候與現場情況調整。</p>`;
 
@@ -893,6 +918,8 @@
   host.addEventListener("toggle", (event) => {
     if (event.target.matches(".winter-route-details") && !event.target.open) {
       pausePlayback();
+      inspectMapStop = false;
+      previewPosition = null;
       paintPlayback();
     }
   }, true);
@@ -916,7 +943,7 @@
       if (routeButton.dataset.dayTenRoute === "station" && !travelTools.stationSupported(state.plan[10] || [])) return;
       try { window.localStorage.setItem(dayTenRouteKey(), routeButton.dataset.dayTenRoute); }
       catch { feedback = "此裝置無法保存路線選擇，請確認瀏覽器允許儲存。"; renderJourney(); return; }
-      pausePlayback(); previewPosition = null; undoProgress = null;
+      pausePlayback(); inspectMapStop = false; previewPosition = null; undoProgress = null;
       renderJourney();
       focusJourneyHeading(true);
       return;
@@ -941,13 +968,31 @@
       focusJourneyHeading();
       return;
     }
+    if (target.closest("[data-open-route-map]")) {
+      const map = host.querySelector("#day-route-map");
+      if (!map) return;
+      event.preventDefault();
+      map.open = true;
+      map.querySelector("summary")?.focus({ preventScroll: true });
+      map.scrollIntoView({ block: "start", behavior: "auto" });
+      return;
+    }
     const preview = target.closest("[data-preview-stop]");
     if (preview) {
-      if (preview.dataset.previewFrom !== "timeline") event.preventDefault();
       if (preview.dataset.previewFrom !== "timeline") {
+        event.preventDefault();
         previewStop(preview.dataset.previewStop);
-        host.querySelector("#journey-next-title")?.focus();
       }
+      return;
+    }
+    if (target.closest("[data-player-details]")) {
+      const selected = playbackPosition();
+      if (!selected) return;
+      pausePlayback();
+      inspectMapStop = true;
+      previewPosition = selected.position;
+      paintPlayback();
+      host.querySelector("#journey-next-title")?.focus();
       return;
     }
     if (target.closest("[data-player-toggle]")) {
@@ -955,6 +1000,7 @@
       else {
         const current = playbackPosition();
         if (!current) return;
+        inspectMapStop = false;
         previewPosition = current.position >= playback.max ? playback.min : current.position;
         playing = true;
         previousFrameTime = null;
@@ -968,10 +1014,13 @@
       paintPlayback();
       return;
     }
-    if (target.closest("[data-player-return]")) {
+    const returnButton = target.closest("[data-player-return]");
+    if (returnButton) {
       pausePlayback();
+      inspectMapStop = false;
       previewPosition = null;
       paintPlayback();
+      if (!returnButton.hasAttribute("data-map-reset")) host.querySelector("#journey-next-title")?.focus({ preventScroll: true });
       return;
     }
     const undo = target.closest("[data-journey-undo]") ? undoProgress : null;
@@ -984,6 +1033,7 @@
     if (meal ? !undo && (pendingMeal?.id !== id || status !== "skipped")
       : !travelIds().includes(id) || !["pending", "done", "skipped"].includes(status)) return;
     pausePlayback();
+    inspectMapStop = false;
     previewPosition = null;
     const saved = progress();
     saved[state.selectedDay] ||= {};
@@ -1003,6 +1053,7 @@
   host.addEventListener("input", (event) => {
     if (!event.target.matches("[data-player-slider]")) return;
     pausePlayback();
+    inspectMapStop = false;
     previewPosition = Number(event.target.value);
     paintPlayback();
   });
@@ -1028,7 +1079,6 @@
   }, 60000);
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) { pausePlayback(); paintPlayback(); }
-    else renderJourney();
   });
   window.HOKKAIDO_JOURNEY = { render: renderJourney };
   renderJourney();

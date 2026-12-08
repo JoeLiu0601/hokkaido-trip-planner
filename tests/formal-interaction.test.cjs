@@ -51,7 +51,7 @@ test('Undo restores the previous progress and refuses a different day or trip', 
   const state = { selectedDay: 1, plan: { 1: ['stop'], 2: ['other'] } };
   let tripKey = 'trip-a';
   const sandbox = {
-    state, undoProgress: null, previewPosition: null, feedback: '',
+    state, undoProgress: null, inspectMapStop: false, previewPosition: null, feedback: '',
     mealChoicesByDay: {},
     host: { addEventListener(type, handler) { click = handler; }, querySelector: () => null },
     pausePlayback() {}, progress: () => saved, progressKey: () => tripKey,
@@ -93,7 +93,7 @@ test('skipping and undoing an undecided meal only writes local progress', () => 
   const state = { selectedDay: 3, plan: { 3: ['otaru-canal', 'sandria-honten'] } };
   const saved = {};
   const sandbox = {
-    state, pendingMeal: meal, mealChoicesByDay: { 3: [meal] }, undoProgress: null, feedback: '', previewPosition: null,
+    state, pendingMeal: meal, inspectMapStop: false, mealChoicesByDay: { 3: [meal] }, undoProgress: null, feedback: '', previewPosition: null,
     host: { addEventListener(type, handler) { click = handler; }, querySelector: () => null },
     pausePlayback() {}, progress: () => saved, progressKey: () => 'test-trip', renderJourney() {},
     window: { localStorage: { setItem(key, value) { writes.push([key, JSON.parse(value)]); } } }

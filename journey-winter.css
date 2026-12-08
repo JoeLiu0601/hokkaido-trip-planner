@@ -35,35 +35,103 @@ body.winter-view-active {
 .winter-date { flex-shrink: 0; padding: 8px 10px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface); text-align: center; font-variant-numeric: tabular-nums; }
 .winter-date strong { display: block; color: var(--accent-2); font-size: 1.3rem; font-weight: 800; line-height: 1.15; }
 .winter-date span { display: block; margin-top: 4px; font-size: .68rem; color: var(--muted); }
-.winter-map-shell { margin-top: 0; border: 1px solid #d9ded5; border-radius: 20px; background: #fffdf8; box-shadow: 0 5px 20px #53666c07; }
-.winter-map-topline { display: flex; justify-content: space-between; gap: 10px; padding: 9px 13px; border-bottom: 1px solid #e7e8df; color: #607f87; font-size: .73rem; font-weight: 600; }
-.winter-map-topline > span:last-child { color: var(--muted); font-size: .6rem; align-self: center; }
-.winter-view-active .journey-winter-map { max-width: 580px; background: #f4f4eb; }
-.winter-road-base { fill: none; stroke: #fffdf7; stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; }
-.winter-view-active .journey-map-road { stroke: #b7c6c6; stroke-width: 2; stroke-dasharray: 3 6; }
-.winter-view-active .journey-map-trail { stroke: #dba684; stroke-width: 2.5; }
-.winter-stop circle { fill: #fffdf8; stroke: #9aadb0; stroke-width: 1.4; }
-.winter-stop > rect { fill: #fffdf8; stroke: #d0d9d4; stroke-width: 1; }
-.winter-stop-number { font: 700 10px sans-serif; fill: #4f6a70; }
-.winter-stop-label { font: 600 15px "Noto Sans TC","Microsoft JhengHei",sans-serif; fill: #526e77; }
+.winter-map-shell {
+  --route-board: #e7f0ef;
+  --route-casing: #fffdf7;
+  --route-line: #647e83;
+  --route-trail: #987024;
+  --route-label: #fffcf4;
+  --route-label-line: #94a9a8;
+  --route-ink: #233c46;
+  --route-secondary: #3d5a62;
+  --route-current: #29687b;
+  --route-next: #f3d489;
+  --route-next-line: #8d6223;
+  --route-done: #d4ead9;
+  --route-done-line: #3e6d52;
+  margin-top: 0;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--paper);
+}
+[data-planner-theme="dark"] .winter-map-shell {
+  --route-board: #263e49;
+  --route-casing: #203440;
+  --route-line: #9eb6bb;
+  --route-trail: #f2cb7d;
+  --route-label: #1c313c;
+  --route-label-line: #748f98;
+  --route-ink: #f2f9f8;
+  --route-secondary: #bad1d8;
+  --route-current: #a8dcec;
+  --route-next: #edcf86;
+  --route-next-line: #9e7738;
+  --route-done: #31574b;
+  --route-done-line: #a5d6b7;
+}
+.winter-view-active .journey-winter-map {
+  max-width: none;
+  background: var(--route-board);
+  border-top: 1px solid var(--line);
+}
+.winter-map-landscape { pointer-events: none; }
+[data-planner-theme="dark"] .winter-map-landscape { filter: brightness(.65) saturate(.72); opacity: .35; }
+.winter-map-topline {
+  display: flex; justify-content: space-between; align-items: start; gap: 12px;
+  padding: 12px 14px; border-bottom: 1px solid var(--line);
+  color: var(--text); font-size: .9rem; font-weight: 700; overflow-wrap: anywhere;
+}
+.winter-map-topline > span:last-child { flex: none; color: var(--muted); font-size: .75rem; font-weight: 500; }
+.winter-road-base { fill: none; stroke: var(--route-casing); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+.winter-view-active .journey-map-road { stroke: var(--route-line); stroke-width: 2; stroke-dasharray: 3 5; }
+.winter-view-active .journey-map-trail { stroke: var(--route-trail); stroke-width: 3; stroke-linecap: round; }
+.winter-stop .winter-stop-halo { display: none; fill: none; stroke: var(--route-current); stroke-width: 2; }
+.winter-stop.is-preview .winter-stop-halo { display: block; }
+.winter-stop > rect, .winter-map-shell .winter-stop .winter-stop-pin { fill: var(--route-label); stroke: var(--route-label-line); stroke-width: 1.4; }
+.winter-map-shell .winter-stop.is-next .winter-stop-pin, .winter-stop.is-next > rect { fill: var(--route-next); stroke: var(--route-next-line); }
+.winter-map-shell .winter-stop.is-done .winter-stop-pin, .winter-stop.is-done > rect { fill: var(--route-done); stroke: var(--route-done-line); }
+.winter-stop.is-skipped > rect { stroke-dasharray: 4 3; }
+.winter-stop-number { font: 800 11px sans-serif; fill: var(--route-ink); }
+.winter-stop-label { font: 700 15px "Noto Sans TC","Microsoft JhengHei",sans-serif; fill: var(--route-ink); }
 .winter-stop-label.is-day-one { font-size: 14px; }
-.winter-stop-time { font: 650 12px "Noto Sans TC","Microsoft JhengHei",sans-serif; fill: #465d65; }
-.journey-winter-map [data-preview-stop]:focus-visible .winter-stop > rect { stroke: #795320; stroke-width: 3; }
-.winter-stop.is-preview circle, .winter-stop.is-next circle { fill: #f6df9e; stroke: #c49f56; stroke-width: 2; }
-.winter-stop.is-preview > rect { fill: #f8e7b9; stroke: #d5b66d; }
-.winter-stop.is-done > rect { fill: #e3efe7; }
-.winter-view-active .journey-playback { padding: 10px 14px; border-top: 1px solid #e3e7df; background: #fffdf9; }
-.winter-view-active .journey-playback-caption > strong { color: #6b8d97; font-size: 1.3rem; font-weight: 600; }
-.winter-view-active .journey-playback-caption > span { color: var(--muted); font-size: .8rem; }
-.winter-view-active .journey-playback-controls { margin-block: 5px 0; }
-.winter-view-active .journey-playback-controls button { color: #6d5b32; background: #f4d78e; border-color: #e6cc8f; }
-.winter-view-active .journey-playback-controls [data-player-speed] { color: var(--muted); background: #f4f4ed; border-color: #e2e5da; }
-.winter-view-active .journey-playback-controls input::-webkit-slider-runnable-track { height: 5px; background: linear-gradient(to right, #91b7c1 var(--playback-fill), #e4e9e4 var(--playback-fill)); }
-.winter-view-active .journey-playback-controls input::-webkit-slider-thumb { width: 19px; height: 19px; margin-top: -7px; background: #8eb6c0; border-color: #fffdf8; box-shadow: 0 0 0 1px #8eb6c0; }
-.winter-view-active .journey-playback-controls input::-moz-range-track { background: #e4e9e4; }
-.winter-view-active .journey-playback-controls input::-moz-range-progress,.winter-view-active .journey-playback-controls input::-moz-range-thumb { background: #91b7c1; }
-.winter-view-active .journey-playback-footer { font-size: .63rem; color: #98a4a2; }
-.winter-view-active .journey-playback-footer button { font-size: .67rem; color: #6d969f; }
+.winter-stop-time { font: 650 12px "Noto Sans TC","Microsoft JhengHei",sans-serif; fill: var(--route-secondary); }
+.winter-stop.is-next :is(.winter-stop-label,.winter-stop-number,.winter-stop-time) { fill: #3d2e14; }
+.winter-stop.is-preview > rect, .journey-winter-map [data-preview-stop]:focus-visible .winter-stop > rect { stroke: var(--route-current); stroke-width: 2.5; }
+.winter-map-shell .journey-playback {
+  padding: 12px 14px 10px; border: 0; background: var(--paper);
+}
+.winter-map-shell .journey-playback-caption { align-items: center; }
+.winter-map-shell .journey-playback-caption > strong {
+  padding: 4px 7px; border-radius: 6px; background: var(--surface);
+  color: var(--accent-2); font-size: .95rem; font-weight: 800;
+}
+.winter-map-shell .journey-playback-caption > span { color: var(--text); font-size: .9rem; font-weight: 700; }
+.winter-map-shell .journey-playback-controls { margin: 6px 0 4px; }
+.winter-map-shell .journey-playback-controls button {
+  border-radius: 12px; color: var(--trip-action-ink); background: var(--trip-action); border-color: transparent;
+}
+.winter-map-shell .journey-playback-controls [data-player-speed] { color: var(--text); background: var(--surface); border-color: var(--line); }
+.winter-map-shell .journey-playback-controls input { background: transparent; border: 0; }
+.winter-map-shell .journey-playback-controls input::-webkit-slider-runnable-track { height: 6px; background: linear-gradient(to right, var(--accent-2) var(--playback-fill), var(--line) var(--playback-fill)); }
+.winter-map-shell .journey-playback-controls input::-webkit-slider-thumb { width: 22px; height: 22px; margin-top: -8px; background: var(--accent-2); border-color: var(--paper); box-shadow: 0 0 0 1px var(--accent-2); }
+.winter-map-shell .journey-playback-controls input::-moz-range-track { background: var(--line); }
+.winter-map-shell .journey-playback-controls input::-moz-range-progress,
+.winter-map-shell .journey-playback-controls input::-moz-range-thumb { background: var(--accent-2); }
+.winter-map-actions { display: flex; flex-wrap: wrap; gap: 4px 10px; }
+.winter-map-actions button, .winter-route-shortcut {
+  min-height: 44px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 9px;
+  background: var(--surface); color: var(--text); font: inherit; font-size: .8rem; font-weight: 700;
+  text-decoration: none; cursor: pointer;
+}
+.winter-map-actions button:disabled { color: var(--muted); font-weight: 500; background: transparent; cursor: default; }
+.winter-map-legend {
+  display: flex; flex-wrap: wrap; gap: 6px 15px; padding: 0 14px 10px;
+  color: var(--muted); font-size: .76rem;
+}
+.winter-map-key { display: inline-flex; align-items: center; gap: 6px; }
+.winter-map-key::before { content: ""; width: 10px; height: 10px; border: 2px solid var(--route-current); border-radius: 50%; }
+.winter-map-key.is-next::before { border-color: var(--route-next-line); background: var(--route-next); }
+.winter-map-key.is-done::before { border-color: var(--route-done-line); background: var(--route-done); }
 .winter-focus-card { margin-top: 14px; padding: 17px 18px; border: 1px solid #dce1d6; border-radius: 18px; background: #fffdf8; box-shadow: 0 4px 15px #546b7305; }
 .winter-focus-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 5px 12px; }
 .winter-focus-eyebrow { color: #826a3d; font-size: .68rem; letter-spacing: .04em; font-weight: 700; }
@@ -92,7 +160,8 @@ body.winter-view-active {
 .winter-pals-row img { object-fit: contain; }
 .winter-day-progress { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: baseline; gap: 7px 10px; margin: 16px 0 8px; color: var(--muted); font-size: .78rem; }
 .winter-day-progress strong { color: var(--text); font-variant-numeric: tabular-nums; }
-.winter-day-progress small { grid-area: 1 / 2; font-size: .72rem; }
+.winter-day-progress small { grid-area: 3 / 1 / 4 / -1; font-size: .72rem; }
+.winter-route-shortcut { grid-area: 1 / 2; display: inline-flex; align-items: center; gap: 8px; justify-self: end; }
 .winter-day-progress progress { grid-column: 1 / -1; width: 100%; height: 6px; appearance: none; overflow: hidden; border: 0; border-radius: 999px; background: var(--surface); color: var(--accent-2); }
 .winter-day-progress progress::-webkit-progress-bar { background: var(--surface); }
 .winter-day-progress progress::-webkit-progress-value { border-radius: 999px; background: var(--accent-2); }
@@ -221,10 +290,6 @@ body.winter-view-active[data-planner-theme="dark"] {
 .winter-view-active .winter-map-topline { color: var(--text); background: var(--paper); border-color: var(--line); font-size: .9rem; font-weight: 700; }
 .winter-view-active .winter-map-topline > span:first-child { color: var(--text); font-weight: 700; }
 .winter-view-active .winter-map-topline > span:last-child { color: var(--muted); font-size: .72rem; }
-.winter-view-active .journey-playback { background: var(--paper); border-color: var(--line); }
-.winter-view-active .journey-playback-caption > strong { color: var(--accent-2); }
-.winter-view-active .journey-playback-caption > span { color: var(--text); font-size: .88rem; }
-.winter-view-active .journey-playback-controls [data-player-speed] { color: var(--text); background: var(--surface); border-color: var(--line); }
 .winter-view-active .winter-pals-row button { color: var(--muted); border-color: var(--line); font-size: .8rem; }
 .winter-view-active .winter-pals-row button[aria-pressed=true] { color: var(--text); background: var(--surface); }
 .winter-view-active .journey-timeline-section > h3,.winter-view-active .journey-stop summary > strong { color: var(--text); }
@@ -245,8 +310,6 @@ body.winter-view-active[data-planner-theme="dark"] {
 .winter-view-active .meal-tag-booked { color: var(--accent-3); }
 .winter-view-active .small-button.alt.meal-clear { color: var(--text); }
 .winter-view-active .undo-toast { background: var(--paper); color: var(--text); border-color: var(--line); }
-.winter-view-active .winter-stop-label { fill: #2c4855; }
-.winter-view-active .winter-stop-number { fill: #2c4855; }
 .winter-view-active .journey-overview-map { background: var(--paper); border-color: var(--line); }
 .day-tabs-controls { display: grid; grid-template-columns: 44px minmax(0,1fr) 44px; align-items: center; gap: 6px; min-width: 0; }
 .day-tabs-controls > button { display: grid; place-items: center; min-height: 44px; width: 44px; padding: 0; border: 1px solid var(--line); border-radius: 10px; color: var(--text); background: var(--paper); font: inherit; font-size: 1.6rem; cursor: pointer; }
@@ -366,7 +429,7 @@ body.winter-view-active[data-planner-theme="dark"] {
 .winter-view-active .journey-stop.is-skipped summary { opacity: 1; }
 .winter-view-active .journey-stop.is-skipped summary > strong { color: var(--muted); }
 .winter-view-active .journey-stop > details > summary::after { top: 50%; transform: translateY(-50%); }
-.winter-view-active .winter-route-details { border: 1px solid var(--line); border-radius: 14px; background: var(--paper); margin: 16px 0; padding: 0 12px; }
+.winter-view-active .winter-route-details { border: 1px solid var(--line); border-radius: 14px; background: var(--paper); margin: 16px 0; padding: 0 8px 8px; scroll-margin-top: 130px; }
 .winter-view-active .winter-route-details > summary { font-size: .85rem; }
 @media (max-width: 640px) {
   .winter-view-active .winter-nav-title { font-size: .83rem; }

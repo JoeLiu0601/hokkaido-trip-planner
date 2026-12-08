@@ -31,7 +31,7 @@ function setup(times = {}, timingApplicable = () => true) {
     + section(journey, '  function winterFocusCardHtml(', '  function focusCardHtml(')
     + section(journey, '  function nextMealChoice(', '  function durationText(')
     + section(journey, '  function renderOverview(', '  function setMode(')
-    + '\nlet mode = "travel", progressContext = "", playbackContext = "", feedback = "", focusedCardKey = "", undoProgress = null, pendingMeal = null;'
+    + '\nlet mode = "travel", inspectMapStop = false, progressContext = "", playbackContext = "", feedback = "", focusedCardKey = "", undoProgress = null, pendingMeal = null;'
     + section(journey, '  function renderJourney()', '  switchButtons.forEach((button) => button.addEventListener')
     + '\n({buildPlan, dayDepartures, dayOneTimingDraft, dayEightDraft: dailyTimingDrafts[8], nextPlaybackStop, playbackPosition, routeGeometry, travelIds, travelTiming, nextMealChoice,'
     + 'start(day, ids) { state.selectedDay = day; playback = createPlayback(ids); previewPosition = null; return playback; },'
@@ -76,7 +76,7 @@ test('formal daily views render every day without trial blocks and keep tools co
     const html = r.travel(day);
     assert.match(html, /今天這樣走/);
     assert.doesNotMatch(html, /journey-day-timing-title|初步試排/);
-    assert.match(html, /<details class="winter-route-details">/);
+    assert.match(html, /<details class="winter-route-details" id="day-route-map">/);
     assert.ok(html.indexOf('journey-timeline-section') < html.indexOf('winter-route-details'));
     assert.equal(html.includes('airport-bus-quick'), day === 10);
   }

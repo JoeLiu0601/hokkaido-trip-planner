@@ -950,7 +950,7 @@ const spots = [
     season: ["winter"],
     time: "1.5h",
     best: "北海道海鮮、函館站前、還車後步行用餐",
-    desc: "位在函館站前 Kiralis 地下 1 樓的根室花まる，適合還車後、回飯店前後吃壽司。可作為函館晚餐備選；不接受座位預約，採店頭抽號，候位時間另計。跨年特別營業仍需確認。",
+    desc: "位在函館站前 Kiralis 地下 1 樓的根室花まる，適合還車後、回飯店前後吃壽司。可作為 12/30 函館晚餐備選，現場取號。官方年末班表列 12/31 僅取預訂外帶，2027/1/1–1/2 休店。",
     highlight: "函館站前壽司"
   },
   {
@@ -2193,12 +2193,12 @@ const spotLogistics = {
     access: "函館站前，適合和函館朝市、搭車或回飯店前後串在一起"
   },
   "hanamaru-kiralis-hakodate": {
-    hours: "官方一般 11:00–22:00（L.O. 21:45），不定休；12/30–2027/1/1 特別營業尚未確認",
+    hours: "一般 11:00–22:00（最後點餐 21:45）；官方 12/30 為 11:00–21:00，12/31 僅取預訂外帶，2027/1/1–1/2 休店",
     access: "地址：函館市若松町20-1 キラリス函館 B1F，函館站前、La’gent Stay 周邊可步行前往。電話 0138-24-0870；不接受座位預約，店頭一般 10:00 起取號，可掃 QR 查看候位；全員到齊才入座，叫號後超過 15 分鐘未到需重新取號",
     infoUrl: "https://www.sushi-hanamaru.com/store/details/s16.html",
     foodUrl: "https://www.threads.com/@hokkaido_mr.open/post/DQO8jDZD4l6",
     foodUrlLabel: "Threads 函館用餐分享",
-    checkedAt: "2026/10/29"
+    checkedAt: "2026/12/9"
   },
   "hokkaido-shikisai-hakodate": {
     hours: "常見 07:00-20:00；站內個別專櫃可能較早結束，年末年始請確認公告",
@@ -3541,7 +3541,7 @@ function dayTenMorningBackupHtml(day, spotId) {
     <li><p><strong>09:15–10:00｜整理、退房，帶行李到車站</strong><br>帶齊全部行李，步行到旁邊的 JR 函館站。</p></li>
     <li><p><strong>10:00–11:00｜函館站內逛街、補買伴手禮</strong><br>以 1F 北海道四季彩館與站內甜點專櫃為主，先留約 45–60 分鐘。四季彩館現行一般 07:00–20:00，其他專櫃各自營業；2027/1/1 調整仍待確認，不保證全店開門。</p><a class="small-button map-link" href="${escapeHtml(stationUrl)}" target="_blank" rel="noopener noreferrer">步行到函館站・站內採買</a></li>
     <li><p><strong>11:00–12:00｜站內午餐／休息</strong><br>2F あじさい可吃函館鹽味拉麵，一般 10:00–19:30 最後點餐；2F「食の宝庫 北海道」有定食、蕎麥／烏龍麵與道產料理，一般 11:00–21:00。2027 元旦實際營業均待確認。</p><a class="small-button map-link" href="https://ajisai.tv/shop/" target="_blank" rel="noopener noreferrer">あじさい官方資訊</a><a class="small-button map-link" href="https://www.hkiosk.co.jp/shop/shokunohouko-hokkaido/" target="_blank" rel="noopener noreferrer">食の宝庫 北海道官方資訊</a></li>
-    <li><p><strong>附近壽司備選｜根室花まる キラリス函館店</strong><br>車站對面 KIRARIS 地下 1F，需帶行李過街；一般 11:00–22:00（L.O. 21:45），不接受座位預約，現場取號。只在元旦有開且能於 12:30 前吃完時考慮；候位太久就回站內用餐。</p><a class="small-button map-link" href="https://www.sushi-hanamaru.com/store/details/s16.html" target="_blank" rel="noopener noreferrer">花まる分店資訊與候位</a></li>
+    <li><p><strong>站內餐廳客滿或未開｜7-Eleven</strong><br>JR 函館站內店官方列 2027/1/1 起 06:30–22:00。可直接買便當或飯糰，吃完再往 11 號站牌。</p><a class="small-button map-link" href="https://www.hkiosk.co.jp/shop/7-11-hokkaido-st-hakodate/" target="_blank" rel="noopener noreferrer">站內 7-Eleven 營業資訊</a></li>
     <li><p><strong>12:00–13:00｜補買、休息與整理行李</strong><br>補齊紀念品和禮物，13:00 前結帳並整理好行李，再到站前巴士總站 11 號乘車處；13:10 前到站候車。</p></li></ol>
     <div class="day-six-timetable"><p>${escapeHtml(dayTenTimingDraft["hakodate-station-airport-bus"].note)}站內店家沒開就休息或吃備餐，維持約 14:10 進國際線的目標。</p><a class="small-button map-link" href="https://www.hkiosk.co.jp/shop/hokkaido-shikisaikan-jrhakodate/" target="_blank" rel="noopener noreferrer">四季彩館官方店家資訊</a></div>
   </details>`;
@@ -6417,8 +6417,6 @@ function renderPrintReport() {
       const daySpots = (state.plan[day] || []).map((id) => spotById(id)).filter(Boolean);
       const dayAreas = [...new Set(daySpots.map((spot) => spot.area))];
       const hotel = getAccommodationForDay(day);
-      const meals = state.mealPlan[day] || {};
-
       const stopsHtml = daySpots.length
         ? daySpots
             .map((spot, spotIndex) => {
@@ -6442,25 +6440,6 @@ function renderPrintReport() {
             .join("")
         : `<li class="print-empty">尚未安排景點</li>`;
 
-      const mealsHtml = getMealSlotsForDay(day)
-        .map((slot) => {
-          const entry = meals[slot.id] || createMealEntry(slot.id);
-          const primary = spotById(entry.primaryId);
-          const backup = spotById(entry.backupId);
-          const details = [
-            primary?.name || "尚未安排",
-            backup ? `備選：${backup.name}` : "",
-            entry.note || ""
-          ].filter(Boolean);
-          return `
-            <div class="print-meal">
-              <strong>${escapeHtml(slot.label)} ${escapeHtml(entry.time || slot.defaultTime)}</strong>
-              <span>${escapeHtml(details.join(" · "))}</span>
-            </div>
-          `;
-        })
-        .join("");
-
       return `
         <article class="print-day">
           <header class="print-day-head">
@@ -6475,10 +6454,6 @@ function renderPrintReport() {
           <ol class="print-stop-list">${stopsHtml}</ol>
 
           <section class="print-day-footer">
-            <div class="print-meals">
-              <h3>餐食安排</h3>
-              ${mealsHtml || `<p>當日無餐食欄位</p>`}
-            </div>
             <div class="print-night">
               <h3>${hotel ? "今晚住宿" : "當日安排"}</h3>
               <strong>${hotel ? escapeHtml(hotel.name) : "函館機場返程"}</strong>
