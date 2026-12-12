@@ -258,6 +258,9 @@
 
   function timingText(spot) {
     const timing = travelTiming(spot.id);
+    if (state.selectedDay === 5 && ["unagi-nakajima", "tokuju-n-place"].includes(spot.id)) {
+      return (spot.id === "unagi-nakajima" ? "11:30" : "17:30") + " · 已訂位";
+    }
     return timing ? `${timing.time}${timing.optional ? "" : " · 預估"}` : `${durationText(spot)} · 時段待估`;
   }
 
@@ -581,7 +584,7 @@
       "apa-sapporo-susukino-ekinishi": "APA 入住", "lagent-hakodate-ekimae": "函館入住",
       "toya-kohan-tei": "洞爺湖入住", "hakodate-station-airport-bus": "機場巴士",
       "sapporo-beer-museum": "啤酒博物館", "toriton-kita8": "Toriton 壽司", "muroran-hakucho-bridge-view": "白鳥大橋",
-      "lucky-pierrot-goryokaku": "小丑漢堡", "shiroi-koibito-park": "白色戀人公園",
+      "lucky-pierrot-goryokaku": "小丑漢堡", "shiroi-koibito-park": "白色戀人公園", "tokuju-n-place": "德壽圓山店", "maruyama-class": "圓山商場",
       "kamifurano-mansaku": "まん作蕎麥麵", "otaru-new-sanko": "ニュー三幸", "otaru-chiikawa": "吉伊卡哇", "otaru-gunjo-sui": "群青・翠",
       "sapporo-fushimi-inari": "札幌伏見稻荷",
       "daimaru-sapporo": "大丸／寶可夢", "pokemon-center-sapporo": "寶可夢中心", "cocono-susukino": "COCONO", "stellar-place": "Stellar Place",
@@ -678,7 +681,7 @@
 
   function timelineHtml(ids, nextId) {
     const lunchIndex = state.selectedDay === 3 ? getDayThreeLunchInsertionIndex(ids) : getDayTwoLunchInsertionIndex(ids);
-    const dinnerIndex = getDayDinnerInsertionIndex(ids);
+    const dinnerIndex = state.selectedDay === 5 && ids.includes("tokuju-n-place") ? -1 : getDayDinnerInsertionIndex(ids);
     const lunchHtml = () => `<li class="journey-lunch-choice" data-journey-meal="午餐">${state.selectedDay === 3 ? dayThreeLunchOptionsHtml() : dayTwoLunchOptionsHtml()}</li>`;
     const dinnerHtml = () => `<li class="journey-lunch-choice" data-journey-meal="晚餐">${dayDinnerOptionsHtml()}</li>`;
     return ids.map((id, index) => `${index === lunchIndex ? lunchHtml() : ""}${index === dinnerIndex ? dinnerHtml() : ""}${stopHtml(id, index, nextId)}`).join("")

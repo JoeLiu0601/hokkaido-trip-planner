@@ -7,7 +7,7 @@ const spots = [
     season: ["winter"],
     time: "0.5–1h",
     best: "食品超市、雜貨美妝、餐廳、NIKKA看板拍照",
-    desc: "薄野路口的複合商場，南北線すすきの站5號出口直結。B2超市、B1食品、1–2F雜貨美妝，3–4F餐飲；2–3F戶外廣場可看NIKKA看板，冬天依現場開放與路況使用。一般 B2–2F 10:00–21:00、3F 11:00–23:00、4F 11:00–24:00，依各店與年末公告。適合與狸小路順逛、吃飯或室內暖身，先留30–60分鐘。D5可回APA、吃完晚餐後再來，與狸小路擇一或各縮短；購物樓層一般21:00結束，想逛店要先來。D6若改看藻岩山，優先保留18:00出發上山，不額外加長購物。",
+    desc: "薄野路口的複合商場，南北線すすきの站5號出口直結。B2超市、B1食品、1–2F雜貨美妝，3–4F餐飲；2–3F戶外廣場可看NIKKA看板，冬天依現場開放與路況使用。一般 B2–2F 10:00–21:00、3F 11:00–23:00、4F 11:00–24:00，依各店與年末公告。適合與狸小路順逛、吃飯或室內暖身，先留30–60分鐘。與狸小路擇一或各縮短；購物樓層一般21:00結束，想逛店要先來。D6若改看藻岩山，優先保留18:00出發上山，不額外加長購物。",
     highlight: "薄野站直結・札幌逛街備選"
   },
   {
@@ -302,9 +302,9 @@ const spots = [
     area: "札幌",
     type: "神社散步",
     season: ["winter"],
-    time: "1.5h",
+    time: "2h",
     best: "買梅酒「神宮の梅」與御守、參拜看雪景",
-    desc: "D3 提醒：記得買梅酒「神宮の梅」＋御守。08:45 抵達後先參拜或拍照，09:00 授與所開門後再買。梅酒供應與每人限量以神宮當天公告為準。",
+    desc: "D3 提醒：記得買梅酒「神宮の梅」＋御守。08:00 抵達後先參拜或拍照，09:00 授與所開門後再買。梅酒供應與每人限量以神宮當天公告為準。",
     highlight: "D3 買梅酒＋御守"
   },
   {
@@ -326,7 +326,7 @@ const spots = [
     season: ["winter"],
     time: "2h",
     best: "甜點、拍照、伴手禮",
-    desc: "D5 搭地鐵到宮の沢，從 5 號出口步行到園區。2026/12/1–2027/3/31 免費庭院點燈 16:00–19:00，付費區最後入場 16:30。逛完搭地鐵回 APA。",
+    desc: "D5 搭地鐵到宮の沢，從 5 號出口步行到園區。2026/12/1–2027/3/31 免費庭院點燈 16:00–19:00，付費區最後入場 16:30。離園後從宮の沢站搭東西線往新さっぽろ。",
     highlight: "甜點代表"
   },
   {
@@ -425,7 +425,7 @@ const spots = [
     season: ["winter"],
     time: "約 75 分鐘",
     best: "中央草坪、克拉克像、古河講堂外觀",
-    desc: "D5 鰻魚飯後搭南北線到北12条。從北13条門進校園，沿主路往南走，經古河講堂外觀、克拉克像與中央草坪。14:40 左右離開校園，回北12条搭地鐵去白色戀人公園看 16:00 點燈。",
+    desc: "D5 鰻魚飯後搭南北線到北12条。從北13条門進校園，沿主路往南走，經古河講堂外觀、克拉克像與中央草坪。校園散步後回北12条搭地鐵去白色戀人公園看 16:00 點燈。",
     highlight: "校園雪景"
   },
   {
@@ -749,8 +749,8 @@ const spots = [
     season: ["winter"],
     time: "1h",
     best: "有頂棚商店街、藥妝、伴手禮、餐飲",
-    desc: "札幌市中心的有頂棚商店街，1–7 丁目延伸約 900 公尺，可逛藥妝、伴手禮、生活雜貨與餐飲。D5 白色戀人後搭地鐵回 APA，吃完晚餐再步行來晃，先以 3–5 丁目為主、抓約 1 小時；也可順逛唐吉訶德。各店開關門不同，晚餐後以仍有營業的店為主，不代表全街 24 小時營業。",
-    highlight: "D5 晚餐後散步"
+    desc: "札幌市中心的有頂棚商店街，1–7 丁目延伸約 900 公尺，可逛藥妝、伴手禮、生活雜貨與餐飲。回 APA 停好車，晚餐後再步行來晃，先以 3–5 丁目為主、抓約 1 小時；也可順逛唐吉訶德。各店開關門不同，晚餐後以仍有營業的店為主，不代表全街 24 小時營業。",
+    highlight: "薄野晚餐後散步"
   },
 
   // 札幌美食
@@ -762,7 +762,7 @@ const spots = [
     season: ["winter"],
     time: "20–30 分鐘",
     best: "雙蛋三明治、外帶早餐、宵夜",
-    desc: "札幌老字號外帶三明治店，雙蛋三明治是人氣口味。D3 從小樽回札幌後來買，作為 D4 06:30 出發前的早餐；採買先留 20–30 分鐘，買完回 APA，依包裝標示冷藏並確認食用期限。一般 24 小時營業；札幌官方觀光頁列 12/31–1/2 休息，今年年末安排仍請行前確認。",
+    desc: "札幌老字號外帶三明治店，雙蛋三明治是人氣口味。D3 從小樽回札幌後來買，作為 D4 07:00 出發前的早餐；採買先留 20–30 分鐘，買完回 APA，依包裝標示冷藏並確認食用期限。一般 24 小時營業；札幌官方觀光頁列 12/31–1/2 休息，今年年末安排仍請行前確認。",
     highlight: "D3 採買 D4 早餐"
   },
   {
@@ -821,6 +821,28 @@ const spots = [
     highlight: "薄野聚餐備選"
   },
   {
+    id: "tokuju-n-place",
+    name: "德壽 N-place（圓山店）",
+    area: "札幌",
+    type: "燒肉",
+    season: ["winter"],
+    time: "1.5h",
+    best: "12/27 17:30 已訂位・4 人",
+    desc: "17:20 到 MARUYAMA CLASS 3F，出示 Google 確認信。12/27 日本時間 17:30 已訂 4 人桌席。主打白老和牛，想避開羊肉可單點。若無法赴約，確認信要求至少提前 72 小時取消。",
+    highlight: "17:30 已訂位"
+  },
+  {
+    id: "maruyama-class",
+    name: "MARUYAMA CLASS 圓山商場",
+    area: "札幌",
+    type: "購物中心",
+    season: ["winter"],
+    time: "1.5h",
+    best: "晚餐後逛街、MaxValu 超市",
+    desc: "晚餐後直接下樓，先逛 20:00 打烊的商店，再到 1F MaxValu 補買早餐。若用餐較久就直接去超市，從地下通道回圓山公園站。",
+    highlight: "德壽同棟"
+  },
+  {
     id: "totori-honten",
     name: "トトリ 本店（燒肉／冷麵）",
     area: "札幌",
@@ -828,7 +850,7 @@ const spots = [
     season: ["winter"],
     time: "1.5h",
     best: "和牛、サガリ、牛舌、冷麵、薄野晚餐",
-    desc: "D5 晚餐暫定 19:30，四人尚未訂位。從白色戀人公園搭地鐵回薄野，餐廳就在 APA 附近。全席禁菸、店內無吸菸室，可自己烤和牛、牛舌與サガリ，最後搭配盛岡冷麵。食べログ燒肉 EAST 百名店 2026 入選。",
+    desc: "薄野燒肉備選。從白色戀人公園搭地鐵回薄野，餐廳就在 APA 附近。全席禁菸、店內無吸菸室，可自己烤和牛、牛舌與サガリ，最後搭配盛岡冷麵。食べログ燒肉 EAST 百名店 2026 入選。",
     highlight: "札幌燒肉必吃"
   },
   {
@@ -894,7 +916,7 @@ const spots = [
     season: ["winter"],
     time: "1.5h",
     best: "北海道海鮮、迴轉壽司、人氣排隊店",
-    desc: "D6 第一站。以 10:45 到店為目標，11:00 開門，現場依店員指示候位。午餐抓到 12:30，排隊久就縮短後面的 Stellar Place。",
+    desc: "D6 第一站。10:00–10:15 抵達，依現場指示候位。11:00 開門，入座後留滿 1 小時，估 12:00 吃完，排隊久就縮短後面的 Stellar Place。",
     highlight: "排隊名店"
   },
   {
@@ -1093,9 +1115,9 @@ const spots = [
     area: "札幌",
     type: "神社參拜",
     season: ["winter"],
-    time: "0.33h",
+    time: "0.17h",
     best: "順路買御守",
-    desc: "D3 往小樽途中短停，只去授與所買御守。含停車後步行與購買先留約 20 分鐘，買完就出發。",
+    desc: "D3 往小樽途中短停，只去授與所買御守。停車後先留 10 分鐘購買，買完就出發。",
     highlight: "D3 只買御守"
   },
   {
@@ -1427,8 +1449,8 @@ const winterTemplate = {
     "unagi-nakajima",
     "hokkaido-university",
     "shiroi-koibito-park",
-    "totori-honten",
-    "tanukikoji-shopping-street"
+    "tokuju-n-place",
+    "maruyama-class"
   ],
   "6": [
     "toriton-kita8",
@@ -1482,7 +1504,7 @@ const tripDates = ["12/23", "12/24", "12/25", "12/26", "12/27", "12/28", "12/29"
 const dayTwoLunchIds = ["kamifurano-marumasu", "kamifurano-mansaku"];
 const dayThreeLunchIds = ["wakadori-naruto-honten", "otaru-takeda", "otaru-new-sanko"];
 const dayThreeDinnerIds = ["otaru-iso", "otaru-waraku-sushi"];
-const dayFiveDinnerIds = ["totori-honten", "tokuju-k-place", "tamura-odori-bisse", "gourmands-ito"];
+const dayFiveDinnerIds = ["tokuju-n-place", "totori-honten", "tokuju-k-place", "tamura-odori-bisse", "gourmands-ito"];
 const dayFourOptionalStopIds = ["muroran-hakucho-bridge-view", "happiness-bell"];
 const dayTenBusTarget = { departure: "13:30", arrival: "13:50", label: "首選" };
 const dayTenBusTime = `${dayTenBusTarget.departure}–${dayTenBusTarget.arrival}`;
@@ -1501,10 +1523,10 @@ const dayTenBusTimetable = {
 const daySummaries = {
   "1": "11:00 抵達新千歲機場，入境後留約 1 小時逛機場，再接駁取車前往旭川。先規劃約 17:45 入住、18:15 採買雪靴、19:15 到平和通找晚餐；常磐公園與上川神社保留為彈性選項，晚到或疲累就略過。 飯店後新增白金青池點燈為可略過的開車支線；12 月 16:30–21:00 點燈，但原入住規劃約 18:15 才能離開，17:00 通常趕不上，晚去須另排採買與晚餐。",
   "2": "旭川退房後先到美瑛神社，再經日之出公園與上富良野午餐，約 15:00 到精靈露臺，留到天黑看木屋燈景。午餐在まん作現場候位。晚餐可選くまげら、唯我獨尊，或到 Lawson 買輕食後直接經芦別回札幌 APA。餐廳方案原估約 18:30 出發、22:00 入住；選輕食可提早離開，抵達仍依當晚路況。大通與薄野留作彈性備選。",
-  "3": "07:45 從 APA 出發，先到北海道神宮參拜、買梅酒與御守，再到手稻神社買御守。約 11:25 小樽午餐。大正硝子館後步行至吉伊卡哇，13:20–14:05 是預留時段，入店以整理券為準。逛完接 LeTAO、童話十字路、群青・翠，17:05 到天狗山。下山後逛運河、吃飯，再回札幌到 Sandria 買 D4 早餐。",
-  "4": "06:30 從 APA 出發，逛登別地獄谷，在溫泉街閻魔堂附近自選午餐，再直接開到藻岩山纜車山麓站。等天黑看夜景，下山後回 APA 停車、吃晚餐。",
-  "5": "中島公園 11:00 離開，11:20 到うなぎ仲じま，11:30 用餐（已訂位）。餐後搭南北線到北12条，在北海道大學校園散步。14:40 左右離開校園，經大通轉東西線到白色戀人公園，16:00–18:00 看燈。回程在大通轉南北線到薄野，19:30 暫定飯店旁的トトリ本店燒肉，晚餐後有空再逛狸小路。",
-  "6": "09:50 從 APA 走去搭東豐線，目標 10:45 到 Toriton 候位。午餐後步行逛啤酒博物館與 Ario，搭 JR 從苗穗到札幌。大丸與 8F 寶可夢中心一起逛，Stellar Place 有空再逛，接著走地下通道到大通、沿 Pole Town 往薄野。晚餐後步行回 APA。",
+  "3": "07:00 從 APA 出發，08:00 到北海道神宮，買梅酒與御守。10:00 離開，10:40 到手稻神社買御守，10:50 直奔小樽。約 11:40 小樽午餐。大正硝子館後步行至吉伊卡哇，13:20–14:05 是預留時段，入店以整理券為準。逛完接 LeTAO、童話十字路、群青・翠，17:05 到天狗山。下山後逛運河、吃飯，再回札幌到 Sandria 買 D4 早餐。",
+  "4": "07:00 從 APA 出發，09:40 到登別地獄谷，在溫泉街閻魔堂附近自選午餐，再直接開到藻岩山纜車山麓站。等天黑看夜景，下山後回 APA 停車，晚餐後可逛狸小路。",
+  "5": "10:00 從 APA 出發，10:20 到中島公園，11:00 離開，11:20 到うなぎ仲じま，11:30 用餐（已訂位）。餐後搭南北線到北12条，在北海道大學校園散步。14:15 離開北大，16:00 看燈、16:40 離開白色戀人公園。搭東西線直達円山公園，17:30 德壽 N-place 已訂 4 人。飯後逛圓山商場與超市。",
+  "6": "09:10 從 APA 走去搭東豐線，10:00–10:15 到 Toriton 候位。11:00 開門，入座後吃約 1 小時，搭 12:09 或 12:39 東63 到 Ario 站，先參觀啤酒博物館再逛商場，搭 JR 從苗穗到札幌。大丸與 8F 寶可夢中心一起逛，Stellar Place 有空再逛，接著走地下通道到大通、沿 Pole Town 往薄野。晚餐後步行回 APA。",
   "7": "約07:00從札幌APA退房出發，冬季含休息先抓約3小時、約10:00到真狩村；多出的時間留給休息與羊蹄山短拍，午餐仍等11:30後供餐。午餐後經SAIRO展望台到洞爺湖，15:15左右入住Toya Kohan Tei；不安排火口，下午留給泡湯與休息。車程為冬季估計。",
   "8": "07:00 從洞爺湖出發，約10:45到函館飯店寄行李、加油還車，再吃函館站前小丑漢堡，搭市電去五稜郭。公園有餘裕才短逛；15:30到塔購票、16:00–17:30看日景轉夜景，之後到對面的回轉壽司旬花吃晚餐，約20:05回飯店入住。湖畔亭早餐07:00開始，這版自備；車程與候餐皆為估計。",
   "9": "原主線 09:30 從 La'gent Stay 函館站前出發，八幡坂與金森後提早上函館山；晚餐後回飯店休息。若 D8 沒逛五稜郭公園，可視當天狀況選擇早上補逛，也可不補；採用需重估上午交通與出發時間，不影響下午上山優先。護國神社午夜初詣仍須確認開放與往返交通。",
@@ -1937,7 +1959,7 @@ const spotLogistics = {
   },
   "tanukikoji-shopping-street": {
     hours: "商店街可散步，各店開關門與年末年始休業不同；採買請依想逛店家的營業時間，不視為全街 24 小時營業",
-    access: "札幌市中央区南2・3条西1–7丁目；官方一般步行：大通站約 5 分、薄野站約 3 分、市電狸小路站約 1 分。D5 晚餐後從 APA／用餐處步行前往，先逛 3–5 丁目；若改 D6，可從 Pole Town 指標到地面；雪地與過街另留緩衝",
+    access: "札幌市中央区南2・3条西1–7丁目；官方一般步行：大通站約 5 分、薄野站約 3 分、市電狸小路站約 1 分。晚餐後從 APA／用餐處步行前往，先逛 3–5 丁目；若改 D6，可從 Pole Town 指標到地面；雪地與過街另留緩衝",
     infoUrl: "https://tanukikoji.or.jp/access/",
     checkedAt: "2026/11/9"
   },
@@ -1960,14 +1982,14 @@ const spotLogistics = {
     ticketNotes: "付費區可現場購票或官網預購；做餅乾等體驗另付費並依課程預約。12/31 付費區購票／換票到 15:30；2027/1/1、1/2 全館休館。",
     ticketUrl: "https://www.shiroikoibitopark.jp/facility/counter.html",
     hours: "2026/12/1–2027/3/31 園區 10:00-19:00、點燈 16:00-19:00，付費區最後受付 16:30；12/31、1/3 縮時至 17:00，1/1、1/2 休館",
-    access: "從札幌站搭南北線到大通，轉東西線至終點宮の沢，由 5 號出口步行約 7 分鐘，雪天留 10–15 分鐘。回程搭往新さっぽろ，在大通轉南北線往真駒内，在薄野下車。",
+    access: "從札幌站搭南北線到大通，轉東西線至終點宮の沢，由 5 號出口步行約 7 分鐘，雪天留 10–15 分鐘。回程搭往新さっぽろ，去德壽 N-place 在円山公園站下車。",
   },
   "sapporo-beer-museum": {
     tickets: "成人自行參觀 ¥1,000；試飲導覽 ¥2,000",
     ticketNotes: "自行參觀免預約、不含試飲；試飲導覽需預約、全程日語，週一停辦（遇假日改週二）。D6 12/28 週一以自行參觀為主；開車者不能酒精試飲，年末營業另查當年度公告。",
     ticketUrl: "https://www.sapporobeer.jp/brewery/s_museum/kengaku/",
     hours: "自行參觀 11:00-18:00（最終入館 17:30）；週一停辦導覽，不是固定全館休館；12/31 休館，其他年末安排以公告為準",
-    access: "地址：札幌市東区北7条東9丁目1-1。從 Toriton 吃完步行前往，雪地先留 20–25 分鐘。搭東豐線前往時可從東区役所前 H05 的 4 號出口步行",
+    access: "地址：札幌市東区北7条東9丁目1-1。Toriton 餐後可搭東63 往東営業所至アリオ札幌下車再步行，或全程步行 20–25 分鐘。搭東豐線前往時可從東区役所前 H05 的 4 號出口步行",
     infoUrl: "https://www.sapporobeer.jp/brewery/s_museum/access/",
     checkedAt: "2026/11/6"
   },
@@ -2068,6 +2090,20 @@ const spotLogistics = {
     foodUrl: "https://yoyaku.toreta.in/k-place/",
     foodUrlLabel: "德壽 K-place 官方訂位",
     checkedAt: "2026/12/8"
+  },
+  "tokuju-n-place": {
+    hours: "11:00–22:00，最後點餐 21:30",
+    access: "円山公園站 T06 6 號出口直通 MARUYAMA CLASS 3F。電話 +81 11-590-1829。",
+    infoUrl: "https://www.tokuju.com/shop/n-place/",
+    foodUrl: "https://www.tokuju.com/shop/n-place_menu/",
+    foodUrlLabel: "圓山店菜單",
+    checkedAt: "2026/12/13"
+  },
+  "maruyama-class": {
+    hours: "一般商店 10:00–20:00，1F MaxValu 07:00–23:00。年末與各店時間以現場為準。",
+    access: "地下通道直連円山公園站 6 號出口。",
+    infoUrl: "https://maruyama-class.com/facility",
+    checkedAt: "2026/12/13"
   },
   "totori-honten": {
     hours: "一般 12:00–24:00。全席禁菸，店內無吸菸室；晚餐尚未訂位",
@@ -2410,8 +2446,8 @@ const drivingStartHotels = {
 // 固定住宿出發點獨立呈現，不加入景點排序或共編行程。
 const dayDepartures = {
   2: { hotel: accommodations[0], name: "旭川 Premier Hotel-CABIN", time: "08:30", checkout: true },
-  3: { hotel: accommodations[1], name: "札幌 APA 薄野站西", time: "07:45" },
-  4: { hotel: accommodations[1], name: "札幌 APA 薄野站西", time: "06:30" },
+  3: { hotel: accommodations[1], name: "札幌 APA 薄野站西", time: "07:00" },
+  4: { hotel: accommodations[1], name: "札幌 APA 薄野站西", time: "07:00" },
   5: { hotel: accommodations[1], name: "札幌 APA 薄野站西", time: "10:00" },
   6: { hotel: accommodations[1], name: "札幌 APA 薄野站西", time: "10:00" },
   7: { hotel: accommodations[1], name: "札幌 APA 薄野站西", time: "07:00", checkout: true },
@@ -2422,8 +2458,9 @@ const dayDepartures = {
 
 function getDayDeparture(day) {
   const departure = dayDepartures[day];
+  if (day === 3 && state.plan[3]?.includes("sapporo-fushimi-inari")) return { ...departure, time: "07:45" };
   if (day === 6 && state.plan[day]?.[0] === "toriton-kita8") {
-    return { ...departure, time: "09:50", note: "從 APA 出發搭東豐線，目標 10:45 到 Toriton 現場候位。" };
+    return { ...departure, time: "09:10", note: "從 APA 出發搭東豐線，目標 10:00–10:15 到 Toriton 現場候位。" };
   }
   return departure;
 }
@@ -2443,6 +2480,8 @@ const drivingPlaceOverrides = {
   "apa-sogo": "モユク札幌ロフト 札幌市中央区南2条西3丁目20 モユクサッポロ3階",
   "pokemon-center-sapporo": "ポケモンセンターサッポロ 大丸札幌店 8F 札幌市中央区北5条西4丁目7",
   "hokkaido-university": "北海道大学 北13条門 札幌",
+  "tokuju-n-place": "焼肉徳寿 N-place マルヤマクラス3F 札幌市中央区南1条西27丁目1-1",
+  "maruyama-class": "マルヤマクラス 札幌市中央区南1条西27丁目1-1",
   "totori-honten": "トトリ 本店 札幌市中央区南5条西7丁目4番地",
   "tokuju-k-place": "焼肉 徳寿 K-place カメイ札幌駅前ビル 10階 札幌",
   "tamura-odori-bisse": "肉の割烹 田村 大通BISSE店 4階 札幌市中央区大通西3丁目7",
@@ -2503,7 +2542,6 @@ const knownWalkingLegs = {
   "noboribetsu-cafe-denen|noboribetsu-onsen-ichiba": "兩處都在登別溫泉街，步行即可串遊",
   "premier-cabin-asahikawa|aeon-mall-asahikawa-ekimae": "旭川站前飯店到 AEON MALL 步行即可，不必開車",
   "toriton-kita8|ario-sapporo": "從 Toriton 步行到 Ario，雪地先留 20–30 分鐘",
-  "toriton-kita8|sapporo-beer-museum": "吃完從 Toriton 步行到啤酒博物館，雪地先留 20–25 分鐘",
   "sapporo-beer-museum|ario-sapporo": "啤酒博物館與 Ario 相鄰，步行即可，不必開車",
   "noboribetsu-valley|noboribetsu-onsen-street": "地獄谷到登別溫泉街可步行串遊；雪地路滑請放慢腳步",
   "otaru-canal|taisho-glass": "小樽運河到大正硝子館建議步行，車輛停放處另確認",
@@ -3325,20 +3363,28 @@ function getDaySixTransport(day, index, spotId) {
       summary: "東豐線往栄町｜豊水すすきの H09 → 東区役所前 H05",
       boarding: { label: "走到豊水すすきの站", destination: hosui },
       steps: [
-        walk("09:50 從 APA 出發，沿南4条向東走到豊水すすきの站 2 號入口；雪地步行先留 15–20 分鐘，進站另留約 5 分鐘。", "① 走到上車站・2 號入口", hosui),
-        rail("搭東豐線往「栄町」，目標 10:22，錯過接 10:29。4 站約 8 分鐘，到「東区役所前 H05」下車。", "豊水すすきの駅 札幌", "東区役所前駅 札幌"),
-        walk("從 4 號出口步行到 Toriton，雪地先留約 15 分鐘，目標 10:45 到店。11:00 開門，現場依店員指示候位。", "③ 下車後走到 Toriton", toriton)
+        walk("09:10 從 APA 出發，沿南4条向東走到豊水すすきの站 2 號入口；雪地步行先留 15–20 分鐘，進站另留約 5 分鐘。", "① 走到上車站・2 號入口", hosui),
+        rail("搭東豐線往「栄町」，目標 09:37，錯過接 09:44。4 站約 8 分鐘，到「東区役所前 H05」下車。", "豊水すすきの駅 札幌", "東区役所前駅 札幌"),
+        walk("從 4 號出口步行到 Toriton，雪地先留約 15 分鐘，目標 10:00–10:15 到店。11:00 開門，現場依店員指示候位。", "③ 下車後走到 Toriton", toriton)
       ],
-      timetable: [["10 時", "07 · 14 · 22 · 29 · 37 · 44 · 52 · 59"]],
+      timetable: [["09 時", "02 · 06 · 10 · 14 · 18 · 23 · 30 · 37 · 44 · 52 · 59"]],
       timetableTitle: "豊水すすきの出發・往栄町",
-      timetableUrl: "https://www.city.sapporo.jp/st/time/documents/09sui.pdf",
+      timetableUrl: "https://www.city.sapporo.jp/st/s110/94305.html",
       sourceUrl: "https://www.city.sapporo.jp/st/subway/ekikonaizu/ekikonaizu.html"
     };
   }
   if (spotId === "sapporo-beer-museum" && previous === "toriton-kita8") {
-    return walkingGuide("步行約 20–25 分鐘｜Toriton → 啤酒博物館", [
-      walk("用餐後步行到紅磚館。週一安排自行參觀，若遇臨時休館就到旁邊 Ario。", "步行到啤酒博物館", museum)
-    ]);
+    const stop = "北8条東5丁目 バス停 北海道中央バス 札幌市東区";
+    return {
+      summary: "12:09 東63｜北8条東5丁目 → 12:12 アリオ札幌",
+      boarding: { label: "走到北8条東5丁目站牌", destination: stop },
+      steps: [
+        walk("12:00 吃完就出發，目標 12:04 到站。晚入座就改搭 12:39，不趕用餐。認明東63 往「東営業所」，不要搭往札幌駅北口方向。", "① 走到北8条東5丁目", stop),
+        {text: "12/28 平日參考 12:09 → 12:12，下一班 12:39 → 12:42。在アリオ札幌下車。成人 ¥240。", label: "② 查看東63 搭車路線", origin: stop, destination: "アリオ札幌 バス停 北海道中央バス", mode: "transit"},
+        walk("下車後走向紅磚館，預留約 10–13 分鐘。若錯過車或雪天誤點，可從餐廳直接走約 20–25 分鐘，或四人共乘計程車。", "③ 步行到啤酒博物館", museum)
+      ],
+      busSchedule: "https://www.chuo-bus.co.jp/feature/dia-winter2026/pdf/sapporo_Q.pdf"
+    };
   }
   if (sapporoStationShoppingIds.includes(spotId) && ["ario-sapporo", "rokkatei-ario-sapporo"].includes(previous)) {
     const naebo = "JR苗穂駅 北口 札幌";
@@ -3514,6 +3560,8 @@ function getStopTransport(day, index, spotId, skipNakajimaPark = false, previous
   const walk = (text, label, destination) => ({ text, label, destination, mode: "walking" });
   const train = (text, label, origin, destination) => ({ text, label, origin, destination, mode: "transit" });
 
+  const bookedMaruyama = stops.includes("tokuju-n-place");
+  const maruyama = "円山公園駅 札幌市営地下鉄東西線";
   const kita12 = "北12条駅 札幌地下鉄南北線";
   if (spotId === "hokkaido-university" && previous === "unagi-nakajima") {
     return {
@@ -3556,6 +3604,11 @@ function getStopTransport(day, index, spotId, skipNakajimaPark = false, previous
   const miyanosawaEntrance = "宮の沢駅 5番出入口 札幌";
   const parkReturnSteps = (dinnerId) => {
     const toMiyanosawa = walk("從白色戀人公園步行到宮の沢站 5 號入口。", "回程步行到宮の沢站", miyanosawaEntrance);
+    if (dinnerId === "tokuju-n-place") return [
+      walk("16:40 離園，走回宮の沢站 5 號入口，雪地留 10–15 分鐘。", "步行到宮の沢站", miyanosawaEntrance),
+      train("搭東西線往新さっぽろ，5 站直達円山公園 T06，免轉車。", "宮の沢 → 円山公園", miyanosawa, maruyama),
+      walk("循 6 號出口直通 MARUYAMA CLASS，上 3F 到德壽。17:20 到店，17:30 已訂位。", "查看圓山店位置", drivingPlaceOverrides[dinnerId])
+    ];
     if (dinnerId === "tokuju-k-place") return [
       toMiyanosawa,
       train("東西線往「新さっぽろ」，在大通 T09 下車，轉南北線。", "查看宮の沢到大通", miyanosawa, odori),
@@ -3574,7 +3627,19 @@ function getStopTransport(day, index, spotId, skipNakajimaPark = false, previous
       train("搭東西線往「新さっぽろ」到大通，轉南北線往「真駒内」，在薄野 N08 下車，走 4 號出口回 APA。", "查看回薄野地鐵路線", miyanosawa, susukino)
     ];
   };
+  if (spotId === "maruyama-class" && previous === "tokuju-n-place") {
+    return {
+      summary: "同棟逛街後回 APA｜円山公園 → 大通 → 薄野",
+      steps: [
+        {text: "一般商店先逛到 20:00，1F MaxValu 採買後從 6 號入口回地鐵。"},
+        train("搭東西線往新さっぽろ，3 站至大通 T09。", "円山公園 → 大通", maruyama, odori),
+        train("站內轉南北線往真駒内，1 站到薄野 N08，走 4 號出口。", "大通 → 薄野", odori, susukino),
+        walk("沿南4条往西步行回 APA 薄野站西。", "步行回 APA", "アパホテル 札幌すすきの駅西 南4条西7丁目")
+      ]
+    };
+  }
   const dinnerSummaries = {
+    "tokuju-n-place": "16:40 離園｜宮の沢 → 円山公園 6 號出口 → 3F 德壽",
     "tokuju-k-place": "白色戀人 → 大通轉南北線 → 札幌站 → 德壽",
     "tamura-odori-bisse": "白色戀人 → 東西線到大通 → BISSE 4F 田村",
     "gourmands-ito": "白色戀人 → 東西線到大通 → Pole Town → グルマンズいとう"
@@ -3611,7 +3676,7 @@ function getStopTransport(day, index, spotId, skipNakajimaPark = false, previous
       summary: "地鐵在大通轉東西線｜搭到宮之澤 T01",
       boarding,
       steps: [
-        walk(fromUniversity ? "14:40 左右離開北大，步行到北12条站。" : fromNakajima ? "先走到中島公園站。" : "離開札幌站購物區，沿地下鐵「南北線」指標走到さっぽろ N06。", boarding.label, boarding.destination),
+        walk(fromUniversity ? (bookedMaruyama ? "14:15" : "14:40") + " 左右離開北大，步行到北12条站。" : fromNakajima ? "先走到中島公園站。" : "離開札幌站購物區，沿地下鐵「南北線」指標走到さっぽろ N06。", boarding.label, boarding.destination),
         train(fromUniversity ? "搭南北線往真駒内，2 站到大通 N07。" : fromNakajima ? "搭南北線往麻生，2 站到大通 N07。" : "搭南北線往「真駒内」，1 站到大通 N07。", "查看南北線到大通", boarding.destination, odori),
         train("在大通站內轉東西線 T09 往「宮の沢」，搭 8 站約 16 分鐘，在終點 T01 下車。", "查看大通到宮之澤", odori, miyanosawa),
         walk("從宮之澤站 5 號出口去白色戀人公園，雪天步行先抓 10–15 分鐘。從 Welcome Gate 入園，16:00 起看燈。", "步行到白色戀人公園", "白い恋人パーク ウェルカムゲート 札幌"),
@@ -3634,6 +3699,7 @@ function stopTransportHtml(day, index, spotId, skipNakajimaPark = false, previou
   const usesTransit = guide.steps.some(step => step.mode === "transit");
   return `<details class="day-six-transport"><summary>${escapeHtml(guide.summary)}<span>查看${guide.timetable ? "搭車步驟與班次" : guide.boarding || usesTransit ? "搭車步驟" : "步行方式"}</span></summary>
     <ol>${guide.steps.map(step => `<li><p>${escapeHtml(step.text)}</p>${step.destination ? `<a class="small-button map-link" href="${escapeHtml(daySixStepUrl(step))}" target="_blank" rel="noopener noreferrer">${escapeHtml(step.label)}</a>` : ""}</li>`).join("")}</ol>
+    ${guide.busSchedule ? `<a class="small-button map-link" href="${escapeHtml(guide.busSchedule)}" target="_blank" rel="noopener noreferrer">中央巴士冬季班表</a>` : ""}
     ${guide.timetable ? `<div class="day-six-timetable"><strong>${escapeHtml(guide.timetableTitle)}</strong><p>現行平日參考班次・白天多為約 7–8 分一班</p><dl>${guide.timetable.map(([hour, minutes]) => `<div><dt>${escapeHtml(hour)}</dt><dd>${escapeHtml(minutes)}</dd></div>`).join("")}</dl><p>12/28（週一）依平日班表，年末假日班表從 12/29 開始。錯過就搭同方向下一班。</p><a class="small-button map-link" href="${guide.timetableUrl}" target="_blank" rel="noopener noreferrer">官方完整時刻表</a><a class="small-button map-link" href="${guide.sourceUrl}" target="_blank" rel="noopener noreferrer">官方交通說明</a></div>` : ""}
   </details>`;
 }
@@ -3654,6 +3720,9 @@ function dayTenMorningBackupHtml(day, spotId) {
 }
 
 function getStopNavigation(day, index, spot, skipNakajimaPark = false, previousOverride) {
+  if (day === 5 && spot.id === "maruyama-class" && state.plan[5]?.[index - 1] === "tokuju-n-place") {
+    return {url: getMapUrl(spot), label: "查看同棟商場", mode: "", note: "德壽在 3F，吃完直接下樓。"};
+  }
   if (day === 1 && spot.id === "nippon-rentacar-new-chitose") {
     return {
       url: "https://www.nipponrentacar.co.jp/shop/area/hokkaido/chitoseair.html",
@@ -3724,6 +3793,7 @@ function getStopNavigationMode(day, index, spotId) {
   }
   const previous = stops[index - 1];
   if (day === 5 || day === 6) {
+    if (day === 5 && spotId === "maruyama-class" && previous === "tokuju-n-place") return "";
     if (day === 5 && ["tanukikoji-shopping-street", "cocono-susukino"].includes(spotId)) return "walking";
     if (day === 5 && spotId === "nakajima-park" && (index === 0 || previous === "apa-sapporo-susukino-ekinishi")) return "transit";
     if (day === 6 && spotId === "toriton-kita8" && ["ario-sapporo", "rokkatei-ario-sapporo"].includes(previous)) return "walking";
@@ -3891,7 +3961,7 @@ function dayFourDriveReviewHtml(draft) {
       const url = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(leg.from)}&destination=${encodeURIComponent(leg.to)}&travelmode=driving`;
       return `<li><strong>${escapeHtml(leg.label)}</strong><p>Google 基準 ${format(leg.minutes)}／${leg.km} 公里；另加 ${leg.buffer} 分停車或休息。<br>×1.5＋緩衝：${format(dayFourDriveMinutes(leg, 1.5))}；×2＋緩衝：${format(dayFourDriveMinutes(leg, 2))}。</p><a class="map-link" href="${url}" target="_blank" rel="noopener noreferrer">查看這段 Google 路線</a></li>`;
     }).join("")}</ul>
-    ${showDetours ? `<p><strong>四種走法比較：</strong>同樣 06:30 出發、地獄谷 1 小時、溫泉街 45 分、午餐 1 小時，以下皆為 ×2＋緩衝抵達山麓的時間。</p>
+    ${showDetours ? `<p><strong>四種走法比較：</strong>同樣 07:00 出發、地獄谷 1 小時、溫泉街 45 分、午餐 1 小時，以下皆為 ×2＋緩衝抵達山麓的時間。</p>
     <ul>${variants.map(([label, stops]) => { const scenario = calculateDayFourScenario(stops, 2); return `<li>${label}：約 ${dayFourTime(scenario.moiwaArrival)}${scenario.exceedsOperatingWindow ? "；再留 2.5 小時上山觀景下山會超過營業時間，需先刪減前段" : ""}。</li>`; }).join("")}</ul>` : ""}
   </details>`;
 }
@@ -4113,10 +4183,11 @@ function getDriveInfoForStop(day, index, spotId) {
       const previous = dayStops[index - 1];
       const fromUniversity = previous === "hokkaido-university";
       const fromStation = ["daimaru-sapporo", "pokemon-center-sapporo", "stellar-place", "tokyu-sapporo"].includes(previous);
-      const outbound = fromUniversity ? "14:40 離開北大，搭南北線從北12条往真駒内到大通"
+      const outbound = fromUniversity ? "離開北大，搭南北線從北12条往真駒内到大通"
         : fromStation ? "從地下鐵さっぽろ N06 搭南北線往真駒内，1 站到大通" : "中島公園／薄野站搭南北線往麻生至大通";
       const next = dayStops[index + 1];
       const evening = {
+        "tokuju-n-place": "16:40 離園，搭東西線往新さっぽろ到円山公園站，6 號出口直通 3F 德壽。",
         "tamura-odori-bisse": "回程搭東西線到大通，下車後經地下通道去 BISSE 4F。",
         "gourmands-ito": "回程搭東西線到大通，沿 Pole Town 到狸小路出口再步行到店。",
         "tokuju-k-place": "回程在大通轉南北線到札幌站。"
@@ -5538,7 +5609,7 @@ function renderDayAlternative() {
 const dayOptionalSpots = {
   5: {
     title: "D5 札幌購物備選",
-    note: "北大逛完直接搭地鐵去白色戀人。D6 下午逛札幌站，大丸與 8F 寶可夢中心排同一站。D5 晚餐後可在狸小路或 COCONO 逛街。",
+    note: "北大逛完直接搭地鐵去白色戀人。D6 下午逛札幌站，大丸與 8F 寶可夢中心排同一站。圓山店與 MARUYAMA CLASS 同棟，行程更動不會取消餐廳訂位。",
     ids: [...dayFiveDinnerIds, "cocono-susukino"],
     dinnerIds: dayFiveDinnerIds
   },
@@ -5560,7 +5631,7 @@ const dayOptionalSpots = {
   },
   6: {
     title: "D6 天候調整與市區備選",
-    note: "有空再選，不必全部加入。狸小路商店街已排 D5 晚餐後，D6 不重複加入；若之後改日期，可接 Pole Town 地下街後逛。六花亭在 Ario 順買，三明治可當早餐或宵夜。COCONO可接地下街後順逛，與D5擇一天；若D6換看藻岩山，不擠掉18:00出發。正式加入後請依當天體力調整其他停留，原規劃不會自動多出購物時間。",
+    note: "有空再選，不必全部加入。狸小路若已在其他天安排就不用重複，改日期可接 Pole Town 地下街。六花亭在 Ario 順買，三明治可當早餐或宵夜。COCONO可接地下街後順逛，與D5擇一天；若D6換看藻岩山，不擠掉18:00出發。正式加入後請依當天體力調整其他停留，原規劃不會自動多出購物時間。",
     ids: ["tanukikoji-shopping-street", "rokkatei-ario-sapporo", "donki-tanukikoji", "sandria-honten", "cocono-susukino"]
   },
   9: {
@@ -5613,7 +5684,7 @@ function getDayDinnerInsertionIndex(ids, day = state.selectedDay) {
 }
 
 function dayDinnerOptionsHtml() {
-  if (state.selectedDay === 5) return dayTwoMealOptionsHtml(dayFiveDinnerIds, "白色戀人公園後晚餐", "先抓 19:30、四人。トトリ在 APA 附近，德壽在札幌站，田村在大通站，グルマンズいとう在狸小路旁。", "晚餐", 5);
+  if (state.selectedDay === 5) return dayTwoMealOptionsHtml(dayFiveDinnerIds, "白色戀人公園後晚餐", "德壽 N-place 圓山店已訂 17:30 四人桌。更換行程不會取消訂位。", "晚餐", 5);
   if (state.selectedDay === 3) return dayTwoMealOptionsHtml(dayThreeDinnerIds, "小樽運河後晚餐", "逛完運河後，ISO 與和楽擇一，約 19:45 用餐。ISO 可先查空位，和楽採現場候位、只收現金。12/25 特別營業請確認。", "晚餐", 3);
   return dayTwoMealOptionsHtml(dayOptionalSpots[2].dinnerIds, "富良野晚餐", "精靈露臺看完燈景後，可選くまげら／唯我獨尊用餐，或到 Lawson 買輕食、熱飲就直接回札幌。三種方式擇一；餐廳原留約 17:30–18:30，Lawson 採買先留 15–30 分鐘，回程與入住時間依當晚路況調整。", "晚餐");
 }
@@ -6533,7 +6604,7 @@ function printItineraryRows(day, data) {
     "d2-dinner-choice": "17:30–18:30",
     "d3-lunch-choice": data.applicable && day === 3 ? getDailyTimingDraft(3).rows.find(row => row[1] === "小樽午餐（店家待選）")?.[0] : "",
     "d3-dinner-choice": "19:45",
-    "d5-dinner-choice": "19:30"
+    "d5-dinner-choice": "晚餐"
   };
   for (const choice of data.choices) {
     const ids = rows.map(row => row.id);

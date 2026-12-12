@@ -63,6 +63,10 @@ test('D10 station route shows luggage, food, bus and flight without the Motomach
 
 test('D5 retains lunch and lists the tentative Totori dinner only when present', () => {
   const {state,api}=setup();
+  const booked=api.completeScheduleHtml(5);
+  assert.match(booked,/16:40–17:20.*円山公園.*17:30–19:00.*德壽 N-place.*已訂位.*MaxValu.*20:40–21:20/s);
+  assert.doesNotMatch(booked,/トトリ|狸小路|尚未訂位/);
+  state.plan[5].splice(-2,2,'totori-honten','tanukikoji-shopping-street');
   const html=api.completeScheduleHtml(5);
   assert.match(html,/11:30–12:45/);
   assert.match(html,/宮の沢 → 大通 → 薄野/);

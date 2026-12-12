@@ -102,6 +102,7 @@ test('D3 dinner choices replace each other after the canal while retaining lunch
 
 test('D5 evening shopping stays after the park and preserves the D6 shopping', () => {
   const c = setup();
+  c.state.plan[5].splice(-2,2,'totori-honten','tanukikoji-shopping-street');
   c.state.selectedDay = 5;
   const before = JSON.stringify(c.state.plan[6]);
   assert.equal(c.runtime.isDailyTimingDraftApplicable(5), true);
@@ -120,6 +121,7 @@ test('D5 evening shopping stays after the park and preserves the D6 shopping', (
 
 test('D5 dinner choice replaces one stop and keeps the existing shopping and timing', () => {
   const c = setup();
+  c.state.plan[5].splice(-2,2,'totori-honten','tanukikoji-shopping-street');
   c.state.selectedDay = 5;
   c.choose('cocono-susukino', 5);
   const main = Array.from(c.state.plan[5]);
@@ -146,6 +148,7 @@ test('D5 dinner choice replaces one stop and keeps the existing shopping and tim
 test('D6 optional purchases stay near their anchors, avoid duplicates and preserve other days', () => {
   const c = setup();
   c.state.selectedDay = 6;
+  c.state.plan[5].push('tanukikoji-shopping-street');
   c.choose('tanukikoji-shopping-street', 6);
   assert.equal(c.edits(), 0, 'D6 must not duplicate the street already planned on D5');
   c.state.plan[5] = c.state.plan[5].filter(id => id !== 'tanukikoji-shopping-street');

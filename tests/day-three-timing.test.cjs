@@ -18,7 +18,7 @@ function setup() {
 test('current D3 receives sequential estimates through breakfast shopping without changing the plan', () => {
   const {state, api} = setup(), before = JSON.stringify(state.plan);
   assert.equal(api.isDailyTimingDraftApplicable(3), true);
-  assert.equal(api.getTimingDraftForStop(3, 'hokkaido-shrine').time, '08:45–09:35');
+  assert.equal(api.getTimingDraftForStop(3, 'hokkaido-shrine').time, '08:00–10:00');
   assert.equal(api.getTimingDraftForStop(3, 'otaru-gunjo-sui').time, '15:30–16:30');
   assert.equal(api.getTimingDraftForStop(3, 'otaru-tenguyama').time, '17:05–18:35');
   assert.equal(api.getTimingDraftForStop(3, 'otaru-canal').time, '19:10–19:35');
@@ -35,7 +35,7 @@ test('current D3 receives sequential estimates through breakfast shopping withou
   assert.equal(JSON.stringify(state.plan), before);
   state.plan[3].splice(2, 1);
   assert.equal(api.isDailyTimingDraftApplicable(3), true);
-  assert.ok(api.getDailyTimingDraft(3).rows.some(row => row[0] === '11:25–12:25' && row[1] === '小樽午餐（店家待選）'));
+  assert.ok(api.getDailyTimingDraft(3).rows.some(row => row[0] === '11:40–12:40' && row[1] === '小樽午餐（店家待選）'));
   assert.equal(api.getTimingDraftForStop(3, 'wakadori-naruto-honten'), null);
 });
 
@@ -87,7 +87,7 @@ test('current D3 supports one lunch alternative and an existing LeTAO stop, reje
   const {state, api} = setup();
   state.plan[3][2] = 'otaru-takeda';
   assert.equal(api.isDailyTimingDraftApplicable(3), true);
-  assert.equal(api.getTimingDraftForStop(3, 'otaru-takeda').time, '11:25–12:25');
+  assert.equal(api.getTimingDraftForStop(3, 'otaru-takeda').time, '11:40–12:40');
   state.plan[3].splice(5, 0, 'letao-otaru-honten');
   assert.equal(api.isDailyTimingDraftApplicable(3), true);
   assert.equal(api.getTimingDraftForStop(3, 'letao-otaru-honten').time, '14:15–14:45');

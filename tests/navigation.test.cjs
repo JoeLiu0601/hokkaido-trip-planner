@@ -175,6 +175,29 @@ test('D5 uses Kita-12-jo to visit Hokudai and go directly to the park', () => {
   assert.match(park.steps[1].text,/真駒内.*2 站.*大通/);
 });
 
+test('D5 Maruyama dinner is direct from the park, followed by same-building shopping and the subway home', () => {
+  runtime.state.plan[5]=['hokkaido-university','shiroi-koibito-park','tokuju-n-place','maruyama-class'];
+  const park=runtime.getStopTransport(5,1,'shiroi-koibito-park');
+  assert.match(park.steps[0].text,/14:15/);
+  const dinner=runtime.getStopTransport(5,2,'tokuju-n-place');
+  assert.match(dinner.steps[1].text,/5 站直達円山公園/);
+  assert.match(dinner.steps[2].text,/6 號出口.*17:30/);
+  assert.equal(runtime.getStopNavigation(5,3,runtime.spotById('maruyama-class')).mode,'');
+  assert.match(runtime.getStopTransport(5,3,'maruyama-class').steps.map(step=>step.text).join(' '),/新さっぽろ.*大通.*真駒内.*薄野.*APA/);
+});
+
+test('D6 bus from Toriton has boarding, route and walking fallback', () => {
+  runtime.state.plan[6]=['toriton-kita8','sapporo-beer-museum'];
+  const guide=runtime.getStopTransport(6,1,'sapporo-beer-museum');
+  assert.match(guide.summary,/12:09.*東63.*12:12/);
+  assert.match(guide.steps[1].origin,/北8条東5丁目/);
+  assert.match(guide.steps[1].destination,/アリオ札幌/);
+  assert.match(guide.steps[2].text,/20–25/);
+  const nav=runtime.getStopNavigation(6,1,runtime.spotById('sapporo-beer-museum'));
+  assert.equal(nav.mode,'transit');
+  assert.match(decodeURIComponent(nav.boardingUrl),/北8条東5丁目/);
+});
+
 test('D5 takes the subway back to Susukino and walks to Totori', () => {
   runtime.state.plan[5] = ['hokkaido-university','shiroi-koibito-park','totori-honten','tanukikoji-shopping-street'];
   const park = runtime.getStopTransport(5,1,'shiroi-koibito-park');

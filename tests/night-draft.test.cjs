@@ -45,7 +45,7 @@ test('D7 default route follows its timing draft and omits the crater', () => {
 });
 
 test('D3 default keeps Gunjo Sui between the crossroads and Tenguyama', () => {
-  assert.equal(runtime.dayDepartures[3].time, '07:45');
+  assert.equal(runtime.dayDepartures[3].time, '07:00');
   assert.equal(runtime.dailyTimingDrafts[3].rows.find(row => row[3]?.includes('hokkaido-shrine'))[0], '08:45–09:35');
   const day = runtime.buildPlan()[3];
   assert.equal(day[day.indexOf('otaru-meruhen-crossing') + 1], 'otaru-gunjo-sui');
@@ -56,21 +56,25 @@ test('D3 default keeps Gunjo Sui between the crossroads and Tenguyama', () => {
 
 test('D4 retains the night ropeway and D5 visits Shiroi Koibito Park and returns by subway', () => {
   const plan = runtime.buildPlan();
-  assert.equal(runtime.dayDepartures[4].time, '06:30');
+  assert.equal(runtime.dayDepartures[4].time, '07:00');
   assert.deepEqual(Array.from(plan[4]), ['noboribetsu-valley', 'noboribetsu-onsen-street', 'moiwa-yama']);
   assert.ok(!plan[5].includes('moiwa-yama'));
-  assert.deepEqual(Array.from(plan[5]), ['nakajima-park','unagi-nakajima','hokkaido-university','shiroi-koibito-park','totori-honten','tanukikoji-shopping-street']);
+  assert.deepEqual(Array.from(plan[5]), ['nakajima-park','unagi-nakajima','hokkaido-university','shiroi-koibito-park','tokuju-n-place','maruyama-class']);
   const d5 = runtime.buildDayFiveTimingDraft(plan[5]).rows;
-  assert.equal(d5.find(row => row[3]?.includes('hokkaido-university'))[0], '13:25–14:40');
+  assert.equal(d5.find(row => row[3]?.includes('hokkaido-university'))[0], '13:25–14:15');
   const row = d5.find(row => row[3]?.includes('shiroi-koibito-park'));
-  assert.equal(row[0], '16:00–18:00');
-  assert.match(d5.at(-4)[1], /宮の沢 → 大通 → 薄野/);
-  assert.equal(d5.at(-1)[0], '21:00–22:00');
+  assert.equal(row[0], '15:30–16:40');
+  assert.equal(d5[0][0], '10:00–10:20');
+  assert.match(d5.at(-6)[1], /宮の沢 → 円山公園/);
+  assert.equal(d5.at(-4)[0], '17:30–19:00');
+  assert.equal(d5.at(-1)[0], '20:40–21:20');
+  for (let i=1; i<d5.length; i++) assert.equal(d5[i][0].split('–')[0],d5[i-1][0].split('–')[1]);
   assert.deepEqual(Array.from(plan[6]).slice(0,5), ['toriton-kita8','sapporo-beer-museum','ario-sapporo','daimaru-sapporo','stellar-place']);
   assert.ok(!plan[6].includes('pokemon-center-sapporo'), 'Daimaru includes Pokemon Center without a second stop');
   const d6 = runtime.buildDaySixTimingDraft(plan[6]).rows;
   assert.equal(d6.find(row => row[3]?.includes('daimaru-sapporo'))[0], '14:55–16:00');
-  assert.equal(d6.find(row => row[3]?.includes('toriton-kita8'))[0], '10:45–12:30');
+  assert.equal(d6.find(row => row[3]?.includes('toriton-kita8'))[0], '10:00–11:00');
+  assert.equal(d6.find(row => row[1].includes('迴轉壽司午餐'))[0], '11:00–12:00');
 });
 
 test('D5 meeting migration moves only the requested park and is applied once', () => {

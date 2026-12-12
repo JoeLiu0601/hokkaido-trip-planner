@@ -80,10 +80,10 @@ test('D4 edit cards and the full schedule clearly label the optional detours', (
 test('D4 twofold scenarios expose the late full route and compare all optional-point choices', () => {
   const { r } = setup();
   const cases = [
-    [['muroran-hakucho-bridge-view', 'happiness-bell'], 1205, 1355, 630, true],
-    [['muroran-hakucho-bridge-view'], 1120, 1270, 575, false],
-    [['happiness-bell'], 1145, 1295, 595, false],
-    [[], 970, 1120, 450, false]
+    [['muroran-hakucho-bridge-view', 'happiness-bell'], 1235, 1385, 630, true],
+    [['muroran-hakucho-bridge-view'], 1150, 1300, 575, false],
+    [['happiness-bell'], 1175, 1325, 595, true],
+    [[], 1000, 1150, 450, false]
   ];
   for (const [stops, arrival, finish, driving, late] of cases) {
     const s = r.calculateDayFourScenario(stops, 2);
@@ -117,10 +117,10 @@ test('D4 derived schedules preserve the plan and distinguish a feasible draft fr
   state.plan[4].splice(-1, 0, ...r.dayFourOptionalStopIds);
   const before = JSON.stringify(state.plan);
   const draft = r.getDailyTimingDraft(4);
-  assert.equal(draft.driveReview.normal.moiwaArrival, 1080);
+  assert.equal(draft.driveReview.normal.moiwaArrival, 1105);
   assert.equal(draft.driveReview.normal.exceedsOperatingWindow, false);
   assert.equal(draft.driveReview.conservative.exceedsOperatingWindow, true);
-  assert.ok(draft.notes.some(note => /22:35.*超過.*21:50/.test(note)));
+  assert.ok(draft.notes.some(note => /23:05.*超過.*21:50/.test(note)));
   assert.equal(JSON.stringify(state.plan), before);
   const slots = draft.rows.map(row => row[0].split('–').map(time => {
     const [h, m] = time.split(':').map(Number); return h * 60 + m;
@@ -146,8 +146,8 @@ test('D4 goes directly to Moiwa after the selected market lunch', () => {
   const draft = r.getDailyTimingDraft(4);
   assert.ok(draft.rows.some(row => row[3]?.includes('noboribetsu-onsen-ichiba')));
   assert.deepEqual(Array.from(draft.driveReview.normal.legIds), ['outbound', 'directMoiwa', 'hotel']);
-  assert.equal(draft.driveReview.normal.moiwaArrival, 14 * 60 + 45);
-  assert.equal(draft.driveReview.conservative.moiwaArrival, 16 * 60 + 10);
+  assert.equal(draft.driveReview.normal.moiwaArrival, 15 * 60 + 10);
+  assert.equal(draft.driveReview.conservative.moiwaArrival, 16 * 60 + 40);
   assert.equal(draft.driveReview.conservative.exceedsOperatingWindow, false);
   assert.match(draft.rows.at(-1)[1], /下山後晚餐/);
   assert.doesNotMatch(r.dayFourDriveReviewHtml(draft), /四種走法|白鳥|幸福之鐘/);
