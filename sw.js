@@ -1,7 +1,7 @@
-const VERSION = "20261209-pocket-pdf-print";
+const VERSION = "20261213-otaru-chiikawa";
 const CACHE_NAME = `hokkaido-shell-${VERSION}`;
 const SHELL = [
-  "./", "./index.html", "./styles.css?v=20261209-pocket-pdf-print", "./journey.css?v=20261104-sapporo-shopping",
+  "./", "./index.html", "./styles.css?v=20261213-otaru-chiikawa", "./journey.css?v=20261104-sapporo-shopping",
   `./journey-winter.css?v=${VERSION}`, `./timing-drafts.js?v=${VERSION}`, `./app.js?v=${VERSION}`,
   `./travel-tools.js?v=${VERSION}`, `./journey-scenes.js?v=${VERSION}`, `./journey.js?v=${VERSION}`,
   `./departure-prep.js?v=${VERSION}`,

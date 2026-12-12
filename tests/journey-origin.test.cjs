@@ -148,12 +148,12 @@ test('undecided meals are the next action at the right point, without rewinding 
   const { r, state, statuses } = setup();
   state.selectedDay = 3;
   const ids = state.plan[3];
-  const lunch = ids.indexOf('otaru-inari-shrine');
+  const lunch = ids.indexOf('taisho-glass');
   const dinner = ids.indexOf('otaru-canal') + 1;
   assert.equal(r.nextMealChoice(ids, 0), undefined);
   assert.equal(r.nextMealChoice(ids, lunch).id, 'd3-lunch-choice');
   assert.equal(r.nextMealChoice([...ids.slice(0, lunch), 'otaru-new-sanko', ...ids.slice(lunch)], lunch), undefined);
-  statuses['otaru-inari-shrine'] = 'done';
+  statuses['taisho-glass'] = 'done';
   assert.equal(r.nextMealChoice(ids, dinner).id, 'd3-dinner-choice');
   statuses['d3-dinner-choice'] = 'skipped';
   assert.equal(r.nextMealChoice(ids, dinner), undefined);

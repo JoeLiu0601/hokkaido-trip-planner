@@ -39,14 +39,29 @@ test('current D3 receives sequential estimates through breakfast shopping withou
   assert.equal(api.getTimingDraftForStop(3, 'wakadori-naruto-honten'), null);
 });
 
-test('the default D3 includes Fushimi in the morning and preserves the afternoon anchors', () => {
+test('a saved D3 with Fushimi still preserves its original timing', () => {
   const {state, api} = setup();
-  state.plan = api.buildPlan();
+  state.plan[3] = [...current];
+  state.plan[3].splice(1, 0, 'sapporo-fushimi-inari');
+  state.plan[3].splice(state.plan[3].indexOf('otaru-meruhen-crossing'), 0, 'letao-otaru-honten');
   assert.equal(api.getTimingDraftForStop(3, 'sapporo-fushimi-inari').time, '10:10–10:30');
   assert.equal(api.getTimingDraftForStop(3, 'teine-shrine').time, '11:15–11:35');
   assert.equal(api.getTimingDraftForStop(3, 'letao-otaru-honten').time, '14:40–14:55');
   assert.equal(api.getTimingDraftForStop(3, 'otaru-gunjo-sui').time, '15:30–16:30');
   assert.equal(api.getTimingDraftForStop(3, 'otaru-tenguyama').time, '17:05–18:35');
+});
+
+test('latest D3 uses the released shrine time for a timed Chiikawa stop', () => {
+  const {state, api} = setup();
+  state.plan = api.buildPlan();
+  assert.equal(api.isDailyTimingDraftApplicable(3), true);
+  const draft = api.getDailyTimingDraft(3);
+  assert.ok(!draft.rows.some(row => row[3]?.some(id => ['sapporo-fushimi-inari', 'otaru-inari-shrine'].includes(id))));
+  assert.equal(api.getTimingDraftForStop(3, 'otaru-chiikawa').time, '13:20–14:05');
+  assert.match(api.getTimingDraftForStop(3, 'otaru-chiikawa').note, /12\/24 日本 20:00.*兩店各需一人一張/);
+  assert.equal(api.getTimingDraftForStop(3, 'letao-otaru-honten').time, '14:05–14:35');
+  assert.equal(api.getTimingDraftForStop(3, 'otaru-tenguyama').time, '17:05–18:35');
+  assert.equal(api.getTimingDraftForStop(3, 'otaru-canal').time, '19:10–19:35');
 });
 
 test('D3 retains one dinner estimate after the canal and rejects two dinner stops', () => {

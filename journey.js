@@ -582,7 +582,7 @@
       "toya-kohan-tei": "洞爺湖入住", "hakodate-station-airport-bus": "機場巴士",
       "sapporo-beer-museum": "啤酒博物館", "toriton-kita8": "Toriton 壽司", "muroran-hakucho-bridge-view": "白鳥大橋",
       "lucky-pierrot-goryokaku": "小丑漢堡", "shiroi-koibito-park": "白色戀人公園",
-      "kamifurano-mansaku": "まん作蕎麥麵", "otaru-new-sanko": "ニュー三幸", "otaru-gunjo-sui": "群青・翠",
+      "kamifurano-mansaku": "まん作蕎麥麵", "otaru-new-sanko": "ニュー三幸", "otaru-chiikawa": "吉伊卡哇", "otaru-gunjo-sui": "群青・翠",
       "sapporo-fushimi-inari": "札幌伏見稻荷",
       "daimaru-sapporo": "大丸／寶可夢", "pokemon-center-sapporo": "寶可夢中心", "cocono-susukino": "COCONO", "stellar-place": "Stellar Place",
       "sapporo-pole-town": "Pole Town", "kinotoya-bake-pole-town": "KINOTOYA", "3coins-pole-town": "3COINS",
@@ -663,6 +663,7 @@
             ${nav.showPlannedRoute === false ? "" : plannedDrivingRouteHtml(state.selectedDay, (state.plan[state.selectedDay] || []).indexOf(id), id)}
             ${logistics?.hours ? `<p><strong>開放：</strong>${escapeHtml(logistics.hours)}</p>` : ""}
             ${logistics?.tickets ? `<p><strong>票券：</strong>${escapeHtml(logistics.tickets)}</p>` : ""}
+            ${id === "otaru-chiikawa" ? '<p><a class="small-button map-link" href="https://lin.ee/Di0FUyj" target="_blank" rel="noopener noreferrer">官方 LINE 整理券</a></p>' : ""}
             ${state.selectedDay === 10 && id === "hakodate-station-airport-bus" ? airportBusTimetableHtml() : ""}
             <div class="journey-row-actions">
               ${nav.beforeUrl ? `<a class="small-button map-link" href="${escapeHtml(nav.beforeUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(nav.beforeLabel)}</a>` : ""}

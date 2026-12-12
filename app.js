@@ -44,6 +44,17 @@ const spots = [
     highlight: "D3 運河後晚餐候選・現場候位"
   },
   {
+    id: "otaru-chiikawa",
+    name: "吉伊卡哇 MOGUMOGU 小樽店",
+    area: "小樽",
+    type: "購物／甜點",
+    season: ["winter"],
+    time: "0.75h",
+    best: "小樽限定周邊、吉伊卡哇雞蛋糕",
+    desc: "在堺町通，從大正硝子館走過去，逛完接 LeTAO。12/25 周邊店與附設雞蛋糕店各自驗券，四人都進去就要各店四張。12/24 日本 20:00（台灣 19:00）開放官方 LINE 先到先得。拿到哪個時段就依券調整，沒拿到就照原順序續逛堺町。",
+    highlight: "12/24 搶入店券"
+  },
+  {
     id: "otaru-gunjo-sui",
     name: "群青・翠 sui（日本茶與和菓子）",
     area: "小樽",
@@ -1395,10 +1406,9 @@ const winterTemplate = {
   ],
   "3": [
     "hokkaido-shrine",
-    "sapporo-fushimi-inari",
     "teine-shrine",
-    "otaru-inari-shrine",
     "taisho-glass",
+    "otaru-chiikawa",
     "letao-otaru-honten",
     "otaru-meruhen-crossing",
     "otaru-gunjo-sui",
@@ -1490,7 +1500,7 @@ const dayTenBusTimetable = {
 const daySummaries = {
   "1": "11:00 抵達新千歲機場，入境後留約 1 小時逛機場，再接駁取車前往旭川。先規劃約 17:45 入住、18:15 採買雪靴、19:15 到平和通找晚餐；常磐公園與上川神社保留為彈性選項，晚到或疲累就略過。 飯店後新增白金青池點燈為可略過的開車支線；12 月 16:30–21:00 點燈，但原入住規劃約 18:15 才能離開，17:00 通常趕不上，晚去須另排採買與晚餐。",
   "2": "旭川退房後先到美瑛神社，再經日之出公園與上富良野午餐，約 15:00 到精靈露臺，留到天黑看木屋燈景。午餐在まん作現場候位。晚餐可選くまげら、唯我獨尊，或到 Lawson 買輕食後直接經芦別回札幌 APA。餐廳方案原估約 18:30 出發、22:00 入住；選輕食可提早離開，抵達仍依當晚路況。大通與薄野留作彈性備選。",
-  "3": "07:45 從 APA 出發，目標 08:45 抵達北海道神宮，首段含冬季行車、停車與步行先留一小時。神宮約 50 分鐘，先參拜，09:00 授與所開門後買梅酒「神宮の梅」＋御守；先短停伏見稻荷，再到手稻買御守；小樽午餐若雞／武田／ニュー三幸擇一後，再到小樽稻荷短暫參拜。玻璃店、童話十字路後到群青・翠、上天狗山看夜景，再逛運河。晚餐從 ISO／和楽擇一，回札幌後到 Sandria 買 D4 早餐。",
+  "3": "07:45 從 APA 出發，先到北海道神宮參拜、買梅酒與御守，再到手稻神社買御守。約 11:25 小樽午餐。大正硝子館後步行至吉伊卡哇，13:20–14:05 是預留時段，入店以整理券為準。逛完接 LeTAO、童話十字路、群青・翠，17:05 到天狗山。下山後逛運河、吃飯，再回札幌到 Sandria 買 D4 早餐。",
   "4": "06:30 從 APA 出發，逛登別地獄谷，在溫泉街閻魔堂附近自選午餐，再直接開到藻岩山纜車山麓站。等天黑看夜景，下山後回 APA 停車、吃晚餐。",
   "5": "中島公園 11:00 離開，11:20 到うなぎ仲じま，11:30 用餐（已訂位）。餐後搭南北線到北12条，在北海道大學校園散步。14:40 左右離開校園，經大通轉東西線到白色戀人公園，16:00–18:00 看燈。回程在大通轉南北線到薄野，19:30 暫定飯店旁的トトリ本店燒肉，晚餐後有空再逛狸小路。",
   "6": "09:50 從 APA 走去搭東豐線，目標 10:45 到 Toriton 候位。午餐後步行逛啤酒博物館與 Ario，搭 JR 從苗穗到札幌。大丸與 8F 寶可夢中心一起逛，Stellar Place 有空再逛，接著走地下通道到大通、沿 Pole Town 往薄野。晚餐後步行回 APA。",
@@ -1650,6 +1660,17 @@ const spotLogistics = {
     access: "小樽市堺町3-1；電話0134-24-0011。接受現場候位，只收現金；有停車場。",
     infoUrl: "https://www.waraku1.jp/shop/05/",
     checkedAt: "2026/11/24"
+  },
+  "otaru-chiikawa": {
+    hours: "周邊店 09:30–17:30；雞蛋糕店 10:00–17:00，可能提前停止受理",
+    access: "北海道小樽市堺町6-1。兩間同址，堺町通內從大正硝子館步行串接 LeTAO；南小樽站步行約 8 分鐘",
+    tickets: "12/25 兩間都需各自的數位整理券，每店每人一張",
+    ticketNotes: "12/24 日本 20:00（台灣 19:00）在官方 LINE 先到先得。周邊店每人每日限入店一次，取得入店券也要看當日庫存。",
+    ticketUrl: "https://www.chiikawamogumogu.jp/2026/12/04/post-2868/",
+    infoUrl: "https://www.chiikawamogumogu.jp/stores/otaru/",
+    foodUrl: "https://www.chiikawamogumogu.jp/2026/11/17/post-2782/",
+    foodUrlLabel: "雞蛋糕店整理券公告",
+    checkedAt: "2026/12/13"
   },
   "otaru-gunjo-sui": {
     hours: "11:00–18:00（L.O.17:00）；週三、四休；12/25 特別營業及四人座位需確認",
@@ -2436,6 +2457,7 @@ const drivingPlaceOverrides = {
   "furano-kumagera": "くまげら 北海道富良野市日の出町3-22",
   "furano-yuiga-doxon": "唯我独尊 北海道富良野市日の出町11-8",
   "lawson-furano-kitanomine": "ローソン 富良野北の峰店 北海道富良野市北の峰町1-26",
+  "otaru-chiikawa": "ちいかわもぐもぐ本舗 小樽店 北海道小樽市堺町6-1",
   "otaru-gunjo-sui": "群青 翠 小樽市住ノ江2丁目2-4",
   "sapporo-fushimi-inari": "札幌伏見稲荷神社 札幌市中央区伏見2丁目2-17",
   "kamifurano-marumasu": "焼肉 まるます 北海道上富良野町緑町2丁目1-17",
@@ -2484,6 +2506,9 @@ const knownWalkingLegs = {
   "sapporo-beer-museum|ario-sapporo": "啤酒博物館與 Ario 相鄰，步行即可，不必開車",
   "noboribetsu-valley|noboribetsu-onsen-street": "地獄谷到登別溫泉街可步行串遊；雪地路滑請放慢腳步",
   "otaru-canal|taisho-glass": "小樽運河到大正硝子館建議步行，車輛停放處另確認",
+  "taisho-glass|otaru-chiikawa": "從大正硝子館沿堺町通步行到吉伊卡哇小樽店；兩店同址，按各自的整理券入店",
+  "otaru-chiikawa|letao-otaru-honten": "沿堺町通步行至 LeTAO 本店，車可留原停車場",
+  "otaru-chiikawa|otaru-meruhen-crossing": "沿堺町通步行至童話十字路",
   "taisho-glass|otaru-meruhen-crossing": "大正硝子館到童話十字路建議步行，車輛停放處另確認",
   "sapporo-pole-town|kinotoya-bake-pole-town": "沿 Pole Town 往薄野方向，照地下街店家指標步行到 KINOTOYA",
   "kinotoya-bake-pole-town|3coins-pole-town": "兩間店都在 Pole Town 地下街，步行即可"
@@ -3721,7 +3746,7 @@ function getStopNavigationMode(day, index, spotId) {
   if (day === 2 && ["sapporo-odori", "sapporo-susukino"].includes(spotId)
     && ["apa-sapporo-susukino-ekinishi", "sapporo-odori"].includes(previous)) return "walking";
   if (day === 3 && previous === "otaru-canal" && dayThreeDinnerIds.includes(spotId)) return "walking";
-  const otaruWalk = ["letao-otaru-honten", "otaru-canal", "taisho-glass", "otaru-meruhen-crossing", "otaru-sakaimachi"];
+  const otaruWalk = ["letao-otaru-honten", "otaru-canal", "taisho-glass", "otaru-chiikawa", "otaru-meruhen-crossing", "otaru-sakaimachi"];
   if (otaruWalk.includes(previous) && otaruWalk.includes(spotId)) return "walking";
   return "driving";
 }
@@ -6567,6 +6592,7 @@ function renderPrintReport() {
         ${row.transport ? `<p class="print-row-note"><strong>${escapeHtml(row.transport)}</strong></p>` : ""}
         <p class="print-row-note">${row.id === "hakodate-station-airport-bus" ? escapeHtml(dayTenBusCashNote) : row.id === "hakodate-airport" ? "國內線側下車後到國際線 1F。市區免稅品先辦海關確認，再託運。" : escapeHtml(concisePrintNote(row.note))}
           ${row.navigation?.url ? `<a class="print-row-links" href="${escapeHtml(row.navigation.url)}">${escapeHtml(row.navigation.label.startsWith("走到") ? row.navigation.label : "地圖")} ↗</a>` : ""}
+          ${row.id === "otaru-chiikawa" ? '<a class="print-row-links" href="https://lin.ee/Di0FUyj">官方 LINE ↗</a>' : ""}
         </p>
       </td>
     </tr>`).join("");

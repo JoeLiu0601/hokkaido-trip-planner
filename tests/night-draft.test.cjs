@@ -11,7 +11,8 @@ const runtime = vm.runInNewContext(timing + '\n' + source.slice(0, source.indexO
 test('D3 keeps LeTAO between the glass shop and the crossing, before the mountain', () => {
   const ids = runtime.buildPlan()[3];
   const index = ids.indexOf('letao-otaru-honten');
-  assert.equal(ids[index - 1], 'taisho-glass');
+  assert.equal(ids[index - 2], 'taisho-glass');
+  assert.equal(ids[index - 1], 'otaru-chiikawa');
   assert.equal(ids[index + 1], 'otaru-meruhen-crossing');
   assert.ok(index < ids.indexOf('otaru-tenguyama'));
   assert.equal(runtime.dailyTimingDrafts[3].rows.filter(row => row[3]?.includes('letao-otaru-honten')).length, 1);
