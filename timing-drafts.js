@@ -215,7 +215,7 @@ function buildDayThreeTimingDraft(stops) {
         [time.inari,"小樽稻荷神社","短暫參拜，只走安全開放區域。",["otaru-inari-shrine"],hasFushimi ? "約15分鐘" : "約20分鐘"]
       ] : []),
       [time.parking,"移車至堺町周邊停車場","玻璃店與童話十字路以步行串接，先確認車位與取車路程。"],
-      [time.glass,"大正硝子館",hasFushimi ? "短逛，晚到可先縮短，預留 LeTAO 採買與 15:30 群青・翠。" : "逛店約35分鐘，不含製作體驗。",["taisho-glass"],chiikawa ? "約25分鐘" : hasFushimi ? "約15分鐘" : "約35分鐘"],
+      [time.glass,"大正硝子館",chiikawa ? "先留25分鐘短逛，接著沿堺町通走去吉伊卡哇。" : hasFushimi ? "短逛，晚到可先縮短，預留 LeTAO 採買與 15:30 群青・翠。" : "逛店約35分鐘，不含製作體驗。",["taisho-glass"],chiikawa ? "約25分鐘" : hasFushimi ? "約15分鐘" : "約35分鐘"],
       ...(chiikawa ? [[time.chiikawa,"吉伊卡哇小樽店・周邊與雞蛋糕","12/24 日本 20:00（台灣 19:00）官方 LINE 搶券，兩店各需一人一張。13:20–14:05 先留 45 分；以取得的入店時段為準，沒拿到券就續逛堺町。",["otaru-chiikawa"],"約45分鐘・以整理券為準"]] : []),
       letao ? [time.letao,"LeTAO本店",hasFushimi ? "先買想帶走的品項，咖啡廳另留候位時間。" : "採買先留30分鐘，不含咖啡廳候位。",["letao-otaru-honten"],hasFushimi ? "約15分鐘" : "約30分鐘"] : [time.letao,"堺町步行、取暖與延誤緩衝","前面晚到可用這段吸收；留足移動與停車時間。"],
       [time.crossing,"童話十字路","路口短拍後取車前往群青。",["otaru-meruhen-crossing"],hasFushimi ? "約5分鐘" : "約15分鐘"],
