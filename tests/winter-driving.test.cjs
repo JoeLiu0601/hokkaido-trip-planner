@@ -128,6 +128,17 @@ test('D4 derived schedules preserve the plan and distinguish a feasible draft fr
   slots.forEach(([start, end], i) => { assert.ok(end >= start); if (i) assert.ok(start >= slots[i - 1][1]); });
 });
 
+test('D4 allows Tanukikoji after parking and dinner without changing the mountain slot', () => {
+  const { r, state } = setup();
+  const before = r.getDailyTimingDraft(4);
+  state.plan[4].push('tanukikoji-shopping-street');
+  assert.ok(r.isDailyTimingDraftApplicable(4));
+  const after = r.getDailyTimingDraft(4);
+  assert.deepEqual(after.rows.slice(0, -1), before.rows);
+  assert.match(after.route, /APA 停車.*晚餐.*狸小路/);
+  assert.equal(r.getTimingDraftForStop(4, 'tanukikoji-shopping-street').time.split('–')[0], before.rows.at(-1)[0].split('–')[1]);
+});
+
 test('D4 goes directly to Moiwa after the selected market lunch', () => {
   const { r, state } = setup();
   state.plan[4] = ['noboribetsu-valley', 'noboribetsu-onsen-ichiba', 'moiwa-yama'];

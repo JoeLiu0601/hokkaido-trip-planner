@@ -1414,7 +1414,8 @@ const winterTemplate = {
     "otaru-gunjo-sui",
     "otaru-tenguyama",
     "otaru-canal",
-    "sandria-honten"
+    "sandria-honten",
+    "otaru-inari-shrine"
   ],
   "4": [
     "noboribetsu-valley",
@@ -3671,6 +3672,11 @@ function getStopNavigation(day, index, spot, skipNakajimaPark = false, previousO
     return {url: daySixStepUrl({destination:drivingPlaceOverrides[spot.id],mode:"walking"}), label:"步行到COCONO", mode:"walking", beforeUrl: state.plan[5][index-1] === "shiroi-koibito-park" ? getDayFiveReturnUrl() : "", beforeLabel:"走到宮の沢站 5 號入口", note:state.plan[5][index-1] === "totori-honten" ? "飯後步行到薄野站旁的 COCONO。購物樓層一般 21:00 結束。" : "白色戀人結束先搭地鐵回 APA、吃晚餐，再步行到COCONO；購物樓層一般21:00結束，可與狸小路擇一或各縮短。"};
   }
   if (day === 6 && spot.id === "sapporo-fushimi-inari") return {url: getMapUrl(spot), label: "計程車目的地", mode: "", note: "晚餐後夜間參拜，請給司機看札幌市中央区伏見2丁目2-17。往返計程車與叫車等待另留時間，不預設夜間巴士接得上。"};
+  if (day === 4 && index >= 0 && state.plan[4]?.[index] === spot.id && spot.id === "tanukikoji-shopping-street") {
+    return { url: daySixStepUrl({destination: drivingPlaceOverrides[spot.id], mode: "walking"}), label: "晚餐後步行去狸小路", mode: "walking",
+      beforeUrl: daySixStepUrl({destination: getDrivingPlaceQuery(drivingStartHotels[4]), mode: "driving"}), beforeLabel: "先開車回 APA 停車",
+      note: getKnownWalkingLeg(day, index, spot.id) };
+  }
   if (day === 5 && index >= 0 && state.plan[5]?.[index] === spot.id && spot.id === "tanukikoji-shopping-street") {
     const destination = drivingPlaceOverrides[spot.id];
     const previous = previousOverride ?? state.plan[5][index - 1];
@@ -3981,6 +3987,7 @@ function getDrivingPlaceQuery(place) {
 }
 
 function getDrivingOriginForStop(day, index) {
+  if (day === 3 && state.plan[day]?.[index] === "otaru-inari-shrine" && getDailyTimingDraft(day).optionalIds.includes("otaru-inari-shrine")) return null;
   if (index > 0) {
     return spotById((state.plan[day] || [])[index - 1]);
   }
@@ -3988,6 +3995,7 @@ function getDrivingOriginForStop(day, index) {
 }
 
 function getKnownWalkingLeg(day, index, spotId) {
+  if (day === 4 && spotId === "tanukikoji-shopping-street") return "先開車回 APA 停車，晚餐後從薄野步行去狸小路。";
   const previousStop = (state.plan[day] || [])[index - 1];
   if (day === 6 && sapporoStationShoppingIds.includes(previousStop) && ["sapporo-pole-town", "kinotoya-bake-pole-town", "3coins-pole-town"].includes(spotId)) {
     return "從札幌站經チ・カ・ホ走到大通，再循地下街指標進 Pole Town。";
@@ -4148,6 +4156,7 @@ function getDriveInfoForStop(day, index, spotId) {
   if (getStopNavigationMode(day, index, spotId) === "walking") return "由目前位置步行前往｜雪地步行請留緩衝，主按鈕使用步行模式";
 
   const origin = getDrivingOriginForStop(day, index);
+  if (!origin && day === 3 && spotId === "otaru-inari-shrine") return "小樽市區有空再從目前位置導航，往返車程另計。";
   if (!origin) {
     return "自駕起點待確認｜請先確認出發地點";
   }

@@ -57,6 +57,14 @@ test('latest D3 uses the released shrine time for a timed Chiikawa stop', () => 
   assert.equal(api.isDailyTimingDraftApplicable(3), true);
   const draft = api.getDailyTimingDraft(3);
   assert.ok(!draft.rows.some(row => row[3]?.some(id => ['sapporo-fushimi-inari', 'otaru-inari-shrine'].includes(id))));
+  const shrine = 'otaru-inari-shrine';
+  assert.equal(state.plan[3].filter(id => id === shrine).length, 1);
+  assert.ok(draft.optionalIds.includes(shrine));
+  assert.equal(api.getTimingDraftForStop(3, shrine).optional, true);
+  assert.doesNotMatch(draft.route, /小樽稻荷/);
+  state.plan[3] = state.plan[3].filter(id => id !== shrine);
+  assert.deepEqual(api.getDailyTimingDraft(3).rows, draft.rows);
+  assert.equal(api.getTimingDraftForStop(3, shrine), null);
   assert.equal(api.getTimingDraftForStop(3, 'otaru-chiikawa').time, '13:20–14:05');
   assert.match(api.getTimingDraftForStop(3, 'otaru-chiikawa').note, /12\/24 日本 20:00.*兩店各需一人一張/);
   assert.equal(api.getTimingDraftForStop(3, 'letao-otaru-honten').time, '14:05–14:35');

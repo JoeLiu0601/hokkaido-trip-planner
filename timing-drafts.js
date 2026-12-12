@@ -57,7 +57,7 @@ const dailyTimingDrafts = {
   4: {
     intro: "藻岩山夜景是 D4 必去重點；白鳥大橋與幸福之鐘有空再去，建議最多挑一處。",
     route: "APA → 登別地獄谷／溫泉街午餐 → 室蘭備選（有空再去）→ 藻岩山（必去）→ APA",
-    stopGroups: [["noboribetsu-valley"],["noboribetsu-onsen-street","noboribetsu-onsen-ichiba"],["muroran-hakucho-bridge-view"],["happiness-bell"],["moiwa-yama"]],
+    stopGroups: [["noboribetsu-valley"],["noboribetsu-onsen-street","noboribetsu-onsen-ichiba"],["muroran-hakucho-bridge-view"],["happiness-bell"],["moiwa-yama"],["tanukikoji-shopping-street"]],
     requiredIds: ["noboribetsu-valley","moiwa-yama"],
     optionalIds: ["noboribetsu-onsen-ichiba","muroran-hakucho-bridge-view","happiness-bell"],
     rows: [],
@@ -185,8 +185,11 @@ function buildDayThreeTimingDraft(stops) {
   }
   const letao = stops.includes("letao-otaru-honten");
   const hasFushimi = stops.includes("sapporo-fushimi-inari");
-  const hasOtaruInari = stops.includes("otaru-inari-shrine");
-  const chiikawa = stops.includes("otaru-chiikawa") && !hasOtaruInari && !hasFushimi;
+  const chiikawa = stops.includes("otaru-chiikawa") && !hasFushimi;
+  // 兼容原先午餐後固定參拜的舊行程。新版的稻荷不參與主線估時。
+  const inari = "otaru-inari-shrine";
+  const flexibleInari = stops.includes(inari) && (stops.includes("otaru-chiikawa") || stops.at(-1) === inari);
+  const hasOtaruInari = stops.includes(inari) && !flexibleInari;
   const shrineIds = hasFushimi ? ["sapporo-fushimi-inari"] : [];
   const shrineRoute = hasFushimi ? " → 伏見稻荷" : "";
   const time = chiikawa
@@ -202,7 +205,10 @@ function buildDayThreeTimingDraft(stops) {
     route: `APA → 北海道神宮${shrineRoute} → 手稻神社 → 小樽午餐${hasOtaruInari ? " → 小樽稻荷" : ""} → 大正硝子${chiikawa ? " → 吉伊卡哇" : ""}${letao ? " → LeTAO" : ""} → 童話十字路 → 群青・翠 → 天狗山夜景 → 運河 → 晚餐 → Sandria → APA`,
     stopGroups: [["hokkaido-shrine"],...shrineIds.map(id => [id]),["teine-shrine"],lunchIds,["otaru-inari-shrine"],["taisho-glass"],...(chiikawa ? [["otaru-chiikawa"]] : []),["letao-otaru-honten"],["otaru-meruhen-crossing"],["otaru-gunjo-sui"],["otaru-tenguyama"],["otaru-canal"],dayThreeDinnerIds,["sandria-honten"]],
     requiredIds: ["hokkaido-shrine",...shrineIds,"teine-shrine",...(hasOtaruInari ? ["otaru-inari-shrine"] : []),"taisho-glass","otaru-meruhen-crossing","otaru-gunjo-sui","otaru-tenguyama","otaru-canal","sandria-honten"],
-    optionalIds: [],
+    optionalIds: flexibleInari ? [inari] : [],
+    flexibleTimings: flexibleInari ? {
+      [inari]: {time: "彈性參拜", optional: true, optionalLabel: "有空再去", duration: "約 1 小時", note: "在小樽有空再繞去，含往返與參拜先留約 1 小時。優先配合吉伊卡哇整理券與群青・翠的時間。"}
+    } : {},
     rows: [
       ["07:45–08:45","開車：APA → 北海道神宮","早餐、清車積雪先完成；含冬季行車、停車與步行先留1小時，仍以9點前抵達為目標。"],
       ["08:45–09:35","北海道神宮","08:45 先參拜、拍照，09:00 授與所開門後買梅酒「神宮の梅」＋御守；梅酒供應與限量依當天公告。",["hokkaido-shrine"],"約50分鐘"],
@@ -521,6 +527,12 @@ function dayFourDriveMinutes(leg, factor) {
   return Math.ceil((leg.minutes * factor + leg.buffer) / 5) * 5;
 }
 
+function addDayFourShopping(stops, add) {
+  if (stops.includes("tanukikoji-shopping-street")) {
+    add(60, "晚餐後步行逛狸小路", "車留在 APA，從薄野步行到狸小路。晚到就挑還在營業的店逛，累了可直接回飯店。", ["tanukikoji-shopping-street"], "含步行約 1 小時");
+  }
+}
+
 function calculateDayFourScenario(stops, factor = 1.5) {
   const bridge = stops.includes("muroran-hakucho-bridge-view");
   const cape = stops.includes("happiness-bell");
@@ -559,6 +571,7 @@ function calculateDayFourScenario(stops, factor = 1.5) {
   drive("hotel");
   const hotelArrival = clock;
   add(60, "下山後晚餐（店家待選）", "暫抓回 APA 停車後，就近在薄野用餐。實際時間依下山與交通調整，出發前看店家最後點餐時間。");
+  addDayFourShopping(stops, add);
   return { rows, legIds, drivingMinutes, moiwaArrival, moiwaFinish, hotelArrival, exceedsOperatingWindow: moiwaFinish > 21 * 60 + 50, bridge, cape };
 }
 
@@ -579,7 +592,7 @@ function buildDayFourTimingDraft(stops) {
   }
   return { ...dailyTimingDrafts[4],
     intro: `藻岩山夜景必去；${stopsLabel}。${normal.bridge || normal.cape ? "完整規劃包含目前清單中的室蘭備選，略過可提早抵達。" : ""}本表以 Google 11/03參考車程 ×1.5＋各段停車／休息緩衝規劃；×2 情境約 ${dayFourTime(conservative.moiwaArrival)} 抵藻岩山山麓站，詳細依據可展開查看。`,
-    route: `APA → 登別地獄谷／溫泉街午餐${normal.bridge ? " → 白鳥大橋（有空再去）" : ""}${normal.cape ? " → 幸福之鐘（有空再去）" : ""} → 藻岩山（必去）→ APA 停車 → 晚餐（店家待選）`,
+    route: `APA → 登別地獄谷／溫泉街午餐${normal.bridge ? " → 白鳥大橋（有空再去）" : ""}${normal.cape ? " → 幸福之鐘（有空再去）" : ""} → 藻岩山（必去）→ APA 停車 → 晚餐（店家待選）${stops.includes("tanukikoji-shopping-street") ? " → 步行逛狸小路" : ""}`,
     rows,
     driveReview: { normal, conservative },
     notes: [
@@ -613,6 +626,7 @@ function buildDayFourShrineTimingDraft(stops) {
     add(factor === 1.5 ? 45 : 60, "開車回APA、停車", "含雪天市區交通與停車的規劃預留；今天有車，不套用D6計程車安排。");
     const hotelArrival = clock;
     add(75, "APA附近晚餐與休息", "先回飯店停車再就近用餐，餐廳當天決定；若時間已晚，改有開的店或便利商店，回飯店休息。");
+    addDayFourShopping(stops, add);
     return {rows, shrineArrival, hotelArrival};
   };
   const normal = scenario(1.5), conservative = scenario(2);
