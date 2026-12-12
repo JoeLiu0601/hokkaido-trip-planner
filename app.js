@@ -117,7 +117,7 @@ const spots = [
     season: ["winter"],
     time: "1h",
     best: "北海道蕎麥、自家石磨製粉、手打蕎麥麵",
-    desc: "使用北海道蕎麥、自家石磨製粉的手打蕎麥麵店，安排在日之出公園後的上富良野午餐。預算約 ¥1,000–2,000；11:00–16:00（最後點餐 15:30），售完提早結束，週一、二休（國定假日例外）。不接受訂位、只收現金，滿座先在店內登記；若選這間可縮短公園停留，靠近 11:00 到店。停車約 8 格，滿位依店家指示停見晴台公園停車場，勿停路邊；店家 12 月行事曆未列 12/24 為休息日，出門前仍看看當天有無臨時休業。",
+    desc: "使用北海道蕎麥、自家石磨製粉的手打蕎麥麵店，安排在日之出公園後的上富良野午餐。預算約 ¥1,000–2,000；11:00–16:00（最後點餐 15:30），售完提早結束，週一、二休（國定假日例外）。不接受訂位、只收現金，滿座先在店內登記。停車約 8 格，滿位依店家指示停見晴台公園停車場，勿停路邊；店家 12 月行事曆未列 12/24 為休息日，出門前仍看看當天有無臨時休業。",
     highlight: "D2 午餐備選"
   },
   {
@@ -5662,7 +5662,7 @@ function airportBusTimetableHtml() {
 }
 
 function getDayTwoLunchInsertionIndex(ids) {
-  if (state.selectedDay !== 2) return -1;
+  if (state.selectedDay !== 2 || ids.includes("kamifurano-mansaku")) return -1;
   const park = ids.indexOf("hinode-park");
   if (park >= 0) return park + 1;
   const lunch = ids.findIndex(id => dayTwoLunchIds.includes(id));

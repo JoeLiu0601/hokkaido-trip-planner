@@ -29,8 +29,9 @@ function setup() {
 
 test('D2 candidates follow Hinode, fall back before lunch/terrace and stay out of Plan B', () => {
   const c = setup(), f = c.runtime.getDayTwoLunchInsertionIndex;
-  assert.equal(f(c.state.plan[2]), c.state.plan[2].indexOf('hinode-park') + 1);
-  assert.equal(f(['kamifurano-mansaku', 'ningle-terrace']), 0);
+  assert.equal(f(c.state.plan[2]), -1);
+  assert.equal(f(['hinode-park','ningle-terrace']), 1);
+  assert.equal(f(['kamifurano-mansaku', 'ningle-terrace']), -1);
   assert.equal(f(['biei-shrine', 'ningle-terrace']), 1);
   assert.equal(f(['shiroi-koibito-park', 'sapporo-susukino']), -1);
   c.state.selectedDay = 3;
