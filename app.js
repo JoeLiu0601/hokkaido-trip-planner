@@ -636,8 +636,8 @@ const spots = [
     season: ["winter"],
     time: "1.5h",
     best: "元旦初詣、祈福、跨年儀式感",
-    desc: "位於谷地頭地區的神社，可依個人喜好安排參拜。2026/12/31–2027/1/1 參拜與授與所時間仍待確認；若深夜前往，請先安排往返交通。",
-    highlight: "谷地頭參拜"
+    desc: "D9 跨年初詣。23:00 從 La’gent Stay 函館站前搭計程車，約 23:20 抵達附近，依現場引導排隊。午夜參拜後預計 00:45 搭車回飯店。去回程都要先確認，石階積雪注意防滑。",
+    highlight: "跨年初詣"
   },
   {
     id: "hakodate-airport",
@@ -1248,9 +1248,9 @@ const spots = [
     type: "神社參拜",
     season: ["winter"],
     time: "1h",
-    best: "D9 午夜初詣主選、函館山山麓、元町",
-    desc: "D9 午夜初詣主選。12/31 白天先向護國神社確認午夜能否參拜（0138-23-0950），再請飯店確認四人往返的計程車和回程上車處。開放與往返都確認、天候也適合時，約 23:15 從飯店出發；出發前仍有一項未確認，就留在飯店跨年。",
-    highlight: "D9 初詣主選"
+    best: "函館山山麓、元町、祈求良緣",
+    desc: "位於護國神社坂上方，以祈求良緣聞名。",
+    highlight: "元町散步"
   },
   {
     id: "ajisai-honten-hakodate",
@@ -1480,7 +1480,7 @@ const winterTemplate = {
     "hachimanzaka",
     "kanemori-warehouse",
     "hakodate-mt",
-    "hakodate-gokoku-shrine"
+    "hakodate-hachimangu"
   ],
   "10": [
     "morning-market",
@@ -1529,7 +1529,7 @@ const daySummaries = {
   "6": "09:10 從 APA 走去搭東豐線，10:00–10:15 到 Toriton 候位。11:00 開門，入座後吃約 1 小時，搭 12:09 或 12:39 東63 到 Ario 站，先參觀啤酒博物館再逛商場，搭 JR 從苗穗到札幌。大丸與 8F 寶可夢中心一起逛，Stellar Place 有空再逛，接著走地下通道到大通、沿 Pole Town 往薄野。晚餐後步行回 APA。",
   "7": "約07:00從札幌APA退房出發，冬季含休息先抓約3小時、約10:00到真狩村；多出的時間留給休息與羊蹄山短拍，午餐仍等11:30後供餐。午餐後經SAIRO展望台到洞爺湖，15:15左右入住Toya Kohan Tei；不安排火口，下午留給泡湯與休息。車程為冬季估計。",
   "8": "07:00 從洞爺湖出發，約10:45到函館飯店寄行李、加油還車，再吃函館站前小丑漢堡，搭市電去五稜郭。公園有餘裕才短逛；15:30到塔購票、16:00–17:30看日景轉夜景，之後到對面的回轉壽司旬花吃晚餐，約20:05回飯店入住。湖畔亭早餐07:00開始，這版自備；車程與候餐皆為估計。",
-  "9": "原主線 09:30 從 La'gent Stay 函館站前出發，八幡坂與金森後提早上函館山；晚餐後回飯店休息。若 D8 沒逛五稜郭公園，可視當天狀況選擇早上補逛，也可不補；採用需重估上午交通與出發時間，不影響下午上山優先。護國神社午夜初詣仍須確認開放與往返交通。",
+  "9": "原主線 09:30 從 La'gent Stay 函館站前出發，八幡坂與金森後提早上函館山；晚餐後回飯店休息。若 D8 沒逛五稜郭公園，可視當天狀況選擇早上補逛，也可不補；採用需重估上午交通與出發時間，不影響下午上山優先。23:00 搭計程車前往函館八幡宮跨年，請先確認午夜開放與往返車輛。",
   "10": `朝市確認有開才短逛；未開就改函館站內逛街備案，10:00 前退房帶齊行李後去車站。採原元町路線則 10:15 前退房寄行李。兩條路線都以 13:10 前到函館站前 11 號乘車處為目標。元旦首選 ${dayTenBusTime} 帝產巴士，約 14:10 進國際線航廈；JX861 18:00 起飛。`
 };
 const dayOneTimingDraft = {
@@ -1597,9 +1597,9 @@ const dayNineTimingDraft = {
     time: "15:30–17:00", duration: "約 1.5 小時",
     note: "14:15 離開海灣，目標 14:45 到山麓站，預留約 45 分鐘購票、排隊與上山。15:30–17:00 看日景轉夜景，冷時到室內取暖；17:00 開始排隊下山，連回站前交通留至 18:15。12/31 末班上山 17:30、下山 19:00，遇風雪仍以當日營運為準。"
   },
-  "hakodate-gokoku-shrine": {
-    time: "23:40–翌日00:30", duration: "約 50 分（待確認）",
-    note: "晚餐後回飯店休息。12/31 白天確認神社午夜開放、四人去回程計程車及接車點。22:45 再核對天候與車況，有把握才於約 23:15 出發；約 00:30 搭已安排的車回飯店。開放或車輛未確認，或遇風雪，就在飯店跨年。"
+  "hakodate-hachimangu": {
+    time: "23:20–翌日00:45", duration: "含排隊約 85 分鐘",
+    note: "23:00 從飯店搭計程車到函館八幡宮（谷地頭町2-5），午夜初詣。先約好四人接送與回程上車點，預計 00:45 回程、01:30 前回飯店。若人潮多，提早聯絡司機調整。開放、車輛或天候不合適就在飯店跨年。"
   }
 };
 const dayNineTimedStopIds = Object.keys(dayNineTimingDraft);
@@ -1612,11 +1612,12 @@ const dayNineSchedule = [
   ["14:15–15:30", "前往山麓站、購票候車與上山", "14:45 抵達山麓站為目標，積雪時可改搭計程車；上山候車先留 45 分鐘。"],
   ["15:30–17:00", "函館山日景 → 夜景", "16:30–17:00 作為冬季夜景觀賞目標，並非精確日落預報；室內外交替取暖。"],
   ["17:00–18:15", "排隊下山 → 函館站前", "搭纜車回山麓站，步行下坡到十字街電停，搭 2 或 5 系統往湯の川，在函館駅前下車、步行回飯店。12/31 官方末班下山 19:00。先留約 45 分鐘下山、再留 30 分鐘回站前；坡道結冰或市電候車較久時，可從山麓站搭計程車。"],
-  ["18:15–19:15", "站前晚餐", "先確認餐廳 12/31 營業與最後點餐時間，避免跨年晚間臨時找不到店。"],
-  ["19:15–22:45", "回飯店休息", "補暖、充電、整理防滑鞋與保暖衣物，保留晚上的體力。"],
-  ["22:45–23:40", "確認後出發前往護國神社", "白天先向神社確認午夜開放，請飯店協助安排四人去回程車輛。22:45 核對天候與接車資訊，約 23:15 出發。"],
-  ["23:40–翌日00:30", "護國神社跨年初詣（條件式）", "午夜開放和往返車輛都確認、天候也適合才去；任一項未確定就留在飯店跨年。"],
-  ["翌日00:30–01:10", "搭已安排的車回飯店", "在事前約好的地點上車；跨年深夜不依賴市電或臨時叫車。"]
+  ["18:15–19:30", "站前晚餐", "先確認餐廳 12/31 營業與最後點餐時間，避免跨年晚間臨時找不到店。"],
+  ["19:30–22:30", "回飯店休息", "補暖、充電、整理防滑鞋與保暖衣物，保留晚上的體力。"],
+  ["22:30–23:00", "確認往返接送", "白天先向函館八幡宮確認午夜參拜，請飯店協助預約四人來回計程車。出門前再次核對天候與接車點。"],
+  ["23:00–23:20", "計程車：飯店 → 函館八幡宮", "目的地：函館八幡宮（函館市谷地頭町2-5）。若有交通管制，依司機指示下車步行。"],
+  ["23:20–翌日00:45", "函館八幡宮排隊、午夜初詣", "午夜開放和往返車輛都確認、天候也適合才去；任一項未確定就留在飯店跨年。"],
+  ["翌日00:45–01:30", "計程車返回 La’gent Stay 函館站前", "在事前約好的地點上車；跨年深夜不依賴市電或臨時叫車。"]
 ];
 
 const dayTenTimingDraft = {
@@ -2298,8 +2299,10 @@ const spotLogistics = {
     access: "地址：函館市五稜郭町29-22。市電五稜郭公園前站步行約 10 分鐘；設有 7 個免費停車位"
   },
   "hakodate-hachimangu": {
-    hours: "2026/12/31-2027/1/1 正式時間尚未公告；往年授與所 12/31 至 24:00、1/1 於 00:00 後延長開放",
-    access: "函館市電谷地頭站步行約 5-10 分鐘；跨年午夜市電可能已收班，初詣往返先確認末班或安排計程車"
+    hours: "2027 年旅遊指南列元旦 00:00 新年開扉祭、歲旦祭。當晚參拜動線與授與所時間請行前確認。",
+    access: "函館市谷地頭町2-5，電話 0138-22-3636。跨年請事先安排往返計程車。",
+    infoUrl: "https://rurubu.jp/andmore/spot/80000378/hatsumode",
+    checkedAt: "2026/12/13"
   },
   "hakodate-mt": {
     tickets: "成人纜車往返 ¥1,800",
@@ -3517,7 +3520,7 @@ function getHakodateTransport(day, spotId, previous) {
         walk("先從金森倉庫步行到山麓站。12/31 纜車末班上山 17:30、下山 19:00；依行程 17:00 開始排隊下山。", "步行到函館山纜車山麓站", drivingPlaceOverrides[spotId]),
         walk("回到山麓站後，沿坡走到「十字街」市電站。路面滑或排隊太久時可從山麓站搭計程車回飯店。", "下山後步行到十字街電停", jujigai),
         tram(inbound + "，在「函館駅前」下車。", jujigai, station),
-        walk("步行回飯店附近吃飯、休息。午夜到護國神社的來回計程車，白天先請飯店協助確認。", "步行回 La’gent Stay", hotel)
+        walk("步行回飯店附近吃飯、休息。午夜初詣的來回計程車，白天先請飯店協助確認。", "步行回 La’gent Stay", hotel)
       ]
     };
   }
@@ -3840,8 +3843,7 @@ function isDayOneTimingDraftApplicable() {
 
 function isDayNineTimingDraftApplicable() {
   const stops = state.plan[9] || [];
-  return stops.filter(id => id === "hakodate-hachimangu").length <= 1
-    && JSON.stringify(stops.filter(id => id !== "hakodate-hachimangu")) === JSON.stringify(dayNineTimedStopIds);
+  return JSON.stringify(stops) === JSON.stringify(dayNineTimedStopIds);
 }
 
 function isDayTenTimingDraftApplicable() {
@@ -3896,9 +3898,7 @@ function isDayTimingDraftApplicable(day) {
 
 function getTimingDraftForStop(day, spotId) {
   if (day === 1 && isDayOneTimingDraftApplicable()) return dayOneTimingDraft[spotId] || null;
-  if (day === 9 && isDayNineTimingDraftApplicable()) return spotId === "hakodate-hachimangu"
-    ? {time: "初詣備選 · 與護國擇一", duration: "往返時間另確認", optional: true, note: "護國神社仍為午夜主安排，八幡宮只保留替代選項，不在看完夜景後連跑兩間。若要換去，先確認2026/12/31午夜開放與往返計程車，再重新安排初詣時段。"}
-    : dayNineTimingDraft[spotId] || null;
+  if (day === 9 && isDayNineTimingDraftApplicable()) return dayNineTimingDraft[spotId] || null;
   if (day === 10 && isDayTenTimingDraftApplicable()) return dayTenTimingDraft[spotId] || null;
   const draft = getDailyTimingDraft(day);
   if (!draft || !isDailyTimingDraftApplicable(day)) return null;
@@ -3926,8 +3926,8 @@ function dayNineTimingDraftHtml(headingId = "day-timing-title") {
     <details class="day-schedule"><summary>查看完整規劃（午餐／休息／跨年）</summary>
       <ol>${dayNineSchedule.map(([time, title, note]) => `<li><strong class="day-schedule-time">${escapeHtml(time)}</strong><span><b>${escapeHtml(title)}</b><small>${escapeHtml(note)}</small></span></li>`).join("")}</ol>
     </details>
-    <p>護國神社 2026/12/31 午夜開放及深夜往返車輛尚未確認。12/31 白天聯絡神社，再請飯店協助確認去回程接車。出發前仍有一項不確定，或天候不佳，就在飯店跨年。</p>
-    <p class="day-schedule-sources">行前再看：<a href="https://334.co.jp/news/2026/1123-22350/" target="_blank" rel="noopener noreferrer">函館山跨年末班公告</a> · <a href="https://hakodate-kanemori.com/" target="_blank" rel="noopener noreferrer">金森倉庫</a> · <a href="tel:+81138230950">護國神社 0138-23-0950</a> · <a href="https://www.city.hakodate.hokkaido.jp/docs/2023052900065/" target="_blank" rel="noopener noreferrer">函館市計程車資訊</a> · <a href="https://www.city.hakodate.hokkaido.jp/docs/2014012100939/" target="_blank" rel="noopener noreferrer">函館市電</a></p>`;
+    <p>函館八幡宮跨年參拜動線與往返車輛仍需確認。12/31 白天聯絡神社，再請飯店協助確認去回程接車。出發前仍有一項不確定，或天候不佳，就在飯店跨年。</p>
+    <p class="day-schedule-sources">行前再看：<a href="https://334.co.jp/news/2026/1123-22350/" target="_blank" rel="noopener noreferrer">函館山跨年末班公告</a> · <a href="https://hakodate-kanemori.com/" target="_blank" rel="noopener noreferrer">金森倉庫</a> · <a href="tel:+81138223636">函館八幡宮 0138-22-3636</a> · <a href="https://www.city.hakodate.hokkaido.jp/docs/2023052900065/" target="_blank" rel="noopener noreferrer">函館市計程車資訊</a> · <a href="https://www.city.hakodate.hokkaido.jp/docs/2014012100939/" target="_blank" rel="noopener noreferrer">函館市電</a></p>`;
 }
 
 function dayTenTimingDraftHtml(headingId = "day-timing-title") {
@@ -4113,7 +4113,7 @@ const hakodateTransitLegs = {
   "9|hakodate-mt|hakodate-gokoku-shrine": "先搭纜車下山，再回市區吃飯休息；午夜初詣前另前往護國神社，勿在山上等到跨年。神社靠近山麓站，深夜往返飯店先安排計程車；當年夜間開放需確認",
   "9|kanemori-warehouse|hakodate-gokoku-shrine": "從金森倉庫步行經元町坡道到函館護國神社；積雪時注意防滑，也可搭計程車",
   "9|hakodate-gokoku-shrine|hakodate-mt": "從函館護國神社步行到函館山纜車山麓站，再搭纜車上山；跨年當天先確認末班",
-  "9|hakodate-mt|hakodate-hachimangu": "先搭纜車下山；跨年深夜前往函館八幡宮建議搭計程車，返飯店也請預留交通。市電 2 系統到谷地頭只適用於仍有班次時",
+  "9|hakodate-mt|hakodate-hachimangu": "下山後回函館站前吃晚餐、回飯店休息。23:00 搭預約計程車前往函館八幡宮，00:45 在約定地點搭車回飯店",
   "10|morning-market|motomachi": "朝市有開才短逛；10:15 前回 La'gent Stay 退房並寄放行李。步行到函館駅前電停，搭往谷地頭／函館どつく前方向的市電到十字街，再步行上坡逛元町",
   "10|motomachi|hakodate-station-airport-bus": "11:45 從元町下坡到十字街，搭往湯の川方向的市電到函館駅前，回 La'gent Stay 取行李，再步行到函館站前巴士總站。13:10 前到 11 號乘車處。",
   "10|hakodate-station-airport-bus|hakodate-airport": `函館帝產巴士從函館站前到機場，元旦首選 ${dayTenBusTime}；雪天另留緩衝，回程 JX861 18:00 起飛。`,

@@ -245,7 +245,7 @@
   function isOptional(id, day = state.selectedDay) {
     const draft = typeof getDailyTimingDraft === "function" ? getDailyTimingDraft(day) : typeof dailyTimingDrafts === "undefined" ? null : dailyTimingDrafts[day];
     if (day === 4) return dayFourOptionalStopIds.includes(id);
-    if (day === 9) return id === "hakodate-hachimangu";
+    if (day === 9) return false;
     return travelTools.optional(day, id, draft, dayOneTimingDraft);
   }
 
@@ -274,7 +274,7 @@
       hachimanzaka: "飯店步行到函館駅前，搭 5 系統往函館どつく前→末廣町（末広町）下車，再上坡拍港景；2 系統不經這站。",
       "kanemori-warehouse": "八幡坂下坡後逛金森；午餐與咖啡安排在海灣周邊，14:15 離開。",
       "hakodate-mt": "14:45 抵達山麓站為目標，預留排隊；下午上山看日景轉夜景，17:00 開始下山。",
-      "hakodate-gokoku-shrine": "午夜開放、往返計程車及天候都確認後，約 23:15 搭車前往。任一項未確定就在飯店跨年。",
+      "hakodate-hachimangu": "確認開放、往返計程車與天候後，23:00 從飯店搭車前往函館八幡宮，00:45 回程。任一項未確定就在飯店跨年。",
       "morning-market": "朝市有開才去；未開改函館站內備案，取代元町往返。退房帶著行李去車站採買、吃午餐，13:10 前到機場巴士乘車處。",
       motomachi: "10:15 前退房寄行李；函館駅前搭 2 往谷地頭／5 往函館どつく前→十字街下車。11:45 折返，搭往湯の川→函館駅前。",
       "hakodate-airport": "14:10 前後到國際線 1F 為目標；JX861 18:00 起飛，星宇櫃檯一般 15:30 開始、17:00 截止報到。"
@@ -592,7 +592,7 @@
       "ramen-haruka": "拉麵悠", "tanukikoji-shopping-street": "狸小路", "lucky-pierrot-hakodate-station": "站前小丑漢堡",
       "hakodate-shunka-sushi": "旬花迴轉壽司", "hokkaido-shikisai-hakodate": "函館站採買",
       "d8-luggage-drop": "飯店寄行李", "d8-car-return": "加油還車",
-      "hakodate-gokoku-shrine": "護國神社初詣"
+      "hakodate-hachimangu": "八幡宮初詣"
     };
     return `<section class="journey-map-shell winter-map-shell" aria-label="Day ${state.selectedDay} 插畫路線與播放">
       <div class="winter-map-topline"><span>${escapeHtml(areas.join(" → ") || scenes.days[state.selectedDay - 1].place)}</span><span>路線示意</span></div>

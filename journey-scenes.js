@@ -54,7 +54,7 @@
   function spotIcon(spot) {
     if (/巴士/.test(spot.type)) return "bus";
     if (/機場/.test(spot.name)) return "airport";
-    if (/神社|神宮/.test(spot.name)) return "torii";
+    if (/神社|神宮|八幡宮/.test(spot.name)) return "torii";
     if (/五稜郭/.test(spot.name)) return "fort";
     if (/運河/.test(spot.name)) return "canal";
     if (/地獄|溫泉/.test(spot.name)) return "onsen";

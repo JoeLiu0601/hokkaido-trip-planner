@@ -69,7 +69,7 @@ const cases = [
   ['D9 Hachimanzaka by transit', 9, ['hachimanzaka'], 'transit'],
   ['D9 bay walk', 9, ['hachimanzaka', 'kanemori-warehouse'], 'walking'],
   ['D9 ropeway base on foot', 9, ['kanemori-warehouse', 'hakodate-mt'], 'walking'],
-  ['D9 midnight shrine is a taxi destination map', 9, ['hakodate-mt', 'hakodate-gokoku-shrine'], ''],
+  ['D9 midnight shrine is a taxi destination map', 9, ['hakodate-mt', 'hakodate-hachimangu'], ''],
   ['D10 morning market on foot', 10, ['morning-market'], 'walking'],
   ['D10 walk to bus boarding point', 10, ['motomachi', 'hakodate-station-airport-bus'], 'walking'],
   ['D10 airport by transit', 10, ['hakodate-station-airport-bus', 'hakodate-airport'], 'transit']

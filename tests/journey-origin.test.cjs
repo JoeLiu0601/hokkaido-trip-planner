@@ -212,16 +212,16 @@ test('D1 retains the timed airport origin and empty itineraries add no departure
 test('road playback uses the selected route time after midnight and falls back when stops are reordered', () => {
   const { r } = setup({
     'hachimanzaka': { time: '10:10–11:00' },
-    'hakodate-gokoku-shrine': { time: '23:40–翌日00:30' }
+    'hakodate-hachimangu': { time: '23:20–翌日00:45' }
   });
-  const ids = ['hachimanzaka', 'hakodate-gokoku-shrine'];
+  const ids = ['hachimanzaka', 'hakodate-hachimangu'];
   const timed = r.start(9, ids);
   assert.equal(timed.timed, true);
   assert.equal(timed.min, 570);
-  assert.equal(timed.max, 1470);
+  assert.equal(timed.max, 1485);
   assert.equal(r.playbackPosition().id, timed.origin.id);
   r.preview(timed.max);
-  assert.equal(r.playbackPosition().label, '翌日 00:30');
+  assert.equal(r.playbackPosition().label, '翌日 00:45');
   assert.equal(r.playbackPosition().id, ids[1]);
   assert.equal(r.start(9, ids.reverse()).timed, false);
 });
