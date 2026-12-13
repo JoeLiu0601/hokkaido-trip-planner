@@ -288,3 +288,22 @@ test('Google Maps links cover all days within mobile limits without changing the
   assert.match(station, /国内線/);
   assert.match(station, /国際線/);
 });
+
+test('D5 exposes Maruyama transit back to APA above the foldout and after the itinerary', () => {
+  const { r, statuses } = setup();
+  for (const origin of ['マルヤマクラス','焼肉徳寿']) {
+    const html = r.travel(5);
+    const top = html.split('class="gm-legs"')[0];
+    const route = top.match(/href="([^"]+)" data-mode="transit"[^>]*><span>回飯店/)[1];
+    const params = new URL(route.replaceAll('&amp;', '&')).searchParams;
+    assert.ok(params.get('origin').includes(origin));
+    assert.match(params.get('destination'), /アパホテル/);
+    assert.equal(params.get('travelmode'), 'transit');
+    assert.ok(html.indexOf('gm-return') > html.indexOf('journey-timeline-section'));
+    assert.ok(html.split('gm-return')[1].includes(route));
+    statuses['maruyama-class'] = 'skipped';
+  }
+  statuses['tokuju-n-place'] = 'skipped';
+  assert.doesNotMatch(r.travel(5), /gm-return|<span>回飯店/);
+  assert.doesNotMatch(r.travel(6), /gm-return/);
+});

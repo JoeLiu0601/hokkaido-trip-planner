@@ -915,25 +915,48 @@
     return legs;
   }
 
+  const mapName = id => mapsPlaces[id]?.[0] || travelSpot(id).name;
+  const place = id => mapsPlaces[id]?.[1] || drivingPlaceOverrides[id] || [mapName(id), travelSpot(id).area, "北海道"].join(" ");
+  const tripUrl = (route, mode) => {
+    if (mode === "shuttle") return "https://www.nipponrentacar.co.jp/shop/area/hokkaido/chitoseair.html";
+    if (mode === "inside") return "https://www.google.com/maps/search/?" + new URLSearchParams({api:"1",query:place(route.at(-1))});
+    const points = route.map(place);
+    const params = new URLSearchParams({api:"1", origin:points[0], destination:points.at(-1), travelmode:mode === "taxi" ? "driving" : mode});
+    if (points.length > 2) params.set("waypoints", points.slice(1, -1).join("|"));
+    return "https://www.google.com/maps/dir/?" + params;
+  };
+
+  function maruyamaReturn(stops) {
+    const from = stops.at(-1);
+    return state.selectedDay === 5 && ["maruyama-class", "tokuju-n-place"].includes(from) ? from : null;
+  }
+
+  function maruyamaReturnHtml(ids) {
+    if (state.selectedDay !== 5) return "";
+    const from = maruyamaReturn(ids.filter(id => statusFor(id) !== "skipped"));
+    if (!from) return "";
+    const href = tripUrl([from, mapsHotel[2]], "transit");
+    return `<section class="gm-return">
+      <h3>回飯店 · 圓山 → 札幌 APA</h3>
+      <ol>
+        <li>從商場 B1 經 6 號通道進入<strong>円山公園站 T06</strong>。</li>
+        <li>搭東西線往新さっぽろ，坐 3 站到<strong>大通 T09</strong>。</li>
+        <li>轉南北線往真駒内，坐 1 站到<strong>薄野（すすきの）N08</strong>。</li>
+        <li>走 4 號出口，右轉步行約 5 分鐘回 APA。</li>
+      </ol>
+      <a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">Google 地圖 · 查回飯店班次 ↗</a>
+    </section>`;
+  }
+
   function googleTripHtml(ids, expanded) {
     const day = state.selectedDay;
     const stops = ids.filter(id => statusFor(id) !== "skipped");
     if (!stops.length) return "";
     const legs = googleTripLegs(day, stops);
     const labels = {driving:"自駕", walking:"步行", transit:"大眾運輸", taxi:"計程車", inside:"同棟", shuttle:"接駁"};
-    const name = id => mapsPlaces[id]?.[0] || travelSpot(id).name;
-    const place = id => mapsPlaces[id]?.[1] || drivingPlaceOverrides[id] || [name(id), travelSpot(id).area, "北海道"].join(" ");
-    const url = (route, mode) => {
-      if (mode === "shuttle") return "https://www.nipponrentacar.co.jp/shop/area/hokkaido/chitoseair.html";
-      if (mode === "inside") return "https://www.google.com/maps/search/?" + new URLSearchParams({api:"1",query:place(route.at(-1))});
-      const points = route.map(place);
-      const params = new URLSearchParams({api:"1", origin:points[0], destination:points.at(-1), travelmode:mode === "taxi" ? "driving" : mode});
-      if (points.length > 2) params.set("waypoints", points.slice(1, -1).join("|"));
-      return "https://www.google.com/maps/dir/?" + params;
-    };
     function link(route, mode, label, kind = mode) {
-      const title = route.map(name).join(" → ");
-      return `<a class="gm-${kind}" href="${escapeHtml(url(route, mode))}" data-mode="${mode}" target="_blank" rel="noopener noreferrer"><span>${label}</span><strong>${escapeHtml(title)}</strong><b aria-hidden="true">↗</b></a>`;
+      const title = route.map(mapName).join(" → ");
+      return `<a class="gm-${kind}" href="${escapeHtml(tripUrl(route, mode))}" data-mode="${mode}" target="_blank" rel="noopener noreferrer"><span>${label}</span><strong>${escapeHtml(title)}</strong><b aria-hidden="true">↗</b></a>`;
     }
     const previews = [];
     // 每段從上一段終點繼續，最多三個途經點，並保留 URL 長度餘裕。
@@ -941,7 +964,7 @@
       let start = 0;
       while (start < points.length - 1) {
         let end = Math.min(start + 4, points.length - 1);
-        while (end > start + 1 && url(points.slice(start, end + 1), mode).length > 2048) end--;
+        while (end > start + 1 && tripUrl(points.slice(start, end + 1), mode).length > 2048) end--;
         previews.push(link(points.slice(start, end + 1), mode, label, "overview"));
         start = end;
       }
@@ -951,7 +974,11 @@
       const points = [legs[0]?.from, ...legs.filter(leg => leg.mode !== "inside" && leg.to !== "hkd-bus-stop").map(leg => leg.to)];
       const evening = day === 9 ? points.indexOf("hakodate-hachimangu") : -1;
       const carReturn = day === 8 ? points.indexOf("d8-car-return") : -1;
-      if (carReturn > 0) {
+      const returnFrom = maruyamaReturn(stops);
+      if (returnFrom) {
+        preview(points.slice(0, -1), "driving", "總覽");
+        preview([returnFrom, mapsHotel[2]], "transit", "回飯店");
+      } else if (carReturn > 0) {
         preview(points.slice(0, carReturn + 1), "driving", "自駕");
         preview(points.slice(carReturn), "driving", "市區");
       } else if (evening >= 2) {
@@ -1058,6 +1085,7 @@
       ${googleTripHtml(mainIds, mapsExpanded)}
       ${timingNoticeHtml()}
       ${mainIds.length ? `<section class="journey-timeline-section"><h3>今天這樣走</h3><ol class="journey-timeline">${timelineHtml(mainIds, nextId)}</ol></section>` : ""}
+      ${maruyamaReturnHtml(mainIds)}
       ${mainIds.length ? `<details class="winter-route-details" id="day-route-map"><summary>路線地圖與播放</summary>${mapHtml(mainIds, nextId)}</details>` : ""}
       ${optionalIds.length ? `<details class="journey-optional"><summary>有空再去 <span>${optionalIds.length} 個彈性選項</span></summary><p>隨體力與天候安排，晚到就留給下次。</p><ol class="journey-timeline">${optionalIds.map((id, index) => stopHtml(id, index, null)).join("")}</ol></details>` : ""}
       <p class="winter-footnote">時間可依天候與現場情況調整。</p>`;

@@ -546,3 +546,9 @@ body.winter-view-active[data-planner-theme="dark"] {
 .gm-trip .gm-tip { margin-top:12px; }
 .gm-trip .gm-legs { margin-top:10px; border-top:1px solid var(--line); }
 .gm-trip .gm-legs summary { cursor:pointer; color:var(--text); font-size:.88rem; line-height:46px; font-weight:700; }
+
+.gm-return { margin:14px 0; padding:15px; background:var(--surface); color:var(--text); border:1px solid var(--line); border-radius:16px; }
+.gm-return h3 { margin:0; font-size:1rem; }
+.gm-return ol { margin:10px 0 14px; padding-left:1.4em; line-height:1.6; font-size:.91rem; }
+.gm-return li + li { margin-top:6px; }
+.gm-return a { display:flex; justify-content:center; align-items:center; min-height:46px; border-radius:10px; background:#d4ebff; color:#164662; font-size:.9rem; font-weight:700; text-decoration:none; }
