@@ -271,7 +271,7 @@
       "premier-cabin-asahikawa": "機場逛街、取車後約 14:15 出發往旭川，途中補餐、休息；約 17:45 入住放行李；青池另作可略過支線，通常趕不上 17:00。",
       "aeon-mall-asahikawa-ekimae": "步行到站前 AEON，先補雪靴、防滑鞋與保暖配件。",
       "asahikawa-heiwa-dori": "在站前商店街散步、找晚餐，吃完回飯店休息。",
-      hachimanzaka: "飯店步行到函館駅前，搭 5 系統往函館どつく前→末廣町（末広町）下車，再上坡拍港景；2 系統不經這站。",
+      hachimanzaka: statusFor("goryokaku", day) === "skipped" ? "從函館駅前搭 5 系統往函館どつく前，末広町下車。" : "09:45 走回五稜郭公園前電停，搭 5 系統往函館どつく前→末廣町（末広町）下車，再上坡拍港景；2 系統不經這站。",
       "kanemori-warehouse": "八幡坂下坡後逛金森；午餐與咖啡安排在海灣周邊，14:15 離開。",
       "hakodate-mt": "14:45 抵達山麓站為目標，預留排隊；下午上山看日景轉夜景，17:00 開始下山。",
       "hakodate-hachimangu": "確認開放、往返計程車與天候後，23:00 從飯店搭車前往函館八幡宮，00:45 回程。任一項未確定就在飯店跨年。",
@@ -315,6 +315,7 @@
     const index = stops.indexOf(id);
     const skipNakajimaPark = day === 5 && statusFor("nakajima-park", day) === "skipped";
     let previous;
+    if (day === 9 && id === "hachimanzaka" && stops[index - 1] === "goryokaku" && statusFor("goryokaku", day) === "skipped") previous = "";
     if (day === 8 && isDayTimingDraftApplicable(8)) {
       if (id === "goryokaku-tower" && stops[index - 1] === "goryokaku" && statusFor("goryokaku", day) !== "done") {
         previous = "lucky-pierrot-hakodate-station";

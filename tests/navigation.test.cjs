@@ -11,6 +11,7 @@ const runtime = vm.runInNewContext(
   + section('const dayThreeDinnerIds =', 'const dayFourOptionalStopIds =')
   + section('const dayTenBusTarget =', 'const daySummaries =')
   + section('const dayOneTimingDraft =', 'const dayOneTimedStopIds =')
+  + section('const dayNineTimingDraft =', 'const dayNineTimedStopIds =')
   + section('const accommodations =', 'const storageKey =')
   + section('function getMapUrl(', 'function isDayOneTimingDraftApplicable(')
   + section('function getDrivingPlaceQuery(', 'const hakodateTransitLegs =')
@@ -345,6 +346,10 @@ test('D8 travel navigation uses the station if the optional park was skipped, an
 });
 
 test('D9 and D10 tram guides retain the line directions and the airport bus link', () => {
+  runtime.state.plan[9] = ['goryokaku', 'hachimanzaka'];
+  assert.match(runtime.getStopTransport(9, 0, 'goryokaku').steps[1].text, /湯の川.*五稜郭公園前/);
+  assert.match(runtime.getStopTransport(9, 1, 'hachimanzaka').boarding.destination, /五稜郭公園前/);
+  assert.match(runtime.getStopTransport(9, 1, 'hachimanzaka').steps[1].text, /5 系統.*末広町/);
   runtime.state.plan[9] = ['hachimanzaka', 'kanemori-warehouse', 'hakodate-mt'];
   const hachimanzaka = runtime.getStopTransport(9, 0, 'hachimanzaka');
   assert.match(hachimanzaka.steps[1].text, /搭 5 系統.*函館どつく前.*末広町/);

@@ -603,8 +603,8 @@ const spots = [
     season: ["winter"],
     time: "1h",
     best: "星形城郭、雪景、護城河散步",
-    desc: "沿城郭與護城河散步看雪景，公園免費，外圍步道一圈約 1.8 公里。冬季停留先估入口附近短逛 20–30 分鐘，繞外圈含拍照約 45–75 分鐘，依積雪與體力調整，不必走完整圈。D8 以五稜郭塔為主，公園有餘裕才逛；沒逛到可考慮 D9 早上補逛，也可以不補。D9 已還車，須另留市電往返時間；冬季點燈與步道開放依公告。",
-    highlight: "彈性散步・可略過"
+    desc: "D9 早上從正面廣場入園，沿護城河、橋畔散步拍雪景。公園免費，12/31 箱館奉行所及對面休息處休館。09:45 往市電站走，積雪多就縮短路線，不必繞完整圈。",
+    highlight: "D9 雪景散步"
   },
   {
     id: "goryokaku-tower",
@@ -614,7 +614,7 @@ const spots = [
     season: ["winter"],
     time: "1h",
     best: "星形城郭全景、雪景、室內展望台",
-    desc: "D8 先排 15:30 到塔購票、16:00–17:30 觀景，看日景轉夜景。函館官方觀光網站公告「五稜星之夢」預定 2026/12/1–2027/2/28，日落點燈至 19:00。五稜郭塔 18:00 關門、17:50 停售展望票，成人 ¥1,200。若還車或午餐延誤，可略過公園散步，優先登塔，之後再去吃旬花。",
+    desc: "D8 先排 15:30 到塔購票、16:00–17:30 觀景，看日景轉夜景。函館官方觀光網站公告「五稜星之夢」預定 2026/12/1–2027/2/28，日落點燈至 19:00。五稜郭塔 18:00 關門、17:50 停售展望票，成人 ¥1,200。若還車或午餐延誤，縮短室內休息，優先登塔，之後再去吃旬花。",
     highlight: "俯瞰完整星形"
   },
   {
@@ -1282,7 +1282,7 @@ const spots = [
     season: ["winter"],
     time: "1h",
     best: "中華雞腿漢堡、戶倉地區、需另安排交通",
-    desc: "保留為戶倉地區餐廳選項。本版小丑漢堡主安排改到 Day 8 五稜郭公園前店；戶倉店不在元町或函館站步行圈，若另外選這間，需安排轉乘或計程車。餐點現做，候餐與年末年始營業請另確認。",
+    desc: "保留為戶倉地區餐廳選項。D8 午餐安排在函館站前店；戶倉店不在元町或函館站步行圈，若另外選這間，需安排轉乘或計程車。餐點現做，候餐與年末年始營業請另確認。",
     highlight: "戶倉餐廳備選"
   },
   {
@@ -1304,7 +1304,7 @@ const spots = [
     season: ["winter"],
     time: "1h",
     best: "D8 小丑漢堡、中華雞腿漢堡、五稜郭塔旁",
-    desc: "Day 8 五稜郭散步前後吃小丑漢堡，選塔旁的五稜郭公園前店，省去繞往戶倉。可參考中華雞腿漢堡與招牌薯條；餐點現做、熱門時段易排隊，預留候餐時間。2026 年末特別營業仍需出發前確認。",
+    desc: "若沒在站前吃小丑漢堡，可改選塔旁的五稜郭公園前店。可參考中華雞腿漢堡與招牌薯條；餐點現做、熱門時段易排隊，預留候餐時間。2026 年末特別營業仍需出發前確認。",
     highlight: "D8 五稜郭用餐"
   },
   {
@@ -1471,12 +1471,12 @@ const winterTemplate = {
   ],
   "8": [
     "lucky-pierrot-hakodate-station",
-    "goryokaku",
     "goryokaku-tower",
     "hakodate-shunka-sushi",
     "lagent-hakodate-ekimae"
   ],
   "9": [
+    "goryokaku",
     "hachimanzaka",
     "kanemori-warehouse",
     "hakodate-mt",
@@ -1528,8 +1528,8 @@ const daySummaries = {
   "5": "10:00 從 APA 出發，10:20 到中島公園，11:00 離開，11:20 到うなぎ仲じま，11:30 用餐（已訂位）。餐後搭南北線到北12条，在北海道大學校園散步。14:15 離開北大，16:00 看燈、16:40 離開白色戀人公園。搭東西線直達円山公園，17:30 德壽 N-place 已訂 4 人。飯後逛圓山商場與超市。",
   "6": "09:10 從 APA 走去搭東豐線，10:00–10:15 到 Toriton 候位。11:00 開門，入座後吃約 1 小時，搭 12:09 或 12:39 東63 到 Ario 站，先參觀啤酒博物館再逛商場，搭 JR 從苗穗到札幌。大丸與 8F 寶可夢中心一起逛，Stellar Place 有空再逛，接著走地下通道到大通、沿 Pole Town 往薄野。晚餐後步行回 APA。",
   "7": "約07:00從札幌APA退房出發，冬季含休息先抓約3小時、約10:00到真狩村；多出的時間留給休息與羊蹄山短拍，午餐仍等11:30後供餐。午餐後經SAIRO展望台到洞爺湖，15:15左右入住Toya Kohan Tei；不安排火口，下午留給泡湯與休息。車程為冬季估計。",
-  "8": "07:00 從洞爺湖出發，約10:45到函館飯店寄行李、加油還車，再吃函館站前小丑漢堡，搭市電去五稜郭。公園有餘裕才短逛；15:30到塔購票、16:00–17:30看日景轉夜景，之後到對面的回轉壽司旬花吃晚餐，約20:05回飯店入住。湖畔亭早餐07:00開始，這版自備；車程與候餐皆為估計。",
-  "9": "原主線 09:30 從 La'gent Stay 函館站前出發，八幡坂與金森後提早上函館山；晚餐後回飯店休息。若 D8 沒逛五稜郭公園，可視當天狀況選擇早上補逛，也可不補；採用需重估上午交通與出發時間，不影響下午上山優先。23:00 搭計程車前往函館八幡宮跨年，請先確認午夜開放與往返車輛。",
+  "8": "07:00 從洞爺湖出發，約10:45到函館飯店寄行李、加油還車，再吃函館站前小丑漢堡，搭市電去五稜郭。先在塔旁取暖休息；15:30到塔購票、16:00–17:30看日景轉夜景，之後到對面的回轉壽司旬花吃晚餐，約20:05回飯店入住。湖畔亭早餐07:00開始，這版自備；車程與候餐皆為估計。",
+  "9": "08:00 從函館站前飯店出發，搭市電去五稜郭公園。09:45 離園，搭 5 系統直達末廣町，接八幡坂與金森倉庫。14:15 往函館山，晚餐後回飯店休息。23:00 搭計程車前往函館八幡宮跨年，請先確認午夜開放與往返車輛。",
   "10": `朝市確認有開才短逛；未開就改函館站內逛街備案，10:00 前退房帶齊行李後去車站。採原元町路線則 10:15 前退房寄行李。兩條路線都以 13:10 前到函館站前 11 號乘車處為目標。元旦首選 ${dayTenBusTime} 帝產巴士，約 14:10 進國際線航廈；JX861 18:00 起飛。`
 };
 const dayOneTimingDraft = {
@@ -1585,13 +1585,17 @@ const dayOneTimingDraft = {
 };const dayOneTimedStopIds = Object.keys(dayOneTimingDraft).filter((id) => !dayOneTimingDraft[id].optional);
 
 const dayNineTimingDraft = {
+  goryokaku: {
+    time: "08:50–09:45", duration: "約 55 分",
+    note: "08:00 從飯店走到函館駅前，搭 2 或 5 系統往湯の川，五稜郭公園前下車後步行 15–20 分鐘。12/31 箱館奉行所休館，公園散步拍照，09:45 離園。"
+  },
   hachimanzaka: {
-    time: "10:10–11:00", duration: "約 50 分",
-    note: "09:30 從 La'gent Stay 函館站前出發。步行到函館駅前電停，搭 5 系統往函館どつく前，在末廣町（末広町）下車，再沿步道上八幡坂；2 系統往谷地頭不經末廣町。含候車與雪地步行先留 40 分鐘，並非指定班次。"
+    time: "10:55–11:25", duration: "約 30 分",
+    note: "09:45 走回五稜郭公園前，只搭 5 系統往函館どつく前，在末広町下車，步行上坡至八幡坂。雪天含步行與候車留 70 分鐘。"
   },
   "kanemori-warehouse": {
-    time: "11:15–12:15", duration: "約 1 小時",
-    note: "八幡坂拍照後，預留 15 分鐘下坡步行到金森。12:15–13:15 在海灣周邊午餐，13:15–14:15 留給室內採買、咖啡與休息；14:15 離開海灣往纜車站，避免逛到太晚。餐廳尚未指定。"
+    time: "11:40–12:30", duration: "約 50 分",
+    note: "11:25 沿步道下坡，步行約 15 分鐘到金森。12:30–13:30 在海灣午餐，13:30–14:15 採買、取暖。若延誤先縮短購物，14:15 出發往纜車站。"
   },
   "hakodate-mt": {
     time: "15:30–17:00", duration: "約 1.5 小時",
@@ -1604,11 +1608,14 @@ const dayNineTimingDraft = {
 };
 const dayNineTimedStopIds = Object.keys(dayNineTimingDraft);
 const dayNineSchedule = [
-  ["09:30–10:10", "飯店出發 → 八幡坂", "步行到函館駅前，搭 5 系統往函館どつく前，到末廣町（末広町）下車後上坡；2 系統不經這站。候車與雪地步行共留 40 分鐘。"],
-  ["10:10–11:00", "八幡坂拍照", "白天拍港景，沿人行步道慢走；天候差時縮短停留。"],
-  ["11:00–12:15", "下坡 → 金森紅磚倉庫", "前 15 分鐘步行，11:15 起逛倉庫，優先看最想逛的店。"],
-  ["12:15–13:15", "海灣周邊午餐", "餐廳未指定；先選 12/31 有營業的店，排隊過久就換店。"],
-  ["13:15–14:15", "海灣採買／咖啡休息", "安排室內暖身與彈性緩衝；14:15 準時離開，留住下午上山時間。"],
+  ["08:00–08:50", "飯店 → 五稜郭公園", dayNineTimingDraft.goryokaku.note],
+  ["08:50–09:45", "五稜郭公園", "從正面廣場到橋畔看雪景，保留回程步行時間。"],
+  ["09:45–10:55", "五稜郭公園 → 八幡坂", dayNineTimingDraft.hachimanzaka.note],
+  ["10:55–11:25", "八幡坂拍照", "沿步道走，天候差時縮短停留。"],
+  ["11:25–11:40", "步行到金森紅磚倉庫", "順坡往海灣走。"],
+  ["11:40–12:30", "金森紅磚倉庫", "先看最想逛的店，晚到就縮短採買。"],
+  ["12:30–13:30", "海灣周邊午餐", "餐廳未指定；先選 12/31 有營業的店，排隊過久就換店。"],
+  ["13:30–14:15", "海灣採買／咖啡休息", "安排室內暖身與彈性緩衝；14:15 準時離開，留住下午上山時間。"],
   ["14:15–15:30", "前往山麓站、購票候車與上山", "14:45 抵達山麓站為目標，積雪時可改搭計程車；上山候車先留 45 分鐘。"],
   ["15:30–17:00", "函館山日景 → 夜景", "16:30–17:00 作為冬季夜景觀賞目標，並非精確日落預報；室內外交替取暖。"],
   ["17:00–18:15", "排隊下山 → 函館站前", "搭纜車回山麓站，步行下坡到十字街電停，搭 2 或 5 系統往湯の川，在函館駅前下車、步行回飯店。12/31 官方末班下山 19:00。先留約 45 分鐘下山、再留 30 分鐘回站前；坡道結冰或市電候車較久時，可從山麓站搭計程車。"],
@@ -2279,10 +2286,10 @@ const spotLogistics = {
   },
   "goryokaku": {
     tickets: "公園散策免費；展望塔與公園內其他收費設施另計",
-    ticketNotes: "D8 登塔優先，公園可略過；只看入口一帶不必繞完整圈。若改 D9 早上，請另計從函館站前搭市電往返的時間。",
-    infoUrl: "https://www.hakodate-jts-kosya.jp/park/goryokaku/scenery/",
-    checkedAt: "2026/11/02",
-    hours: "外圍散策與園內區域開放時間不同，冬季以現場公告為準",
+    ticketNotes: "12/31 只逛公園，無需購票。",
+    infoUrl: "https://www.hakodate-jts-kosya.jp/park/goryokaku/",
+    checkedAt: "2026/12/13",
+    hours: "冬季護城河內側 05:00–18:00，依現場開放路段通行",
     access: "函館市電五稜郭公園前站下車後，步行至五稜郭公園約 18 分鐘；也可另查五稜郭塔前接駁巴士"
   },
   "goryokaku-tower": {
@@ -2361,7 +2368,7 @@ const spotLogistics = {
   },
   "lucky-pierrot-tokura": {
     hours: "官方營業 10:00-21:00（餐點 L.O. 20:30）；2027 元旦是否調整仍需看年末公告",
-    access: "地址：函館市戶倉町30-1。市電到湯の川後離店仍有一段路，計程車較直接；本版主行程已改用 D8 五稜郭公園前店"
+    access: "地址：函館市戶倉町30-1。市電到湯の川後離店仍有一段路，計程車較直接；D8 午餐安排在函館站前店"
   },
   "morning-market": {
     hours: "1–4 月一般約 06:00 至 14:00 後（各店不同）；2027/1/1 各店營業尚未確認，不把過往年份公告當成當天保證",
@@ -2455,7 +2462,7 @@ const dayDepartures = {
   6: { hotel: accommodations[1], name: "札幌 APA 薄野站西", time: "10:00" },
   7: { hotel: accommodations[1], name: "札幌 APA 薄野站西", time: "07:00", checkout: true },
   8: { hotel: accommodations[2], name: "洞爺湖 湖畔亭", time: "07:00", checkout: true, note: "湖畔亭早餐 07:00 開始；這版 07:00 離開，早餐先自備，前晚完成退房確認與行李整理。" },
-  9: { hotel: accommodations[3], name: "La’gent Stay 函館站前", time: "09:30" },
+  9: { hotel: accommodations[3], name: "La’gent Stay 函館站前", time: "08:00" },
   10: { hotel: accommodations[3], name: "La’gent Stay 函館站前", time: "09:15", checkout: true, note: "先在飯店周邊吃早餐；10:15 前退房、寄行李，12:15 回來取行李。" }
 };
 
@@ -3477,8 +3484,9 @@ function getHakodateTransport(day, spotId, previous) {
   const inbound = "搭 2 或 5 系統往「湯の川」";
   const walk = (text, label, destination) => ({ text, label, destination, mode: "walking" });
   const tram = (text, origin, destination) => ({ text, label: "查看這段市電路線", origin, destination, mode: "transit" });
-  if (day === 8 && ["goryokaku", "goryokaku-tower"].includes(spotId) &&
-      ["lucky-pierrot-hakodate-station", "lagent-hakodate-ekimae"].includes(previous)) {
+  if ((day === 9 && spotId === "goryokaku" && !previous) ||
+      (day === 8 && ["goryokaku", "goryokaku-tower"].includes(spotId) &&
+       ["lucky-pierrot-hakodate-station", "lagent-hakodate-ekimae"].includes(previous))) {
     const destination = drivingPlaceOverrides[spotId] || "五稜郭公園 正面広場 函館";
     return {
       summary: "市電往湯の川｜函館駅前 → 五稜郭公園前",
@@ -3486,7 +3494,7 @@ function getHakodateTransport(day, spotId, previous) {
       steps: [
         walk("從站前區步行到路面上的「函館駅前」市電站。", "步行到函館駅前電停", station),
         tram(inbound + "，在「五稜郭公園前」下車。", station, goryokaku),
-        walk("下車後步行約 15–20 分鐘（已留雪地餘裕）。直接登塔就走到售票入口；有空再逛公園。", "下車後步行導航", destination)
+        walk("下車後步行約 15–20 分鐘（已留雪地餘裕）。依導航走到目的地。", "下車後步行導航", destination)
       ]
     };
   }
@@ -3501,14 +3509,17 @@ function getHakodateTransport(day, spotId, previous) {
       ]
     };
   }
-  if (day === 9 && spotId === "hachimanzaka" && !previous) {
+  if (day === 9 && spotId === "hachimanzaka" && (!previous || previous === "goryokaku")) {
+    const fromPark = previous === "goryokaku";
+    const origin = fromPark ? goryokaku : station;
+    const label = fromPark ? "五稜郭公園前" : "函館駅前";
     const suehirocho = "末広町停留場 函館市電";
     return {
-      summary: "搭 5 系統往函館どつく前｜函館駅前 → 末広町",
-      boarding: { label: "走到函館站前市電站", destination: station },
+      summary: "搭 5 系統往函館どつく前｜" + label + " → 末広町",
+      boarding: { label: "走到" + label + "電停", destination: origin },
       steps: [
-        walk("從飯店走到路面上的「函館駅前」市電站。", "步行到函館駅前電停", station),
-        tram("搭 5 系統往「函館どつく前」，在「末広町」下車。末広町只有 5 系統會到。", station, suehirocho),
+        walk(fromPark ? "09:45 離園，原路走 15–20 分鐘回電停，搭往函館駅前方向的 5 系統，不搭 2 系統。" : "從飯店步行到函館駅前電停。", "步行到" + label + "電停", origin),
+        tram("搭 5 系統往「函館どつく前」，在「末広町」下車。末広町只有 5 系統會到。", origin, suehirocho),
         walk("下車後沿八幡坂上坡到拍照點。積雪先留 15 分鐘。", "下車後步行去八幡坂", "八幡坂 函館")
       ]
     };
@@ -3921,7 +3932,7 @@ function timingDraftHtml(draft) {
 function dayNineTimingDraftHtml(headingId = "day-timing-title") {
   const applicable = isDayNineTimingDraftApplicable();
   return `<h3 id="${headingId}">Day 9 時間規劃</h3>
-    <p>${state.plan[9]?.includes("goryokaku") ? "已選擇早上補逛五稜郭公園，需提早從飯店出發並重新估算上午；下方 09:30 原主線不含公園往返。" : "09:30 從 La'gent Stay 函館站前出發。"}下列皆為日本時間與冬季移動估算，包含午、晚餐及回飯店休息；餐廳尚未指定，市電時間也不是預約班次。</p>
+    <p>08:00 從 La’gent Stay 函館站前出發。下列皆為日本時間與冬季移動估算，包含午、晚餐及回飯店休息；餐廳尚未指定，市電時間也不是預約班次。</p>
     ${!applicable ? `<p><strong>主要景點順序已調整：</strong>下方原規劃僅供參考，景點時間標籤已隱藏，需按新路線重新估算。</p>` : ""}
     <details class="day-schedule"><summary>查看完整規劃（午餐／休息／跨年）</summary>
       <ol>${dayNineSchedule.map(([time, title, note]) => `<li><strong class="day-schedule-time">${escapeHtml(time)}</strong><span><b>${escapeHtml(title)}</b><small>${escapeHtml(note)}</small></span></li>`).join("")}</ol>
@@ -4029,7 +4040,6 @@ function getDayFiveReturnUrl() {
 function dayDepartureHtml(day) {
   const departure = getDayDeparture(day);
   if (!departure) return "";
-  const needsParkMorning = day === 9 && state.plan[9]?.includes("goryokaku");
   const timingMatches = isDayTimingDraftApplicable(day);
   const note = departure.note || (departure.checkout
     ? "先吃早餐、退房並帶齊行李，再出發。"
@@ -4038,7 +4048,7 @@ function dayDepartureHtml(day) {
     <div class="day-departure-copy">
       <p class="day-departure-label">今日出發點${departure.checkout ? " · 退房日" : " · 續住"}</p>
       <h3>${escapeHtml(departure.name)}</h3>
-      <p><strong>${needsParkMorning ? "需提早出門、重估時間" : departure.time}</strong> ${day === 10 ? "開始當日行程" : "參考出發時間"} · 日本時間</p>
+      <p><strong>${departure.time}</strong> ${day === 10 ? "開始當日行程" : "參考出發時間"} · 日本時間</p>
       <p>${escapeHtml(note)}${timingMatches ? "" : " 目前路線與原規劃不同，出發時間需再確認。"}</p>
     </div>
     <a class="small-button map-link" href="${getAccommodationMapUrl(departure.hotel)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(departure.name)}，查看飯店地圖">飯店地圖</a>
@@ -4098,6 +4108,7 @@ const hakodateTransitLegs = {
   "8|hakodate-shunka-sushi|lagent-hakodate-ekimae": "餐後步行約15–20分鐘到五稜郭公園前電停，搭2系統往谷地頭或5系統往函館どつく前，在函館駅前下車，再步行回飯店取行李入住；含候車與雪地步行先留1小時。",
   "8|lagent-hakodate-ekimae|goryokaku": "中午先寄飯店行李、加油，到已確認的函館站前門市還車；步行至函館駅前電停，搭 2 或 5 系統往湯の川，在五稜郭公園前下車，再步行約 15–20 分到公園。規劃含候車與雪地步行抓約 50 分，傍晚回飯店正式入住",
   "8|hachimanzaka|goryokaku": "八幡坂沿步道下坡返回末廣町電停，搭往湯の川方向的市電到五稜郭公園前，再步行到五稜郭；冬季候車與雪地步行請留緩衝",
+  "9|goryokaku|hachimanzaka": dayNineTimingDraft.hachimanzaka.note,
   "9|hachimanzaka|kanemori-warehouse": "從八幡坂沿步道下坡，步行前往金森倉庫；積雪或路面結冰時放慢腳步，必要時改搭市電或計程車",
   "8|goryokaku|lucky-pierrot-hakodate-station": "從五稜郭公園步行到五稜郭公園前電停，搭往函館駅前方向的市電，再步行到朝市對面的 Hotel New Ohte 2 樓用餐",
   "8|lucky-pierrot-hakodate-station|lagent-hakodate-ekimae": "用餐後步行回函館站旁的飯店入住；若行李寄放飯店，先回飯店取行李即可",
@@ -4122,6 +4133,7 @@ const hakodateTransitLegs = {
 };
 
 function getHakodateTransitInfo(day, index, spotId, dayStops) {
+  if (index === 0 && day === 9 && spotId === "goryokaku") return dayNineTimingDraft.goryokaku.note;
   if (index === 0 && day === 9 && spotId === "hachimanzaka") {
     return "從 La'gent Stay 步行到函館駅前電停，搭 5 系統往函館どつく前，在末廣町（末広町）下車，再步行上坡至八幡坂；2 系統往谷地頭不經末廣町。雪地與候車請預留緩衝";
   }
@@ -5633,12 +5645,6 @@ const dayOptionalSpots = {
     title: "D6 天候調整與市區備選",
     note: "有空再選，不必全部加入。狸小路若已在其他天安排就不用重複，改日期可接 Pole Town 地下街。六花亭在 Ario 順買，三明治可當早餐或宵夜。COCONO可接地下街後順逛，與D5擇一天；若D6換看藻岩山，不擠掉18:00出發。正式加入後請依當天體力調整其他停留，原規劃不會自動多出購物時間。",
     ids: ["tanukikoji-shopping-street", "rokkatei-ario-sapporo", "donki-tanukikoji", "sandria-honten", "cocono-susukino"]
-  },
-  9: {
-    title: "D9 早上備選・五稜郭公園",
-    note: "只在 D8 沒逛到、當天仍想去時採用，也可以不補。函館駅前搭市電 2 或 5 系統往湯の川，在五稜郭公園前下車，再步行約 15–20 分；回程搭往谷地頭／函館どつく前的市電回函館駅前。公園短逛約 20–30 分，含往返先留約 2–2.5 小時。需提早出門並重估八幡坂、金森時段，保留 14:45 抵函館山纜車山麓站的目標。按鈕會把 D8 的公園移到 D9 最前面，不重複安排。",
-    ids: ["goryokaku"],
-    moveFromDay: 8
   },
   10: {
     title: "車站到機場巴士",

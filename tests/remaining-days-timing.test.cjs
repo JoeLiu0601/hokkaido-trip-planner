@@ -10,7 +10,7 @@ function setup() {
     5: ['nakajima-park','unagi-nakajima','daimaru-sapporo','pokemon-center-sapporo','stellar-place','shiroi-koibito-park','tanukikoji-shopping-street'],
     6: ['sapporo-beer-museum','ario-sapporo','toriton-kita8','kinotoya-bake-pole-town','3coins-pole-town','ramen-haruka','sapporo-fushimi-inari'],
     7: ['makkari-village','silo-observatory','toyako-lake','toya-kohan-tei','restaurant-boyotei'],
-    9: ['hachimanzaka','kanemori-warehouse','hakodate-mt','hakodate-hachimangu']
+    9: ['goryokaku','hachimanzaka','kanemori-warehouse','hakodate-mt','hakodate-hachimangu']
   }};
   const code = timing + '\n' + app.slice(0, app.indexOf('const state ='))
     + app.slice(app.indexOf('function isDayOneTimingDraftApplicable('), app.indexOf('function timingDraftHtml('))
@@ -29,6 +29,7 @@ test('current D5/6/7/9 plans receive times without changing shared stops or base
   assert.equal(api.getTimingDraftForStop(5,'shiroi-koibito-park').time, '16:00–18:00');
   assert.equal(api.getTimingDraftForStop(6,'sapporo-fushimi-inari').time, '20:30–21:00');
   assert.equal(api.getTimingDraftForStop(7,'restaurant-boyotei').time, '17:30–19:00');
+  assert.equal(api.getTimingDraftForStop(9,'goryokaku').time, '08:50–09:45');
   assert.equal(api.getTimingDraftForStop(9,'hakodate-mt').time, '15:30–17:00');
   assert.equal(api.getTimingDraftForStop(9,'hakodate-hachimangu').time, '23:20–翌日00:45');
   assert.equal(api.getTimingDraftForStop(9,'hakodate-gokoku-shrine'), null);

@@ -130,7 +130,7 @@ test('recognized former D3 orders follow the draft without replaying on custom e
   assert.ok(p[3].indexOf('otaru-tenguyama') < p[3].indexOf('otaru-canal'));
 });
 
-test('D8 prioritizes the tower and remains valid without the optional park', () => {
+test('D8 prioritizes the tower and saves the park for D9', () => {
   const day = runtime.buildPlan()[8], draft = runtime.dailyTimingDrafts[8];
   assert.ok(day.indexOf('lucky-pierrot-hakodate-station') < day.indexOf('goryokaku-tower'));
   assert.ok(day.indexOf('goryokaku-tower') < day.indexOf('hakodate-shunka-sushi'));
@@ -138,12 +138,12 @@ test('D8 prioritizes the tower and remains valid without the optional park', () 
   assert.equal(draft.timingOverrides['lagent-hakodate-ekimae'].time, '10:45 寄行李／20:05 入住');
   assert.ok(draft.requiredIds.includes('goryokaku-tower'));
   assert.ok(!draft.requiredIds.includes('goryokaku'));
-  assert.ok(draft.optionalIds.includes('goryokaku'));
+  assert.ok(!day.includes('goryokaku'));
   const withoutPark = day.filter(id => id !== 'goryokaku');
   assert.ok(draft.requiredIds.every(id => withoutPark.includes(id)));
   const ranks = new Map(draft.stopGroups.flatMap((ids, rank) => ids.map(id => [id, rank])));
   assert.ok(withoutPark.every((id, i) => i === 0 || ranks.get(withoutPark[i - 1]) <= ranks.get(id)));
-  assert.equal(runtime.buildPlan()[9].includes('goryokaku'), false);
+  assert.equal(runtime.buildPlan()[9][0], 'goryokaku');
 });
 
 test('D8 migration adds the tower once and respects a removed or separately arranged park', () => {
