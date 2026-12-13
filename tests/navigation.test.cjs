@@ -357,6 +357,11 @@ test('D9 and D10 tram guides retain the line directions and the airport bus link
   assert.match(ropeway.steps[0].text, /17:30.*19:00/);
   assert.match(ropeway.steps[2].text, /湯の川/);
   runtime.state.plan[10] = ['morning-market', 'motomachi', 'hakodate-station-airport-bus'];
+  runtime.state.plan[9].push('hakodate-hachimangu');
+  const taxi = runtime.getStopTransport(9, 3, 'hakodate-hachimangu');
+  assert.match(taxi.steps[1].destination, /谷地頭町2-5/);
+  assert.match(taxi.steps[2].destination, /若松町12-8/);
+  assert.match(runtime.getStopTransport(10, 1, 'motomachi').steps[0].destination, /若松町12-8/);
   const stationReturn = runtime.getStopTransport(10, 2, 'hakodate-station-airport-bus');
   assert.match(stationReturn.steps[2].text, /取齊行李/);
   assert.match(stationReturn.steps[3].destination, /11番のりば/);

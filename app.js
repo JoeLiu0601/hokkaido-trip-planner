@@ -2530,6 +2530,10 @@ const drivingPlaceOverrides = {
   "makkari-village": "道の駅 真狩フラワーセンター 北海道虻田郡真狩村字光8番地3",
   "nippon-rentacar-new-chitose": "北海道千歳市美々758-136 ニッポンレンタカー新千歳空港営業所",
   "moiwa-yama": "もいわ山ロープウェイ山麓駅 札幌 北海道",
+  "lucky-pierrot-hakodate-station": "ラッキーピエロ 函館駅前店 ホテルニューオーテ2階 函館市若松町8-8",
+  "kanemori-warehouse": "金森赤レンガ倉庫 函館市末広町",
+  "morning-market": "函館朝市 駅二市場 函館市",
+  "hakodate-airport": "函館空港 国際線旅客ターミナル",
   "goryokaku-tower": "五稜郭タワー 正面入口 函館",
   "hakodate-mt": "函館山ロープウェイ山麓駅 函館市元町19-7",
   "hakodate-station-airport-bus": "函館駅前バスターミナル 11番のりば",
@@ -3484,6 +3488,35 @@ function getHakodateTransport(day, spotId, previous) {
   const inbound = "搭 2 或 5 系統往「湯の川」";
   const walk = (text, label, destination) => ({ text, label, destination, mode: "walking" });
   const tram = (text, origin, destination) => ({ text, label: "查看這段市電路線", origin, destination, mode: "transit" });
+  const target = drivingPlaceOverrides[spotId];
+  if (day === 8 && spotId === "lucky-pierrot-hakodate-station") {
+    return { summary: "還車後步行｜小丑漢堡站前店", steps: [
+      walk("還車後往 JR 函館站走，再往朝市方向。找 Hotel New Ohte（ホテルニューオーテ）入口，上 2 樓。", "走到站前店", target)
+    ] };
+  }
+  if (day === 8 && spotId === "hakodate-shunka-sushi" && previous === "goryokaku-tower") {
+    return { summary: "下塔後走約 5 分鐘｜回転寿司 函館 旬花", steps: [
+      walk("從塔一樓正門出去，過馬路找「回転寿司 函館 旬花」獨立店面。塔內「四季海鮮 旬花」是另一間。", "走到塔對面的迴轉壽司", target)
+    ] };
+  }
+  if (day === 9 && spotId === "kanemori-warehouse" && previous === "hachimanzaka") {
+    return { summary: "沿八幡坂下坡｜步行約 15 分鐘", steps: [
+      walk("面向港口沿人行道下坡，往紅磚倉庫群走。午餐在海灣附近吃，14:15 出發去纜車站。", "走到金森紅磚倉庫", target)
+    ] };
+  }
+  if (day === 9 && spotId === "hakodate-hachimangu") {
+    return { summary: "23:00 往八幡宮｜給司機看日文地址", action: "查看接送", steps: [
+      {text: "先請飯店確認四人來回接送、上下車點與午夜開放。未確認或風雪太大就留在飯店。"},
+      {text: "去程：函館八幡宮（函館市谷地頭町2-5）までお願いします。", label: "給司機看八幡宮位置", destination: "函館八幡宮 函館市谷地頭町2-5", mapOnly: true},
+      {text: "00:45 到約好的上車點。回程：ラ・ジェント・ステイ函館駅前（若松町12-8）までお願いします。", label: "給司機看飯店位置", destination: hotel, mapOnly: true}
+    ] };
+  }
+  if (day === 10 && spotId === "hakodate-airport" && previous === "hakodate-station-airport-bus") {
+    return { summary: "11 號站牌 → 函館空港 → 國際線 1F", action: "查看搭車步驟", steps: [
+      {text: "13:10 前帶齊行李，在 11 號站牌確認車頭「函館空港」。搭 13:30 帝產巴士，客滿或延誤就改搭計程車。"},
+      {text: "約 13:50 抵達，拿齊行李，循「国際線／International」標示到國際線航廈 1F，找星宇 JX861 櫃檯。15:30 開櫃即報到，17:00 截止。"}
+    ] };
+  }
   if ((day === 9 && spotId === "goryokaku" && !previous) ||
       (day === 8 && ["goryokaku", "goryokaku-tower"].includes(spotId) &&
        ["lucky-pierrot-hakodate-station", "lagent-hakodate-ekimae"].includes(previous))) {
@@ -3492,9 +3525,9 @@ function getHakodateTransport(day, spotId, previous) {
       summary: "市電往湯の川｜函館駅前 → 五稜郭公園前",
       boarding: { label: "走到函館站前市電站", destination: station },
       steps: [
-        walk("從站前區步行到路面上的「函館駅前」市電站。", "步行到函館駅前電停", station),
-        tram(inbound + "，在「五稜郭公園前」下車。", station, goryokaku),
-        walk("下車後步行約 15–20 分鐘（已留雪地餘裕）。依導航走到目的地。", "下車後步行導航", destination)
+        walk(day === 9 ? "08:00 從飯店走到站前廣場，找路面市電「函館駅前」往湯の川月台。" : "吃完下樓走回站前廣場，找路面市電「函館駅前」往湯の川月台。不用進 JR 閘門。", "步行到函館駅前電停", station),
+        tram(inbound + "，共 8 站。過「中央病院前」後按鈴，下一站「五稜郭公園前」下車。", station, goryokaku),
+        walk(spotId === "goryokaku" ? "沿五稜郭塔方向走約 15–20 分鐘，到塔旁的公園正面廣場，過橋入園。09:45 沿原路回電停。" : "循五稜郭塔指標走約 15–20 分鐘，從塔正門進入一樓售票處。", spotId === "goryokaku" ? "下車後走到公園入口" : "下車後走到塔正門", destination)
       ]
     };
   }
@@ -3504,7 +3537,7 @@ function getHakodateTransport(day, spotId, previous) {
       boarding: { label: "走到五稜郭公園前電停", destination: goryokaku },
       steps: [
         walk("吃完旬花，走回「五稜郭公園前」電停，雪地先留 15–20 分鐘。", "步行到五稜郭公園前電停", goryokaku),
-        tram(outbound + "，在「函館駅前」下車。", goryokaku, station),
+        tram(outbound + "，共 8 站。過「松風町」後按鈴，下一站「函館駅前」下車。", goryokaku, station),
         walk("下車後步行回 La’gent Stay 辦理入住。", "步行回 La’gent Stay", hotel)
       ]
     };
@@ -3519,29 +3552,30 @@ function getHakodateTransport(day, spotId, previous) {
       boarding: { label: "走到" + label + "電停", destination: origin },
       steps: [
         walk(fromPark ? "09:45 離園，原路走 15–20 分鐘回電停，搭往函館駅前方向的 5 系統，不搭 2 系統。" : "從飯店步行到函館駅前電停。", "步行到" + label + "電停", origin),
-        tram("搭 5 系統往「函館どつく前」，在「末広町」下車。末広町只有 5 系統會到。", origin, suehirocho),
+        tram("搭 5 系統往「函館どつく前」。" + (fromPark ? "經過函館駅前不用下車，直達「末広町」（共 12 站）。" : "坐 4 站到「末広町」。") + "過「十字街」後按鈴，下一站下車。", origin, suehirocho),
         walk("下車後沿八幡坂上坡到拍照點。積雪先留 15 分鐘。", "下車後步行去八幡坂", "八幡坂 函館")
       ]
     };
   }
   if (day === 9 && spotId === "hakodate-mt" && previous === "kanemori-warehouse") {
     return {
-      summary: "纜車下山後搭市電｜十字街 → 函館駅前",
+      summary: "金森 → 纜車山麓站｜下山搭市電回飯店",
       steps: [
-        walk("先從金森倉庫步行到山麓站。12/31 纜車末班上山 17:30、下山 19:00；依行程 17:00 開始排隊下山。", "步行到函館山纜車山麓站", drivingPlaceOverrides[spotId]),
+        walk("14:15 從金森往山側上坡，循ロープウェイ指標，14:45 到山麓站購票。12/31 纜車末班上山 17:30、下山 19:00；依行程 17:00 開始排隊下山。", "步行到函館山纜車山麓站", drivingPlaceOverrides[spotId]),
         walk("回到山麓站後，沿坡走到「十字街」市電站。路面滑或排隊太久時可從山麓站搭計程車回飯店。", "下山後步行到十字街電停", jujigai),
-        tram(inbound + "，在「函館駅前」下車。", jujigai, station),
+        tram(inbound + "，坐 3 站。過「市役所前」後按鈴，下一站「函館駅前」下車。", jujigai, station),
         walk("步行回飯店附近吃飯、休息。午夜初詣的來回計程車，白天先請飯店協助確認。", "步行回 La’gent Stay", hotel)
       ]
     };
   }
   if (day === 10 && spotId === "motomachi" && (!previous || previous === "morning-market")) {
     return {
-      summary: "原元町路線｜函館駅前 → 十字街",
+      summary: "先退房寄行李｜函館駅前 → 十字街",
       boarding: { label: "走到函館站前市電站", destination: station },
       steps: [
-        walk("10:15 前完成退房並寄放行李，再走到路面上的「函館駅前」市電站。", "步行到函館駅前電停", station),
-        tram(outbound + "，在「十字街」下車。", station, jujigai),
+        walk("朝市後先回飯店，10:15 前退房寄放行李。", "步行回飯店退房", hotel),
+        walk("寄好行李再走到路面上的「函館駅前」市電站。", "步行到函館駅前電停", station),
+        tram(outbound + "，搭 3 站。過「魚市場通」後按鈴，在「十字街」下車。", station, jujigai),
         walk("下車後步行上坡逛元町，11:45 往回走。", "下車後步行逛元町", "函館 元町 カトリック元町教会")
       ]
     };
@@ -3551,7 +3585,7 @@ function getHakodateTransport(day, spotId, previous) {
       summary: "11:45 元町折返｜市電回站前 → 取行李 → 11 號站牌",
       steps: [
         walk("11:45 沿坡從元町走回「十字街」市電站。", "步行到十字街電停", jujigai),
-        tram(inbound + "，在「函館駅前」下車。", jujigai, station),
+        tram(inbound + "，坐 3 站。過「市役所前」後按鈴，下一站「函館駅前」下車。", jujigai, station),
         walk("先回 La’gent Stay 取齊行李。", "回飯店取行李", hotel),
         walk(`13:10 前帶齊行李到函館站前巴士總站 11 號。首選 ${dayTenBusTime} 搭函館帝產巴士；客滿或延誤就改計程車去機場。`, "走到機場巴士 11 號站牌", drivingPlaceOverrides[spotId])
       ]
@@ -3711,8 +3745,10 @@ function stopTransportHtml(day, index, spotId, skipNakajimaPark = false, previou
   const guide = getStopTransport(day, index, spotId, skipNakajimaPark, previousOverride);
   if (!guide) return "";
   const usesTransit = guide.steps.some(step => step.mode === "transit");
-  return `<details class="day-six-transport"><summary>${escapeHtml(guide.summary)}<span>查看${guide.timetable ? "搭車步驟與班次" : guide.boarding || usesTransit ? "搭車步驟" : "步行方式"}</span></summary>
+  const tramTip = day >= 8 && usesTransit ? '<p class="day-six-timetable">市電中門上車。交通 IC 卡上下車各刷一次。付現上車抽整理券，下車先投券、再付剛好車資，不找零。聽到目的站廣播就按下車鈴。</p>' : "";
+  return `<details class="day-six-transport"><summary>${escapeHtml(guide.summary)}<span>${guide.action || (guide.timetable ? "查看搭車步驟與班次" : guide.boarding || usesTransit ? "查看搭車步驟" : "查看步行方式")}</span></summary>
     <ol>${guide.steps.map(step => `<li><p>${escapeHtml(step.text)}</p>${step.destination ? `<a class="small-button map-link" href="${escapeHtml(daySixStepUrl(step))}" target="_blank" rel="noopener noreferrer">${escapeHtml(step.label)}</a>` : ""}</li>`).join("")}</ol>
+    ${tramTip}
     ${guide.busSchedule ? `<a class="small-button map-link" href="${escapeHtml(guide.busSchedule)}" target="_blank" rel="noopener noreferrer">中央巴士冬季班表</a>` : ""}
     ${guide.timetable ? `<div class="day-six-timetable"><strong>${escapeHtml(guide.timetableTitle)}</strong><p>現行平日參考班次・白天多為約 7–8 分一班</p><dl>${guide.timetable.map(([hour, minutes]) => `<div><dt>${escapeHtml(hour)}</dt><dd>${escapeHtml(minutes)}</dd></div>`).join("")}</dl><p>12/28（週一）依平日班表，年末假日班表從 12/29 開始。錯過就搭同方向下一班。</p><a class="small-button map-link" href="${guide.timetableUrl}" target="_blank" rel="noopener noreferrer">官方完整時刻表</a><a class="small-button map-link" href="${guide.sourceUrl}" target="_blank" rel="noopener noreferrer">官方交通說明</a></div>` : ""}
   </details>`;

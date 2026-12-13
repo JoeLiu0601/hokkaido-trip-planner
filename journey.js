@@ -300,12 +300,24 @@
           label: stage.label, showPlannedRoute: false };
       }
     }
+    if (day === 9 && id === "hakodate-hachimangu") {
+      return { url: daySixStepUrl({ mapOnly: true, destination: "函館八幡宮 函館市谷地頭町2-5" }), label: "給司機看八幡宮", mode: "" };
+    }
     if (id === "hokkaido-shikisai-hakodate" && stationRouteActive(day)) {
       const destination = "JR函館駅 正面入口 函館市若松町12-13";
       return { url: daySixStepUrl({ destination, mode: "walking" }), label: "步行導航", mode: "walking" };
     }
     const { index, skipNakajimaPark, previous } = journeyTransportContext(id, day);
     const nav = getStopNavigation(day, index, spotById(id), skipNakajimaPark, previous);
+    if (day === 10 && id === "motomachi" && !stationRouteActive(day)) {
+      nav.beforeUrl = daySixStepUrl({ destination: drivingPlaceOverrides["lagent-hakodate-ekimae"], mode: "walking" });
+      nav.beforeLabel = "先回飯店寄行李";
+    }
+    if (day === 10 && id === "hakodate-station-airport-bus" && !stationRouteActive(day) && previous !== "" && state.plan[day][index - 1] === "motomachi") {
+      nav.beforeUrl = daySixStepUrl({ destination: "十字街停留場 函館市電", mode: "walking" });
+      nav.beforeLabel = "先走到十字街";
+      nav.label = "取行李後去 11 號";
+    }
     return { ...nav, url: nav.boardingUrl || nav.url, label: nav.boardingLabel || (nav.label === "地圖" ? "開啟地圖" : nav.label),
       showPlannedRoute: day === 8 && id === dayEightHotelId && previous ? false : nav.showPlannedRoute };
   }
@@ -315,6 +327,7 @@
     const index = stops.indexOf(id);
     const skipNakajimaPark = day === 5 && statusFor("nakajima-park", day) === "skipped";
     let previous;
+    if (day === 10 && id === "hakodate-station-airport-bus" && statusFor("motomachi", day) === "skipped") previous = "";
     if (day === 9 && id === "hachimanzaka" && stops[index - 1] === "goryokaku" && statusFor("goryokaku", day) === "skipped") previous = "";
     if (day === 8 && isDayTimingDraftApplicable(8)) {
       if (id === "goryokaku-tower" && stops[index - 1] === "goryokaku" && statusFor("goryokaku", day) !== "done") {
@@ -326,7 +339,7 @@
   }
 
   function journeyTransportHtml(id) {
-    if (id === "hakodate-station-airport-bus" && stationRouteActive()) return "";
+    if (id === "hakodate-station-airport-bus" && (stationRouteActive() || statusFor("motomachi") === "skipped")) return "";
     const { day, index, skipNakajimaPark, previous } = journeyTransportContext(id);
     return stopTransportHtml(day, index, id, skipNakajimaPark, previous);
   }
