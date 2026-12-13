@@ -261,7 +261,7 @@
     if (state.selectedDay === 5 && ["unagi-nakajima", "tokuju-n-place"].includes(spot.id)) {
       return (spot.id === "unagi-nakajima" ? "11:30" : "17:30") + " · 已訂位";
     }
-    return timing ? `${timing.time}${timing.optional ? "" : " · 預估"}` : `${durationText(spot)} · 時段待估`;
+    return timing ? timing.time : `${durationText(spot)} · 時段待估`;
   }
 
   function summaryText(spot, day = state.selectedDay) {
@@ -836,7 +836,7 @@
       ${mainIds.length ? `<section class="journey-timeline-section"><h3>今天這樣走</h3><ol class="journey-timeline">${timelineHtml(mainIds, nextId)}</ol></section>` : ""}
       ${mainIds.length ? `<details class="winter-route-details" id="day-route-map"><summary>路線地圖與播放</summary>${mapHtml(mainIds, nextId)}</details>` : ""}
       ${optionalIds.length ? `<details class="journey-optional"><summary>有空再去 <span>${optionalIds.length} 個彈性選項</span></summary><p>隨體力與天候安排，晚到就留給下次。</p><ol class="journey-timeline">${optionalIds.map((id, index) => stopHtml(id, index, null)).join("")}</ol></details>` : ""}
-      <p class="winter-footnote">時間為預估，依天候與現場情況調整。</p>`;
+      <p class="winter-footnote">時間可依天候與現場情況調整。</p>`;
 
     host.querySelectorAll("details[data-journey-details]").forEach((item) => { item.open = openDetails.has(item.dataset.journeyDetails); });
     const map = host.querySelector(".winter-route-details");

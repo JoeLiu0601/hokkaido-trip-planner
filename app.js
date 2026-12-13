@@ -3913,7 +3913,7 @@ function getTimingDraftForStop(day, spotId) {
 function timingDraftHtml(draft) {
   return draft ? `
     <div class="stop-timing${draft.optional ? " stop-timing-optional" : ""}">
-      <p><strong>${escapeHtml(draft.time)}</strong><span>${draft.optional ? escapeHtml(draft.optionalLabel || "可略過") : "預估"}</span></p>
+      <p><strong>${escapeHtml(draft.time)}</strong>${draft.optional ? `<span>${escapeHtml(draft.optionalLabel || "可略過")}</span>` : ""}</p>
       <p class="stop-timing-note">${escapeHtml(draft.note)}</p>
     </div>` : "";
 }
