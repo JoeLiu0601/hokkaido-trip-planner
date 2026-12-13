@@ -2409,7 +2409,8 @@ const accommodations = [
   {
     label: "12/24-12/29 札幌",
     name: "APA Hotel Sapporo Susukino Ekinishi",
-    note: "札幌市區住宿",
+    id: "apa-sapporo-susukino-ekinishi",
+    note: "〒064-0804 北海道札幌市中央区南4条西7-1-1",
     checkIn: "15:00 起",
     checkOut: "10:00 前",
     infoUrl: "https://www.apahotel.com/hotel/hokkaido-tohoku/hokkaido/sapporosusukino-ekinishi/"
@@ -2476,6 +2477,8 @@ function getDayDeparture(day) {
 }
 
 const drivingPlaceOverrides = {
+  // APA 官方地圖的 Google Maps 定位 https://map.apahotel.com/map/176
+  "apa-sapporo-susukino-ekinishi": "43.054532,141.3482541",
   "gyoza-yamaokaya-susukino": "餃子の山岡家 すすきの店 札幌市中央区南4条西5丁目6-3 第2秀高ビル1F",
   "menya-yukikaze-susukino": "麺屋 雪風 すすきの店 札幌市中央区南7条西4丁目2-6 LC拾壱番館1F",
   "sho-rin-susukino": "SHO-RIN すすきの本店 札幌市中央区南5条西3丁目10 グランド桂和ビル1F",
@@ -3473,7 +3476,7 @@ function getDaySixTransport(day, index, spotId) {
   if (spotId === "ramen-haruka" && ["3coins-pole-town", "donki-tanukikoji"].includes(previous)) {
     const approach = previous === "donki-tanukikoji" ? "從狸小路唐吉訶德往南走到南5条西3丁目的元祖拉麵橫丁" : "從 Pole Town 南端循「すすきの」標示到地面，再走到南5条西3丁目的元祖拉麵橫丁";
     const steps = [walk(`${approach}；雪地先留約 10–15 分鐘，不用搭車。`, "步行到拉麵悠", "札幌らーめん悠 南5条西3丁目 元祖ラーメン横丁")];
-    if (index === stops.length - 1) steps.push(walk("吃完步行回 APA 薄野站西；雪地先留約 15–20 分鐘。若飯前先回 APA 休息，晚餐出門也可用上面的步行導航。", "晚餐後步行回 APA", "アパホテル 札幌すすきの駅西 札幌市中央区南4条西7丁目"));
+    if (index === stops.length - 1) steps.push(walk("吃完步行回 APA 薄野站西；雪地先留約 15–20 分鐘。若飯前先回 APA 休息，晚餐出門也可用上面的步行導航。", "晚餐後步行回 APA", drivingPlaceOverrides["apa-sapporo-susukino-ekinishi"]));
     return walkingGuide(`步行至拉麵橫丁${index === stops.length - 1 ? "｜晚餐後步行回 APA" : ""}`, steps);
   }
   return null;
@@ -3682,7 +3685,7 @@ function getStopTransport(day, index, spotId, skipNakajimaPark = false, previous
         {text: "一般商店先逛到 20:00，1F MaxValu 採買後從 6 號入口回地鐵。"},
         train("搭東西線往新さっぽろ，3 站至大通 T09。", "円山公園 → 大通", maruyama, odori),
         train("站內轉南北線往真駒内，1 站到薄野 N08，走 4 號出口。", "大通 → 薄野", odori, susukino),
-        walk("沿南4条往西步行回 APA 薄野站西。", "步行回 APA", "アパホテル 札幌すすきの駅西 南4条西7丁目")
+        walk("沿南4条往西步行回 APA 薄野站西。", "步行回 APA", drivingPlaceOverrides["apa-sapporo-susukino-ekinishi"])
       ]
     };
   }
@@ -4005,7 +4008,7 @@ function dayFourDriveReviewHtml(draft) {
     <p>完整時刻表使用 ×1.5；另列 ×2 保守比較。停車與短休息已在下列各段另加，景點、午餐與纜車候車再分開列入行程。</p>
     <ul>${keys.map(key => {
       const leg = dayFourDriveLegs[key];
-      const url = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(leg.from)}&destination=${encodeURIComponent(leg.to)}&travelmode=driving`;
+      const url = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(drivingPlaceOverrides[leg.from] || leg.from)}&destination=${encodeURIComponent(drivingPlaceOverrides[leg.to] || leg.to)}&travelmode=driving`;
       return `<li><strong>${escapeHtml(leg.label)}</strong><p>Google 基準 ${format(leg.minutes)}／${leg.km} 公里；另加 ${leg.buffer} 分停車或休息。<br>×1.5＋緩衝：${format(dayFourDriveMinutes(leg, 1.5))}；×2＋緩衝：${format(dayFourDriveMinutes(leg, 2))}。</p><a class="map-link" href="${url}" target="_blank" rel="noopener noreferrer">查看這段 Google 路線</a></li>`;
     }).join("")}</ul>
     ${showDetours ? `<p><strong>四種走法比較：</strong>同樣 07:00 出發、地獄谷 1 小時、溫泉街 45 分、午餐 1 小時，以下皆為 ×2＋緩衝抵達山麓的時間。</p>
@@ -4066,7 +4069,7 @@ function completeScheduleHtml(day, {station = false} = {}) {
 }
 
 function getAccommodationMapUrl(hotel) {
-  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(hotel.name)}`;
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(drivingPlaceOverrides[hotel.id] || hotel.name)}`;
 }
 
 function getDayFiveReturnUrl() {

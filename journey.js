@@ -796,7 +796,7 @@
     "premier-cabin-asahikawa": ["旭川飯店"],
     "asahikawa-heiwa-dori": ["買物公園"],
     "aeon-mall-asahikawa-ekimae": ["站前 AEON"],
-    "apa-sapporo-susukino-ekinishi": ["札幌 APA", "アパホテル札幌すすきの駅西 南4条西7丁目"],
+    "apa-sapporo-susukino-ekinishi": ["札幌 APA"],
     "biei-shrine": ["美瑛神社", "美瑛神社 北海道美瑛町"],
     "hinode-park": ["日之出公園", "日の出公園 上富良野町"],
     "kamifurano-mansaku": ["まん作"],

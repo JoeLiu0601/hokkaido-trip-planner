@@ -543,14 +543,14 @@ function buildDaySixMountainTimingDraft(stops) {
 
 // Google Maps「立即出發」查閱於 2026/11/03；不是 12/26 路況預報。
 const dayFourDriveLegs = {
-  outbound: { label: "APA → 登別地獄谷停車場", from: "APAホテル札幌すすきの駅西", to: "登別地獄谷駐車場", minutes: 90, km: 109, buffer: 25 },
+  outbound: { label: "APA → 登別地獄谷停車場", from: "apa-sapporo-susukino-ekinishi", to: "登別地獄谷駐車場", minutes: 90, km: 109, buffer: 25 },
   toBridge: { label: "登別 → 祝津公園展望台", from: "登別地獄谷駐車場", to: "祝津公園展望台 室蘭", minutes: 33, km: 35.5, buffer: 15 },
   toCape: { label: "登別 → 地球岬停車場", from: "登別地獄谷駐車場", to: "地球岬駐車場", minutes: 38, km: 34, buffer: 15 },
   bridgeCape: { label: "祝津公園 → 地球岬停車場", from: "祝津公園展望台 室蘭", to: "地球岬駐車場", minutes: 14, km: 8.5, buffer: 15 },
   bridgeMoiwa: { label: "祝津公園 → 藻岩山山麓站", from: "祝津公園展望台 室蘭", to: "もいわ山ロープウェイ山麓駅", minutes: 108, km: 132, buffer: 30 },
   capeMoiwa: { label: "地球岬 → 藻岩山山麓站", from: "地球岬駐車場", to: "もいわ山ロープウェイ山麓駅", minutes: 113, km: 129, buffer: 30 },
   directMoiwa: { label: "登別 → 藻岩山山麓站（略過室蘭）", from: "登別地獄谷駐車場", to: "もいわ山ロープウェイ山麓駅", minutes: 90, km: 108, buffer: 30 },
-  hotel: { label: "藻岩山山麓站 → APA", from: "もいわ山ロープウェイ山麓駅", to: "APAホテル札幌すすきの駅西", minutes: 9, km: 3.8, buffer: 15 }
+  hotel: { label: "藻岩山山麓站 → APA", from: "もいわ山ロープウェイ山麓駅", to: "apa-sapporo-susukino-ekinishi", minutes: 9, km: 3.8, buffer: 15 }
 };
 
 function dayFourTime(minutes) {

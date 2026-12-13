@@ -16,9 +16,10 @@ const runtime = vm.runInNewContext(
   + section('function getMapUrl(', 'function isDayOneTimingDraftApplicable(')
   + section('function getDrivingPlaceQuery(', 'const hakodateTransitLegs =')
   + section('const hakodateTransitLegs =', 'function normalizeSyncCode(')
+  + section('function getAccommodationMapUrl(', 'function getDayFiveReturnUrl()')
   + section('function getDayFiveReturnUrl()', 'function dayDepartureHtml(')
   + '\nfunction spotById(id) { return spots.find(spot => spot.id === id); }'
-  + '\n({ state, spotById, getStopNavigation, getDrivingRouteUrlForStop, getDayFiveReturnUrl, getDriveInfoForStop, getDaySixTransport, getStopTransport, daySixStepUrl });',
+  + '\n({ state, spotById, accommodations, getAccommodationMapUrl, getMapUrl, getStopNavigation, getDrivingRouteUrlForStop, getDayFiveReturnUrl, getDriveInfoForStop, getDaySixTransport, getStopTransport, daySixStepUrl });',
   { state: { plan: {} } }
 );
 
@@ -293,7 +294,7 @@ test('D6 hotel return is offered after dinner only when dinner is the final stop
   runtime.state.plan[6] = ['3coins-pole-town', 'ramen-haruka'];
   assert.equal(runtime.getDaySixTransport(6, 1, 'ramen-haruka').steps.length, 2);
   const url = new URL(runtime.daySixStepUrl(runtime.getDaySixTransport(6, 1, 'ramen-haruka').steps[1]));
-  assert.match(url.searchParams.get('destination'), /アパホテル.*すすきの駅西/);
+  assert.equal(url.searchParams.get('destination'), '43.054532,141.3482541');
   assert.equal(url.searchParams.get('travelmode'), 'walking');
   runtime.state.plan[6].push('donki-tanukikoji');
   assert.equal(runtime.getDaySixTransport(6, 1, 'ramen-haruka').steps.length, 1);
@@ -397,4 +398,18 @@ test('Hakodate tram branches and station return are explicit', () => {
   assert.match(runtime.getDriveInfoForStop(8, 1, 'goryokaku'), /函館站前門市.*函館駅前.*2 或 5.*湯の川.*五稜郭公園前/);
   runtime.state.plan[8] = ['lucky-pierrot-goryokaku', 'lagent-hakodate-ekimae'];
   assert.match(runtime.getDriveInfoForStop(8, 1, 'lagent-hakodate-ekimae'), /2 系統.*谷地頭.*5 系統.*函館どつく前.*函館駅前/);
+});
+
+test('APA hotel maps, arrival and departure use the official pin', () => {
+  const pin = '43.054532,141.3482541';
+  const spot = runtime.spotById('apa-sapporo-susukino-ekinishi');
+  const param = (url,key) => new URL(url).searchParams.get(key);
+  assert.equal(param(runtime.getAccommodationMapUrl(runtime.accommodations[1]),'query'), pin);
+  assert.equal(param(runtime.getMapUrl(spot),'query'), pin);
+  runtime.state.plan[2] = ['ningle-terrace',spot.id];
+  assert.equal(param(runtime.getStopNavigation(2,1,spot).url,'destination'),pin);
+  for(const [day,id] of [[3,'hokkaido-shrine'],[4,'noboribetsu-valley'],[7,'makkari-village']]) {
+    runtime.state.plan[day] = [id];
+    assert.equal(param(runtime.getDrivingRouteUrlForStop(day,0,id),'origin'),pin);
+  }
 });

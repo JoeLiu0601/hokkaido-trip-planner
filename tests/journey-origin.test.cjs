@@ -297,7 +297,7 @@ test('D5 exposes Maruyama transit back to APA above the foldout and after the it
     const route = top.match(/href="([^"]+)" data-mode="transit"[^>]*><span>回飯店/)[1];
     const params = new URL(route.replaceAll('&amp;', '&')).searchParams;
     assert.ok(params.get('origin').includes(origin));
-    assert.match(params.get('destination'), /アパホテル/);
+    assert.equal(params.get('destination'), '43.054532,141.3482541');
     assert.equal(params.get('travelmode'), 'transit');
     assert.ok(html.indexOf('gm-return') > html.indexOf('journey-timeline-section'));
     assert.ok(html.split('gm-return')[1].includes(route));
