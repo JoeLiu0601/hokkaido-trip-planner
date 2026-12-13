@@ -32,13 +32,13 @@ function setup(times = {}, timingApplicable = () => true) {
     + section(journey, '  function nextMealChoice(', '  function durationText(')
     + section(journey, '  function renderOverview(', '  function setMode(')
     + '\nlet mode = "travel", inspectMapStop = false, progressContext = "", playbackContext = "", feedback = "", focusedCardKey = "", undoProgress = null, pendingMeal = null;'
-    + section(journey, '  function renderJourney()', '  switchButtons.forEach((button) => button.addEventListener')
+    + section(journey, '  const mapsHotel =', '  switchButtons.forEach((button) => button.addEventListener')
     + '\n({buildPlan, dayDepartures, dayOneTimingDraft, dayEightDraft: dailyTimingDrafts[8], nextPlaybackStop, playbackPosition, routeGeometry, travelIds, travelTiming, nextMealChoice,'
     + 'start(day, ids) { state.selectedDay = day; playback = createPlayback(ids); previewPosition = null; return playback; },'
     + 'preview(value) { previewPosition = value; }, originCard() { return winterFocusCardHtml(playback.origin.id); },'
     + 'overview(group) { selectedGroup = group; renderOverview(); return host.innerHTML; },'
     + 'travel(day) { state.selectedDay = day; renderJourney(); return host.innerHTML; }})',
-    { state, statuses, window: {HOKKAIDO_TRAVEL_TOOLS: require('../travel-tools.js')}, statusFor: id => statuses[id] || 'pending',
+    { state, statuses, URLSearchParams, window: {localStorage: {getItem: key => storage[key] || null}, HOKKAIDO_TRAVEL_TOOLS: require('../travel-tools.js')}, statusFor: id => statuses[id] || 'pending',
       readLocalStorage: key => storage[key] || null, isDayTimingDraftApplicable: timingApplicable,
       navigationFor: id => ({ url: `https://maps.example/${id}` }),
       isDayOneTimingDraftApplicable: () => true, escapeHtml: value => String(value),
@@ -225,4 +225,42 @@ test('road playback uses the selected route time after midnight and falls back w
   assert.equal(r.playbackPosition().label, '翌日 00:45');
   assert.equal(r.playbackPosition().id, ids[2]);
   assert.equal(r.start(9, ids.reverse()).timed, false);
+});
+
+test('Maps are limited to D1–D3 and omit skipped stops', () => {
+  const {r, statuses} = setup();
+  for (let day = 4; day <= 10; day++) assert.doesNotMatch(r.travel(day), /class="gm-trip"/);
+  statuses['teine-shrine'] = 'skipped';
+  const map = r.travel(3).split('class="gm-trip"')[1].split('class="journey-timeline-section"')[0];
+  assert.match(map, /北海道神宮 → 堺町停車場/);
+  assert.doesNotMatch(map, /手稻神社/);
+});
+
+test('Google Maps links cover D1–D3 within mobile limits without changing the plan', () => {
+  const { r, state } = setup();
+  const links = day => Array.from(r.travel(day).matchAll(/<a class="gm-(\w+)" href="([^"]+)"/g),
+    m => ({kind:m[1], url:new URL(m[2].replaceAll('&amp;', '&'))}));
+  const before = JSON.stringify(state.plan);
+  for (let day = 1; day <= 3; day++) {
+    const routes = links(day);
+    assert.ok(routes.some(row => row.kind === 'overview'), 'day '+day);
+    for (const {kind,url} of routes) {
+      assert.ok(url.href.length <= 2048);
+      assert.doesNotMatch(decodeURIComponent(url.href), /undefined|null/);
+      if (url.hostname === 'www.nipponrentacar.co.jp') {
+        assert.equal(day, 1);
+        assert.match(url.pathname, /chitoseair/);
+        continue;
+      }
+      const p = url.searchParams;
+      assert.ok(p.get('origin') && p.get('destination'));
+      assert.ok((p.get('waypoints') || '').split('|').length <= 3);
+    }
+  }
+  assert.equal(JSON.stringify(state.plan), before);
+  const [primary, secondary] = r.travel(3).split('<details class="gm-legs">');
+  assert.match(primary, /上午自駕/);
+  assert.match(primary, /晚間返程/);
+  assert.match(secondary, /童話十字路 → 堺町停車場/);
+  assert.doesNotMatch(primary, /class="gm-walking"/);
 });

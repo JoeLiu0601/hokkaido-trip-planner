@@ -786,6 +786,128 @@
     try { window.localStorage.setItem(viewKey, mode); } catch { /* This view still works for this visit. */ }
   }
 
+  const mapsHotel = {
+    1: "premier-cabin-asahikawa", 2: "apa-sapporo-susukino-ekinishi"
+  };
+  const mapsPlaces = {
+    "new-chitose-airport": ["新千歲機場", "新千歳空港 国内線ターミナル"],
+    "nippon-rentacar-new-chitose": ["NIPPON 取車"],
+    "premier-cabin-asahikawa": ["旭川飯店"],
+    "asahikawa-heiwa-dori": ["買物公園"],
+    "aeon-mall-asahikawa-ekimae": ["站前 AEON"],
+    "apa-sapporo-susukino-ekinishi": ["札幌 APA", "アパホテル札幌すすきの駅西 南4条西7丁目"],
+    "biei-shrine": ["美瑛神社", "美瑛神社 北海道美瑛町"],
+    "hinode-park": ["日之出公園", "日の出公園 上富良野町"],
+    "kamifurano-mansaku": ["まん作"],
+    "ningle-terrace": ["精靈露臺", "新富良野プリンスホテル 駐車場 富良野"],
+    "hokkaido-shrine": ["北海道神宮", "北海道神宮 西駐車場 札幌"],
+    "teine-shrine": ["手稻神社", "手稲神社 札幌"],
+    "sakaimachi-car": ["堺町停車場", "タイムズ小樽堺町第５ 小樽市堺町2"],
+    "canal-car": ["運河停車場", "小樽港第1観光駐車場 小樽"],
+    "taisho-glass": ["大正硝子館", "大正硝子館 本店 小樽"],
+    "otaru-chiikawa": ["吉伊卡哇"],
+    "letao-otaru-honten": ["LeTAO"],
+    "otaru-meruhen-crossing": ["童話十字路", "メルヘン交差点 小樽"],
+    "otaru-gunjo-sui": ["群青・翠"],
+    "otaru-tenguyama": ["天狗山山麓站"],
+    "otaru-canal": ["小樽運河", "小樽運河 浅草橋街園"],
+    "sandria-honten": ["Sandria"]
+  };
+
+  function googleTripLegs(day, stops) {
+    const apa = mapsHotel[2];
+    let from = [null, null, mapsHotel[1], apa][day];
+    const legs = [];
+    const add = (to, mode) => {
+      if (from && from !== to) legs.push({from, to, mode});
+      from = to;
+    };
+    const walkZones = {
+      "sakaimachi-car": ["taisho-glass","otaru-chiikawa","letao-otaru-honten","otaru-meruhen-crossing","otaru-sakaimachi"],
+      "canal-car": ["otaru-canal","otaru-iso","otaru-waraku-sushi"]
+    };
+    let parked = null;
+    for (const to of stops) {
+      const zone = day === 3 ? Object.keys(walkZones).find(key => walkZones[key].includes(to)) : null;
+      if (parked && parked !== zone) { add(parked, "walking"); parked = null; }
+      if (zone) {
+        if (!parked) { add(zone, "driving"); parked = zone; }
+        add(to, "walking");
+        continue;
+      }
+      let mode = "driving";
+      if (day === 1) mode = to === "nippon-rentacar-new-chitose" ? "shuttle" : from === "nippon-rentacar-new-chitose" || from === "new-chitose-airport" || to === "biei-blue" || from === "biei-blue" ? "driving" : "walking";
+      if (day === 2 && to === "sapporo-susukino") { add(apa, "driving"); mode = "walking"; }
+      add(to, mode);
+    }
+    if (parked) add(parked, "walking");
+    const walkBack = from === "sapporo-susukino" || (day === 1 && !["nippon-rentacar-new-chitose","new-chitose-airport","biei-blue"].includes(from));
+    add(day === 1 ? mapsHotel[1] : apa, walkBack ? "walking" : "driving");
+    return legs;
+  }
+
+  function googleTripHtml(ids, expanded) {
+    const day = state.selectedDay;
+    if (![1, 2, 3].includes(day)) return "";
+    const stops = ids.filter(id => statusFor(id) !== "skipped");
+    if (!stops.length) return "";
+    const legs = googleTripLegs(day, stops);
+    const labels = {driving:"自駕", walking:"步行", shuttle:"接駁"};
+    const name = id => mapsPlaces[id]?.[0] || travelSpot(id).name;
+    const place = id => mapsPlaces[id]?.[1] || drivingPlaceOverrides[id] || [name(id), travelSpot(id).area, "北海道"].join(" ");
+    const url = (route, mode) => {
+      if (mode === "shuttle") return "https://www.nipponrentacar.co.jp/shop/area/hokkaido/chitoseair.html";
+      const points = route.map(place);
+      const params = new URLSearchParams({api:"1", origin:points[0], destination:points.at(-1), travelmode:mode});
+      if (points.length > 2) params.set("waypoints", points.slice(1, -1).join("|"));
+      return "https://www.google.com/maps/dir/?" + params;
+    };
+    function link(route, mode, label, kind = mode) {
+      const title = route.map(name).join(" → ");
+      return `<a class="gm-${kind}" href="${escapeHtml(url(route, mode))}" data-mode="${mode}" target="_blank" rel="noopener noreferrer"><span>${label}</span><strong>${escapeHtml(title)}</strong><b aria-hidden="true">↗</b></a>`;
+    }
+    const previews = [];
+    // 每段從上一段終點繼續，最多三個途經點，並保留 URL 長度餘裕。
+    function preview(points, mode, label) {
+      let start = 0;
+      while (start < points.length - 1) {
+        let end = Math.min(start + 4, points.length - 1);
+        while (end > start + 1 && url(points.slice(start, end + 1), mode).length > 2048) end--;
+        previews.push(link(points.slice(start, end + 1), mode, label, "overview"));
+        start = end;
+      }
+    }
+    for (let i = 0; i < legs.length;) {
+      const {from, mode} = legs[i];
+      const points = [from];
+      while (i < legs.length && legs[i].mode === mode) points.push(legs[i++].to);
+      if (mode === "shuttle") {
+        previews.push(link(points, mode, "接駁", "overview"));
+        continue;
+      }
+      let label = labels[mode];
+      if (day === 3) {
+        if (mode === "driving") {
+          label = from === mapsHotel[2] ? "上午自駕" : points.at(-1) === mapsHotel[2] ? "晚間返程" : "傍晚自駕";
+        } else if (from === "sakaimachi-car") {
+          label = "堺町散步";
+          // 超過手機途經點上限時，保留回停車場的單段連結。
+          if (points.length > 5 && points.at(-1) === from) points.pop();
+        } else if (from === "canal-car") label = "運河散步";
+      }
+      preview(points, mode, label);
+    }
+    if (!legs.length) return "";
+    const hint = day === 3 ? "散步後回原停車場取車。回程步行可展開下方路段。" : day === 1 ? "點接駁查看租車櫃台與乘車位置。" : "依序開啟各段。停車點供參考，請以實際停車位置為準。";
+    const rows = legs.map(({from,to,mode}) => link([from,to],mode,labels[mode]));
+    const intro = previews.length ? `<p class="gm-tip">${hint}</p>${previews.join("")}` : "";
+    return `<details class="gm-trip" ${expanded ? "open" : ""}>
+      <summary><svg width="19" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Google 地圖<small>${previews.length} 段路線</small></summary>
+      <div>${intro}
+      <details class="gm-legs"><summary>查看每一段（${legs.length}）</summary><p>從列出的起點查路線。</p>
+      ${rows.join("")}</details></div></details>`;
+  }
+
   function renderJourney() {
     workspace.classList.toggle("is-travel", mode !== "edit");
     workspace.classList.toggle("is-overview", mode === "overview");
@@ -806,6 +928,7 @@
     const sameDay = progressContext === context;
     progressContext = context;
     const openDetails = new Set(Array.from(host.querySelectorAll("details[data-journey-details][open]")).map((item) => item.dataset.journeyDetails));
+    const mapsExpanded = sameDay && host.querySelector(".gm-trip")?.open;
     const mapOpen = sameDay && (host.querySelector(".winter-route-details")?.open ?? false);
     const optionalOpen = sameDay && (host.querySelector(".journey-optional")?.open ?? false);
     const ids = travelIds().filter((id) => travelSpot(id));
@@ -846,6 +969,7 @@
         <small>進度只存這台裝置</small>
         <a class="winter-route-shortcut" href="#day-route-map" data-open-route-map>路線地圖 <span aria-hidden="true">↓</span></a>
       </div>` : ""}
+      ${googleTripHtml(mainIds, mapsExpanded)}
       ${timingNoticeHtml()}
       ${mainIds.length ? `<section class="journey-timeline-section"><h3>今天這樣走</h3><ol class="journey-timeline">${timelineHtml(mainIds, nextId)}</ol></section>` : ""}
       ${mainIds.length ? `<details class="winter-route-details" id="day-route-map"><summary>路線地圖與播放</summary>${mapHtml(mainIds, nextId)}</details>` : ""}
