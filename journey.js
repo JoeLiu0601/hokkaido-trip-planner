@@ -787,7 +787,8 @@
   }
 
   const mapsHotel = {
-    1: "premier-cabin-asahikawa", 2: "apa-sapporo-susukino-ekinishi"
+    1: "premier-cabin-asahikawa", 2: "apa-sapporo-susukino-ekinishi",
+    7: "toya-kohan-tei", 8: "lagent-hakodate-ekimae"
   };
   const mapsPlaces = {
     "new-chitose-airport": ["新千歲機場", "新千歳空港 国内線ターミナル"],
@@ -811,12 +812,54 @@
     "otaru-gunjo-sui": ["群青・翠"],
     "otaru-tenguyama": ["天狗山山麓站"],
     "otaru-canal": ["小樽運河", "小樽運河 浅草橋街園"],
-    "sandria-honten": ["Sandria"]
+    "sandria-honten": ["Sandria"],
+    "noboribetsu-valley": ["地獄谷停車場", "登別地獄谷 駐車場"],
+    "noboribetsu-onsen-street": ["溫泉街"],
+    "moiwa-yama": ["藻岩山山麓站"],
+    "tanukikoji-shopping-street": ["狸小路", "狸小路商店街 札幌"],
+    "nakajima-park": ["中島公園", "中島公園駅 1番出口 札幌"],
+    "unagi-nakajima": ["鰻魚飯", "うなぎ仲じま 札幌"],
+    "hokkaido-university": ["北海道大學"],
+    "shiroi-koibito-park": ["白色戀人公園", "白い恋人パーク 札幌"],
+    "tokuju-n-place": ["德壽圓山店"],
+    "maruyama-class": ["圓山商場"],
+    "toriton-kita8": ["Toriton", "回転寿しトリトン 北8条光星店"],
+    "sapporo-beer-museum": ["啤酒博物館", "サッポロビール博物館 札幌"],
+    "ario-sapporo": ["Ario", "アリオ札幌"],
+    "daimaru-sapporo": ["大丸／寶可夢", "大丸札幌店"],
+    "stellar-place": ["Stellar Place","札幌ステラプレイス"],
+    "sapporo-pole-town": ["地下街"],
+    "kinotoya-bake-pole-town": ["KINOTOYA", "きのとや ポールタウン店 札幌"],
+    "3coins-pole-town": ["3COINS", "3COINS 札幌ポールタウン店"],
+    "ramen-haruka": ["拉麵悠","札幌ラーメン悠 元祖さっぽろラーメン横丁"],
+    "makkari-village": ["真狩村"],
+    "silo-observatory": ["SAIRO", "サイロ展望台 洞爺湖"],
+    "toyako-lake": ["洞爺湖溫泉街", "洞爺湖温泉 観光情報センター"],
+    "toya-kohan-tei": ["湖畔亭", "洞爺湖畔亭 洞爺湖温泉"],
+    "d8-luggage-drop": ["寄行李", drivingPlaceOverrides["lagent-hakodate-ekimae"]],
+    "d8-car-return": ["還車", "ニッポンレンタカー 函館駅前営業所 函館市若松町22番5号"],
+    "lagent-hakodate-ekimae": ["函館飯店"],
+    "lucky-pierrot-hakodate-station": ["小丑漢堡"],
+    "goryokaku-tower": ["五稜郭塔"],
+    "hakodate-shunka-sushi": ["旬花"],
+    goryokaku: ["五稜郭公園", "五稜郭公園 正面広場 函館"],
+    hachimanzaka: ["八幡坂", "八幡坂 函館市元町"],
+    "kanemori-warehouse": ["金森倉庫"],
+    "hakodate-mt": ["纜車山麓站"],
+    "hakodate-hachimangu": ["函館八幡宮", "函館八幡宮 函館市谷地頭町2-5"],
+    "morning-market": ["函館朝市"],
+    motomachi: ["元町", "カトリック元町教会 函館"],
+    "hokkaido-shikisai-hakodate": ["函館站", "JR函館駅 正面入口"],
+    "hakodate-station-airport-bus": ["11 號站牌"],
+    "hkd-bus-stop": ["函館機場國內線", "函館空港 国内線ターミナル"],
+    "hakodate-airport": ["國際線報到"]
   };
 
   function googleTripLegs(day, stops) {
-    const apa = mapsHotel[2];
-    let from = [null, null, mapsHotel[1], apa][day];
+    const apa = mapsHotel[2], hakodate = mapsHotel[8];
+    const start = [null, null, mapsHotel[1], apa, apa, apa, apa, apa, mapsHotel[7], hakodate, hakodate];
+    const end = [null, mapsHotel[1], apa, apa, apa, apa, apa, mapsHotel[7], hakodate, hakodate, null];
+    let from = start[day];
     const legs = [];
     const add = (to, mode) => {
       if (from && from !== to) legs.push({from, to, mode});
@@ -824,41 +867,67 @@
     };
     const walkZones = {
       "sakaimachi-car": ["taisho-glass","otaru-chiikawa","letao-otaru-honten","otaru-meruhen-crossing","otaru-sakaimachi"],
-      "canal-car": ["otaru-canal","otaru-iso","otaru-waraku-sushi"]
+      "canal-car": ["otaru-canal","otaru-iso","otaru-waraku-sushi"],
+      "noboribetsu-valley": ["noboribetsu-onsen-street","noboribetsu-onsen-ichiba","noboribetsu-cafe-denen"]
     };
     let parked = null;
     for (const to of stops) {
-      const zone = day === 3 ? Object.keys(walkZones).find(key => walkZones[key].includes(to)) : null;
+      const zone = day === 3 || day === 4 ? Object.keys(walkZones).find(key => walkZones[key].includes(to)) : null;
       if (parked && parked !== zone) { add(parked, "walking"); parked = null; }
       if (zone) {
         if (!parked) { add(zone, "driving"); parked = zone; }
         add(to, "walking");
         continue;
       }
+      if (day === 4 && to === "tanukikoji-shopping-street") add(apa, "driving");
+      if (day === 9 && to === "hakodate-hachimangu" && from !== hakodate) add(hakodate, "transit");
+      if (day === 10 && from === "morning-market") add(hakodate, "walking");
+      if (day === 10 && from === "motomachi" && to === "hakodate-station-airport-bus") add(hakodate, "transit");
       let mode = "driving";
       if (day === 1) mode = to === "nippon-rentacar-new-chitose" ? "shuttle" : from === "nippon-rentacar-new-chitose" || from === "new-chitose-airport" || to === "biei-blue" || from === "biei-blue" ? "driving" : "walking";
       if (day === 2 && to === "sapporo-susukino") { add(apa, "driving"); mode = "walking"; }
+      if (day === 4 && to === "tanukikoji-shopping-street") mode = "walking";
+      if (day === 5 || day === 6) {
+        mode = "transit";
+        if (from === "nakajima-park" && to === "unagi-nakajima") mode = "walking";
+        if (from === "tokuju-n-place" && to === "maruyama-class") mode = "inside";
+        if (from === "sapporo-beer-museum" && to === "ario-sapporo") mode = "walking";
+        if (["daimaru-sapporo","stellar-place","sapporo-pole-town","kinotoya-bake-pole-town","3coins-pole-town"].includes(from)
+          && ["stellar-place","sapporo-pole-town","kinotoya-bake-pole-town","3coins-pole-town","ramen-haruka"].includes(to)) mode = "walking";
+      }
+      if (day === 8 && !["d8-luggage-drop","d8-car-return"].includes(to)) {
+        mode = to === "lucky-pierrot-hakodate-station" || (from === "goryokaku-tower" && to === "hakodate-shunka-sushi") ? "walking" : "transit";
+      }
+      if (day === 9) mode = to === "hakodate-hachimangu" ? "taxi" : from === hakodate || from === "goryokaku" ? "transit" : "walking";
+      if (day === 10) {
+        if (to === "hakodate-airport") add("hkd-bus-stop", "transit");
+        mode = to === "motomachi" ? "transit" : "walking";
+      }
       add(to, mode);
     }
     if (parked) add(parked, "walking");
-    const walkBack = from === "sapporo-susukino" || (day === 1 && !["nippon-rentacar-new-chitose","new-chitose-airport","biei-blue"].includes(from));
-    add(day === 1 ? mapsHotel[1] : apa, walkBack ? "walking" : "driving");
+    if (end[day]) {
+      let mode = "driving";
+      if ((day === 1 && !["nippon-rentacar-new-chitose","new-chitose-airport","biei-blue"].includes(from)) || from === "sapporo-susukino" || from === "tanukikoji-shopping-street" || (day === 6 && from === "ramen-haruka")) mode = "walking";
+      else if ([5,6,8,9].includes(day)) mode = from === "hakodate-hachimangu" ? "taxi" : "transit";
+      add(end[day], mode);
+    }
     return legs;
   }
 
   function googleTripHtml(ids, expanded) {
     const day = state.selectedDay;
-    if (![1, 2, 3].includes(day)) return "";
     const stops = ids.filter(id => statusFor(id) !== "skipped");
     if (!stops.length) return "";
     const legs = googleTripLegs(day, stops);
-    const labels = {driving:"自駕", walking:"步行", shuttle:"接駁"};
+    const labels = {driving:"自駕", walking:"步行", transit:"大眾運輸", taxi:"計程車", inside:"同棟", shuttle:"接駁"};
     const name = id => mapsPlaces[id]?.[0] || travelSpot(id).name;
     const place = id => mapsPlaces[id]?.[1] || drivingPlaceOverrides[id] || [name(id), travelSpot(id).area, "北海道"].join(" ");
     const url = (route, mode) => {
       if (mode === "shuttle") return "https://www.nipponrentacar.co.jp/shop/area/hokkaido/chitoseair.html";
+      if (mode === "inside") return "https://www.google.com/maps/search/?" + new URLSearchParams({api:"1",query:place(route.at(-1))});
       const points = route.map(place);
-      const params = new URLSearchParams({api:"1", origin:points[0], destination:points.at(-1), travelmode:mode});
+      const params = new URLSearchParams({api:"1", origin:points[0], destination:points.at(-1), travelmode:mode === "taxi" ? "driving" : mode});
       if (points.length > 2) params.set("waypoints", points.slice(1, -1).join("|"));
       return "https://www.google.com/maps/dir/?" + params;
     };
@@ -877,34 +946,51 @@
         start = end;
       }
     }
-    for (let i = 0; i < legs.length;) {
-      const {from, mode} = legs[i];
-      const points = [from];
-      while (i < legs.length && legs[i].mode === mode) points.push(legs[i++].to);
-      if (mode === "shuttle") {
-        previews.push(link(points, mode, "接駁", "overview"));
-        continue;
+    const mixed = [5,6,8,9,10].includes(day);
+    if (mixed) {
+      const points = [legs[0]?.from, ...legs.filter(leg => leg.mode !== "inside" && leg.to !== "hkd-bus-stop").map(leg => leg.to)];
+      const evening = day === 9 ? points.indexOf("hakodate-hachimangu") : -1;
+      const carReturn = day === 8 ? points.indexOf("d8-car-return") : -1;
+      if (carReturn > 0) {
+        preview(points.slice(0, carReturn + 1), "driving", "自駕");
+        preview(points.slice(carReturn), "driving", "市區");
+      } else if (evening >= 2) {
+        preview(points.slice(0, evening - 1), "driving", "白天");
+        preview(points.slice(evening - 2), "driving", "晚上");
+      } else {
+        preview(points, "driving", "總覽");
       }
-      let label = labels[mode];
-      if (day === 3) {
-        if (mode === "driving") {
-          label = from === mapsHotel[2] ? "上午自駕" : points.at(-1) === mapsHotel[2] ? "晚間返程" : "傍晚自駕";
-        } else if (from === "sakaimachi-car") {
-          label = "堺町散步";
-          // 超過手機途經點上限時，保留回停車場的單段連結。
-          if (points.length > 5 && points.at(-1) === from) points.pop();
-        } else if (from === "canal-car") label = "運河散步";
+    } else {
+      for (let i = 0; i < legs.length;) {
+        const {from, mode} = legs[i];
+        const points = [from];
+        while (i < legs.length && legs[i].mode === mode) points.push(legs[i++].to);
+        if (mode === "shuttle") {
+          previews.push(link(points, mode, "接駁", "overview"));
+          continue;
+        }
+        let label = labels[mode];
+        if (day === 3) {
+          if (mode === "driving") {
+            label = from === mapsHotel[2] ? "上午自駕" : points.at(-1) === mapsHotel[2] ? "晚間返程" : "傍晚自駕";
+          } else if (from === "sakaimachi-car") {
+            label = "堺町散步";
+            // 超過手機途經點上限時，保留回停車場的單段連結。
+            if (points.length > 5 && points.at(-1) === from) points.pop();
+          } else if (from === "canal-car") label = "運河散步";
+        }
+        preview(points, mode, label);
       }
-      preview(points, mode, label);
     }
     if (!legs.length) return "";
-    const hint = day === 3 ? "散步後回原停車場取車。回程步行可展開下方路段。" : day === 1 ? "點接駁查看租車櫃台與乘車位置。" : "依序開啟各段。停車點供參考，請以實際停車位置為準。";
-    const rows = legs.map(({from,to,mode}) => link([from,to],mode,labels[mode]));
+    const hint = day === 3 ? "散步後回原停車場取車。回程步行可展開下方路段。" : mixed ? "多站圖用車行道路示意順序，實際搭車請選下方路段。" : day === 1 ? "點接駁查看租車櫃台與乘車位置。" : "依序開啟各段。停車點供參考，請以實際停車位置為準。";
+    const rows = legs.map(({from,to,mode}) => link([from,to],mode,
+      day === 10 && to === "hkd-bus-stop" ? "機場巴士" : labels[mode]));
     const intro = previews.length ? `<p class="gm-tip">${hint}</p>${previews.join("")}` : "";
     return `<details class="gm-trip" ${expanded ? "open" : ""}>
       <summary><svg width="19" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Google 地圖<small>${previews.length} 段路線</small></summary>
       <div>${intro}
-      <details class="gm-legs"><summary>查看每一段（${legs.length}）</summary><p>從列出的起點查路線。</p>
+      <details class="gm-legs"><summary>查看每一段（${legs.length}）</summary><p>從列出的起點查路線。班次依開啟時間顯示。</p>
       ${rows.join("")}</details></div></details>`;
   }
 

@@ -540,7 +540,8 @@ body.winter-view-active[data-planner-theme="dark"] {
 
 .gm-trip .gm-overview strong { word-break: keep-all; text-wrap: balance; }
 
-.gm-trip .gm-shuttle span { color:#633b09; background:#ffe5b2; }
+.gm-trip .gm-taxi span, .gm-trip .gm-shuttle span { color:#633b09; background:#ffe5b2; }
+.gm-trip .gm-inside span { color:#22593e; background:#d6f0e1; }
 .gm-trip .gm-overview strong { overflow-wrap:anywhere; }
 .gm-trip .gm-tip { margin-top:12px; }
 .gm-trip .gm-legs { margin-top:10px; border-top:1px solid var(--line); }

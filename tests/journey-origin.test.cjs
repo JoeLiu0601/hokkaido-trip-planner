@@ -227,21 +227,35 @@ test('road playback uses the selected route time after midnight and falls back w
   assert.equal(r.start(9, ids.reverse()).timed, false);
 });
 
-test('Maps are limited to D1–D3 and omit skipped stops', () => {
+test('D3 Maps omit skipped stops', () => {
   const {r, statuses} = setup();
-  for (let day = 4; day <= 10; day++) assert.doesNotMatch(r.travel(day), /class="gm-trip"/);
   statuses['teine-shrine'] = 'skipped';
   const map = r.travel(3).split('class="gm-trip"')[1].split('class="journey-timeline-section"')[0];
   assert.match(map, /北海道神宮 → 堺町停車場/);
   assert.doesNotMatch(map, /手稻神社/);
 });
 
-test('Google Maps links cover D1–D3 within mobile limits without changing the plan', () => {
-  const { r, state } = setup();
+test('D9 Maps links split at the ropeway, use actual modes and omit skipped stops', () => {
+  const {r,statuses} = setup();
+  const links = () => Array.from(r.travel(9).matchAll(/href="(https:\/\/www.google.com\/maps\/dir\/[^"]+)"/g), m => new URL(m[1]));
+  const all = links();
+  assert.equal(all.length, 9);
+  assert.ok(all.every(u=>u.href.length < 2048 && u.searchParams.get('api')==='1'));
+  assert.equal(all[0].searchParams.get('waypoints').split('|').length,3);
+  assert.match(all[1].searchParams.get('waypoints'),/八幡宮/);
+  assert.deepEqual(all.slice(2).map(u=>u.searchParams.get('travelmode')),['transit','transit','walking','walking','transit','driving','driving']);
+  statuses.goryokaku = 'skipped';
+  assert.equal(links().length,8);
+  assert.ok(links().every(u=>!decodeURIComponent(u.href).includes('五稜郭')));
+  assert.match(r.travel(8), /class="gm-trip"/);
+});
+
+test('Google Maps links cover all days within mobile limits without changing the plan', () => {
+  const { r, state, storage } = setup();
   const links = day => Array.from(r.travel(day).matchAll(/<a class="gm-(\w+)" href="([^"]+)"/g),
     m => ({kind:m[1], url:new URL(m[2].replaceAll('&amp;', '&'))}));
   const before = JSON.stringify(state.plan);
-  for (let day = 1; day <= 3; day++) {
+  for (let day = 1; day <= 10; day++) {
     const routes = links(day);
     assert.ok(routes.some(row => row.kind === 'overview'), 'day '+day);
     for (const {kind,url} of routes) {
@@ -252,6 +266,7 @@ test('Google Maps links cover D1–D3 within mobile limits without changing the 
         assert.match(url.pathname, /chitoseair/);
         continue;
       }
+      if (kind === 'inside') continue;
       const p = url.searchParams;
       assert.ok(p.get('origin') && p.get('destination'));
       assert.ok((p.get('waypoints') || '').split('|').length <= 3);
@@ -263,4 +278,13 @@ test('Google Maps links cover D1–D3 within mobile limits without changing the 
   assert.match(primary, /晚間返程/);
   assert.match(secondary, /童話十字路 → 堺町停車場/);
   assert.doesNotMatch(primary, /class="gm-walking"/);
+  state.plan[4].push('tanukikoji-shopping-street');
+  assert.match(r.travel(4), /藻岩山山麓站 → 札幌 APA → 狸小路|札幌 APA → 狸小路 → 札幌 APA/);
+  assert.match(r.travel(8), /還車 → 小丑漢堡/);
+  storage['hokkaido-d10-route-local'] = 'station';
+  const station = links(10).map(row => decodeURIComponent(row.url.href)).join(' ');
+  assert.doesNotMatch(station, /元町|朝市/);
+  assert.match(station, /11番/);
+  assert.match(station, /国内線/);
+  assert.match(station, /国際線/);
 });
